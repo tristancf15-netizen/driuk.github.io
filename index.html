@@ -259,6 +259,23 @@
         <!-- Feed Principal a la Izquierda -->
         <div class="feed-main">
 
+            <!-- ⚽🏀🏓 JUEGOS DEPORTIVOS ARCADE HTML5 (LIBRES DE COPYRIGHT) -->
+            <section style="border-color:#00ff66;">
+                <h2 style="color:#00ff66;">⚽ ARCADE SPORTS (PING PONG, BALONCESTO Y FÚTBOL)</h2>
+                <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Juegos 100% seguros y jugables directamente desde el navegador sin descargas.</p>
+
+                <div class="missions-filter" style="margin-bottom:15px;">
+                    <button class="mission-tab-btn active" onclick="switchArcadeSport('pingpong')">🏓 Ping Pong 2D</button>
+                    <button class="mission-tab-btn" onclick="switchArcadeSport('basket')">🏀 Baloncesto Triples</button>
+                    <button class="mission-tab-btn" onclick="switchArcadeSport('soccer')">⚽ Tanda de Penaltis</button>
+                </div>
+
+                <div style="position:relative; text-align:center;">
+                    <canvas id="arcade-sport-canvas" width="600" height="280" style="background:#050505; border:2px solid #00ff66; border-radius:8px; cursor:pointer;" onclick="clicArcadeSport(event)"></canvas>
+                    <div id="arcade-sport-hud" style="font-weight:bold; color:#00ff66; font-size:0.9em; margin-top:8px;">Selecciona un juego para empezar.</div>
+                </div>
+            </section>
+
             <!-- 🎮 MINIJUEGOS & SIMULADORES GAMING (VALORANT, FORTNITE, ROBLOX RIVALS) -->
             <section style="border-color:var(--gold-color);">
                 <h2 style="color:var(--gold-color);">🎮 SIMULADORES & MINIJUEGOS GAMING</h2>
@@ -746,6 +763,198 @@
         let ultimoMensajeTiempo = 0;
         let ultimaPropuestaTiempo = 0;
 
+        /* SECCIÓN JUEGOS DEPORTIVOS ARCADE */
+        let arcadeSportActual = 'pingpong';
+        let arcadeInterval = null;
+        let pingPongState = { ballX: 300, ballY: 140, ballVX: 4, ballVY: 3, p1Y: 100, p2Y: 100, score1: 0, score2: 0 };
+        let basketState = { ballY: 220, ballVY: 0, score: 0, rimX: 480 };
+        let soccerState = { ballX: 300, ballY: 220, goalieX: 300, score: 0 };
+
+        function switchArcadeSport(sport) {
+            arcadeSportActual = sport;
+            document.querySelectorAll('.missions-filter .mission-tab-btn').forEach(b => b.classList.remove('active'));
+            if(event && event.target) event.target.classList.add('active');
+            iniciarJuegoArcade();
+        }
+
+        function iniciarJuegoArcade() {
+            if(arcadeInterval) clearInterval(arcadeInterval);
+            const canvas = document.getElementById('arcade-sport-canvas');
+            if(!canvas) return;
+
+            if(arcadeSportActual === 'pingpong') {
+                pingPongState = { ballX: 300, ballY: 140, ballVX: 4, ballVY: 3, p1Y: 100, p2Y: 100, score1: 0, score2: 0 };
+                arcadeInterval = setInterval(loopPingPong, 1000/60);
+            } else if(arcadeSportActual === 'basket') {
+                basketState = { ballY: 220, ballVY: 0, score: 0, rimX: 480 };
+                arcadeInterval = setInterval(loopBasket, 1000/60);
+            } else if(arcadeSportActual === 'soccer') {
+                soccerState = { ballX: 300, ballY: 220, goalieX: 300, score: 0 };
+                arcadeInterval = setInterval(loopSoccer, 1000/60);
+            }
+        }
+
+        function loopPingPong() {
+            const canvas = document.getElementById('arcade-sport-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Fondo Campo
+            ctx.fillStyle = '#0a0a0a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#222';
+            ctx.beginPath(); ctx.moveTo(300, 0); ctx.lineTo(300, 280); ctx.stroke();
+
+            // Mover Pelota
+            pingPongState.ballX += pingPongState.ballVX;
+            pingPongState.ballY += pingPongState.ballVY;
+
+            if(pingPongState.ballY <= 10 || pingPongState.ballY >= 270) pingPongState.ballVY *= -1;
+
+            // IA Paleta Derecha
+            if(pingPongState.ballY > pingPongState.p2Y + 30) pingPongState.p2Y += 3;
+            else if(pingPongState.ballY < pingPongState.p2Y + 30) pingPongState.p2Y -= 3;
+
+            // Colisiones Paleta Izquierda (P1)
+            if(pingPongState.ballX <= 25 && pingPongState.ballY >= pingPongState.p1Y && pingPongState.ballY <= pingPongState.p1Y + 70) {
+                pingPongState.ballVX = Math.abs(pingPongState.ballVX) + 0.2;
+            }
+            // Colisiones Paleta Derecha (P2)
+            if(pingPongState.ballX >= 575 && pingPongState.ballY >= pingPongState.p2Y && pingPongState.ballY <= pingPongState.p2Y + 70) {
+                pingPongState.ballVX = -Math.abs(pingPongState.ballVX) - 0.2;
+            }
+
+            // Puntos
+            if(pingPongState.ballX < 0) { pingPongState.score2++; resetBallPingPong(); }
+            if(pingPongState.ballX > 600) { pingPongState.score1++; resetBallPingPong(); }
+
+            // Dibujar Paletas y Pelota
+            ctx.fillStyle = '#00ff66';
+            ctx.fillRect(10, pingPongState.p1Y, 12, 70);
+            ctx.fillStyle = '#ff1e38';
+            ctx.fillRect(578, pingPongState.p2Y, 12, 70);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(pingPongState.ballX, pingPongState.ballY, 7, 0, Math.PI*2);
+            ctx.fill();
+
+            document.getElementById('arcade-sport-hud').innerText = `Tú (Verde): ${pingPongState.score1} | IA Bot (Rojo): ${pingPongState.score2} (Mueve el ratón para controlar)`;
+        }
+
+        function resetBallPingPong() {
+            pingPongState.ballX = 300;
+            pingPongState.ballY = 140;
+            pingPongState.ballVX = (Math.random() > 0.5 ? 4 : -4);
+            pingPongState.ballVY = 3;
+        }
+
+        function loopBasket() {
+            const canvas = document.getElementById('arcade-sport-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Fondo Cancha
+            ctx.fillStyle = '#111827';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Tablero y Aro
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(520, 60, 10, 80);
+            ctx.fillStyle = '#ff8000';
+            ctx.fillRect(470, 110, 50, 8);
+
+            // Física Pelota
+            if(basketState.ballVY !== 0) {
+                basketState.ballY += basketState.ballVY;
+                basketState.ballVY += 0.4;
+
+                // Enceste
+                if(basketState.ballY >= 105 && basketState.ballY <= 120 && basketState.ballVY > 0) {
+                    basketState.score += 3;
+                    basketState.ballY = 220;
+                    basketState.ballVY = 0;
+                }
+                if(basketState.ballY > 280) {
+                    basketState.ballY = 220;
+                    basketState.ballVY = 0;
+                }
+            }
+
+            // Dibujar Pelota
+            ctx.fillStyle = '#ff8000';
+            ctx.beginPath();
+            ctx.arc(120, basketState.ballY, 14, 0, Math.PI*2);
+            ctx.fill();
+
+            document.getElementById('arcade-sport-hud').innerText = `Puntuación Triples: ${basketState.score} PTS | Haz Clic en el juego para Lanzar`;
+        }
+
+        function loopSoccer() {
+            const canvas = document.getElementById('arcade-sport-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Fondo Césped
+            ctx.fillStyle = '#064e3b';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Portería
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(180, 20, 240, 90);
+
+            // IA Portero
+            soccerState.goalieX += (Math.random() > 0.5 ? 2 : -2);
+            if(soccerState.goalieX < 200) soccerState.goalieX = 200;
+            if(soccerState.goalieX > 380) soccerState.goalieX = 380;
+
+            // Portero
+            ctx.fillStyle = '#ff1e38';
+            ctx.fillRect(soccerState.goalieX - 20, 80, 40, 20);
+
+            // Animación Balón
+            if(soccerState.ballY < 220) {
+                soccerState.ballY -= 6;
+                if(soccerState.ballY <= 90) {
+                    if(Math.abs(soccerState.ballX - soccerState.goalieX) < 30) {
+                        // Parada
+                    } else if(soccerState.ballX > 180 && soccerState.ballX < 420) {
+                        soccerState.score++;
+                    }
+                    soccerState.ballY = 220;
+                    soccerState.ballX = 300;
+                }
+            }
+
+            // Balón
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(soccerState.ballX, soccerState.ballY, 10, 0, Math.PI*2);
+            ctx.fill();
+
+            document.getElementById('arcade-sport-hud').innerText = `Goles: ${soccerState.score} | Haz Clic para Chutar a Puerta`;
+        }
+
+        function clicArcadeSport(e) {
+            if(arcadeSportActual === 'basket') {
+                if(basketState.ballVY === 0) basketState.ballVY = -11;
+            } else if(arcadeSportActual === 'soccer') {
+                if(soccerState.ballY === 220) {
+                    const rect = e.target.getBoundingClientRect();
+                    soccerState.ballX = e.clientX - rect.left;
+                    soccerState.ballY = 219;
+                }
+            }
+        }
+
+        document.getElementById('arcade-sport-canvas')?.addEventListener('mousemove', (e) => {
+            if(arcadeSportActual === 'pingpong') {
+                const rect = e.target.getBoundingClientRect();
+                pingPongState.p1Y = e.clientY - rect.top - 35;
+            }
+        });
+
         /* MINIJUEGOS & SIMULADORES GAMING */
         let juegoActualTab = 'valorant';
         let gameInterval = null;
@@ -821,7 +1030,6 @@
             const canvas = document.getElementById('game-canvas');
             const rect = canvas.getBoundingClientRect();
             
-            // Corrección exacta de escala de clics entre tamaño CSS y resolución interna del Canvas
             const scaleX = canvas.width / rect.width;
             const scaleY = canvas.height / rect.height;
             const x = (event.clientX - rect.left) * scaleX;
@@ -842,9 +1050,7 @@
             if(!hit && gameScore >= 25) gameScore -= 25;
         }
 
-        function actualizarAjustesJuego() {
-            // Ajustes aplicados a la simulación
-        }
+        function actualizarAjustesJuego() {}
 
         const MISIONES_BASE = {
             diarias: [
@@ -1562,7 +1768,7 @@
         function abrirModalPublicarStudio() { toggleProfileDropdown(); openModal('studio-modal'); }
         function abrirAmigosAjustesDesdePerfil() { toggleProfileDropdown(); toggleSidebar(); }
 
-        window.onload = function() { cargarFeedComunidad(); reiniciarMinijuego(); };
+        window.onload = function() { cargarFeedComunidad(); reiniciarMinijuego(); iniciarJuegoArcade(); };
 
         function openModal(id) { const m = document.getElementById(id); if(m) m.style.display = 'flex'; }
         function closeModal(id) { const m = document.getElementById(id); if(m) m.style.display = 'none'; }
