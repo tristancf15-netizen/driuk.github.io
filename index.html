@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sitio web oficial de Driuk. Creador de contenido de videojuegos, Rocket League, Fortnite, gaming y canal de YouTube.">
+    <meta name="description" content="Driuk (DriukYT), creador de contenido y jugador competitivo asturiano de Fortnite en PC a 240 Hz. Fortnite Ranked con construcción, retos de alto nivel y herramientas gratuitas para optimizar FPS en Windows y Fortnite.">
     <title>Driuk | Youtuber & Gaming Creator</title>
 
     <!-- Firebase SDK v9 Compatibility -->
@@ -115,6 +115,26 @@
         header { text-align: center; padding: 30px 20px 10px 20px; }
         h1 { color: var(--primary-red); font-size: 3.8em; margin: 0; text-shadow: 0 0 20px var(--neon-glow); letter-spacing: 3px; }
         p.subtitle { color: var(--text-gray); font-size: 1.25em; margin-top: 8px; }
+
+        .seo-intro {
+            max-width: 900px; margin: 14px auto 8px; padding: 0 16px;
+            color: #ddd; font-size: 1rem; line-height: 1.65;
+        }
+        .fortnite-config-list {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px; margin-top: 15px;
+        }
+        .fortnite-config-item {
+            background: #0a0a0a; border: 1px solid #333; border-radius: 10px;
+            padding: 14px; color: #ddd;
+        }
+        .fortnite-config-item strong { display: block; color: var(--gold-color); margin-bottom: 6px; }
+        .fortnite-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .fortnite-links a {
+            display: inline-block; padding: 10px 15px; border-radius: 7px;
+            background: var(--primary-red); color: white; text-decoration: none; font-weight: bold;
+        }
+        .fortnite-links a.medal-link { background: #252525; border: 1px solid #555; }
 
         section {
             background-color: var(--card-bg); border: 1px solid #222; border-radius: 16px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
@@ -245,12 +265,14 @@
 
     <header>
         <h1>DRIUK</h1>
+        <p class="seo-intro"><strong>Driuk (DriukYT)</strong> es un creador de contenido y jugador competitivo asturiano de Fortnite en PC (240 Hz). Especializado en Fortnite Ranked con construcción, retos de alto nivel y desarrollo de herramientas gratuitas de optimización de FPS para Windows y Fortnite.</p>
         <p class="subtitle">Creador de Contenido & Gaming 🚀</p>
         <!-- Enlaces directos a YouTube, Twitch y Discord -->
         <div style="display:flex; justify-content:center; gap:12px; margin-top:15px; flex-wrap:wrap;">
             <a href="https://www.youtube.com/@driuk" target="_blank" style="background:#ff0000; color:white; padding:8px 16px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.9em; box-shadow:0 0 10px rgba(255,0,0,0.4);">📺 YouTube (@driuk)</a>
             <a href="https://www.twitch.tv/driukstrife" target="_blank" style="background:#9146FF; color:white; padding:8px 16px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.9em; box-shadow:0 0 10px rgba(145,70,255,0.4);">🔴 Twitch (driukstrife)</a>
             <a href="https://discord.gg/WDXTun5rfR" target="_blank" style="background:#5865F2; color:white; padding:8px 16px; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.9em; box-shadow:0 0 10px rgba(88,101,242,0.4);">💬 Servidor de Discord</a>
+            <a href="https://medal.tv/es/u/driuk" target="_blank" rel="noopener noreferrer" style="background:#252525; color:white; padding:8px 16px; border:1px solid #555; border-radius:6px; text-decoration:none; font-weight:bold; font-size:0.9em;">🎬 Medal.tv (@driuk)</a>
         </div>
     </header>
 
@@ -258,6 +280,23 @@
     <div class="layout-container">
         <!-- Feed Principal a la Izquierda -->
         <div class="feed-main">
+
+            <!-- PERFIL COMPETITIVO Y AJUSTES FORTNITE -->
+            <section id="driuk-fortnite-config" style="border-color:var(--gold-color);">
+                <h2 style="color:var(--gold-color);">🎮 Mis Ajustes de Fortnite (Driuk Config)</h2>
+                <p style="font-size:0.9em; color:#ccc; line-height:1.6;">Configuración de Driuk para jugar Fortnite en PC, priorizando una respuesta rápida y el máximo rendimiento.</p>
+                <div class="fortnite-config-list">
+                    <div class="fortnite-config-item"><strong>🖱️ Ratón</strong>800 DPI (1000 Hz)</div>
+                    <div class="fortnite-config-item"><strong>⌨️ Teclado</strong>Magnético (actuación 0.005 mm)</div>
+                    <div class="fortnite-config-item"><strong>🖥️ Monitor</strong>240 Hz</div>
+                    <div class="fortnite-config-item"><strong>⚡ Resolución y gráficos</strong>Rendimiento / FPS al máximo</div>
+                </div>
+                <div class="fortnite-links">
+                    <a class="medal-link" href="https://medal.tv/es/u/driuk" target="_blank" rel="noopener noreferrer">🎬 Ver clips de Driuk en Medal.tv</a>
+                    <a href="./Driuk_Optimizer_3.0.3.exe" download>⬇️ Descargar Driuk Optimizer 3.0.3 (Windows)</a>
+                </div>
+                <p style="font-size:0.82em; color:#999; margin:14px 0 0;">Instalador para Windows · Versión 3.0.3 · Descarga directa desde esta web.</p>
+            </section>
 
             <!-- ⚽🏀🏓 JUEGOS DEPORTIVOS ARCADE HTML5 (LIBRES DE COPYRIGHT) -->
             <section style="border-color:#00ff66;">
