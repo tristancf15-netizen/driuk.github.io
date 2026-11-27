@@ -10,6 +10,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Press+Start+2P&family=Rajdhani:wght@600;700&display=swap');
@@ -196,7 +197,7 @@
         .info-card h3 { color: var(--gold-color); margin-top: 0; font-size: 1.1em; }
         .tag-badge { background: var(--primary-red); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold; }
         
-        .game-canvas { width: 100%; height: 260px; background: #050505; border: 2px solid #333; border-radius: 8px; cursor: crosshair; display: block; }
+        .game-canvas { width: 100%; height: auto; aspect-ratio: 600 / 260; background: #050505; border: 2px solid #333; border-radius: 8px; cursor: crosshair; display: block; }
     
         /* Driuk Gaming Hub: visual showcase and local tools */
         .driuk-showcase{max-width:1160px;margin:12px auto 10px;padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;background:linear-gradient(115deg,#14080b,#111822 70%);border:1px solid #42303a;border-radius:16px;box-shadow:0 12px 35px #0008;box-sizing:border-box}
@@ -243,6 +244,9 @@
         @media(max-width:760px){.driuk-showcase{grid-template-columns:1fr;margin:10px 12px;padding:15px}.showcase-figure img{height:180px}.driuk-quick-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:7px}.driuk-quick-nav a{white-space:nowrap}.progress-grid{grid-template-columns:1fr}}
         @media(prefers-reduced-motion:reduce){.progress-meter span{transition:none}}
 
+    .user-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+        .inventory-actions button{background:#202b36;color:#eafaff;border:1px solid #3b5366;padding:6px 9px;border-radius:5px;cursor:pointer;margin:2px}
+        button:disabled{opacity:.55;cursor:not-allowed!important}
     </style>
 </head>
 <body>
@@ -282,8 +286,9 @@
 
         <div class="tab-content active" id="tab-amigos">
             <label style="font-size:0.8em; color:#888;">Añadir amigo por apodo o @handle:</label>
-            <input type="text" class="sidebar-input" id="friend-handle" placeholder="Apodo o @handle...">
-            <button class="sidebar-btn-sub" onclick="enviarSolicitudAmigo()">Enviar Solicitud</button>
+            <input type="text" class="sidebar-input" id="friend-handle" placeholder="Apodo o @handle..." disabled>
+            <button class="sidebar-btn-sub" type="button" disabled title="Pendiente de implementar con reglas seguras de Firebase">Solicitudes de amistad en desarrollo</button>
+            <p class="hub-small">Este control está desactivado hasta que se implemente la búsqueda por handle, aceptación/rechazo y reglas de acceso.</p>
 
             <div class="req-box">
                 <div class="req-title">Mis Amigos:</div>
@@ -294,7 +299,7 @@
         <div class="tab-content" id="tab-ajustes">
             <label style="font-size:0.8em; color:#888;">Foto de Perfil (URL Directa):</label>
             <input type="text" class="sidebar-input" id="avatar-url-input" placeholder="https://...">
-            <input type="file" id="avatar-file-input" accept="image/*" style="font-size:0.8em; color:#ccc; margin-top:5px;">
+            <input type="file" id="avatar-file-input" accept="image/jpeg,image/png,image/webp" style="font-size:0.8em; color:#ccc; margin-top:5px;">
             <button class="sidebar-btn-sub" onclick="guardarFotoPerfil()" style="margin-top:8px;">Guardar Foto</button>
 
             <label style="font-size:0.8em; color:#888; margin-top:12px;">Cambiar Apodo Visible:</label>
@@ -367,9 +372,9 @@
                 </div>
                 <div class="fortnite-links">
                     <a class="medal-link" href="https://medal.tv/es/u/driuk" target="_blank" rel="noopener noreferrer">🎬 Ver clips de Driuk en Medal.tv</a>
-                    <a href="./Driuk_Optimizer_3.0.3.exe" download>⬇️ Descargar Driuk Optimizer 3.0.3 (Windows)</a>
+                    <a href="./Driuk_Optimizer_3.0.4.exe" download>⬇️ Descargar Driuk Optimizer 3.0.4 (Windows)</a>
                 </div>
-                <p style="font-size:0.82em; color:#999; margin:14px 0 0;">Instalador para Windows · Versión 3.0.3 · Descarga directa desde esta web.</p>
+                <p style="font-size:0.82em; color:#999; margin:14px 0 0;">Instalador para Windows · Versión 3.0.4 · Descarga directa desde esta web.</p>
             </section>
 
             <!-- DRIUK PROGRESS HUB: datos guardados localmente en este navegador -->
@@ -473,9 +478,9 @@
                 <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Juegos 100% seguros y jugables directamente desde el navegador sin descargas.</p>
 
                 <div class="missions-filter" style="margin-bottom:15px;">
-                    <button class="mission-tab-btn active" onclick="switchArcadeSport('pingpong')">🏓 Ping Pong 2D</button>
-                    <button class="mission-tab-btn" onclick="switchArcadeSport('basket')">🏀 Baloncesto Triples</button>
-                    <button class="mission-tab-btn" onclick="switchArcadeSport('soccer')">⚽ Tanda de Penaltis</button>
+                    <button class="mission-tab-btn active" onclick="switchArcadeSport('pingpong', event)">🏓 Ping Pong 2D</button>
+                    <button class="mission-tab-btn" onclick="switchArcadeSport('basket', event)">🏀 Baloncesto Triples</button>
+                    <button class="mission-tab-btn" onclick="switchArcadeSport('soccer', event)">⚽ Tanda de Penaltis</button>
                 </div>
 
                 <div style="position:relative; text-align:center;">
@@ -487,12 +492,12 @@
             <!-- 🎮 MINIJUEGOS & SIMULADORES GAMING (VALORANT, FORTNITE, ROBLOX RIVALS) -->
             <section style="border-color:var(--gold-color);" id="gaming-minigames">
                 <h2 style="color:var(--gold-color);">🎮 SIMULADORES & MINIJUEGOS GAMING</h2>
-                <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Practica tu puntería con sensibilidad, resolución, miras y optimización de FPS ajustables.</p>
+                <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Minijuego de puntería de navegador con sensibilidad simulada, resolución del canvas y frecuencia de objetivos. No modifica los videojuegos reales ni mide sus FPS.</p>
                 
                 <div class="missions-filter" style="margin-bottom:15px;">
-                    <button class="mission-tab-btn active" onclick="switchGameTab('valorant')">Valorant Aim Trainer</button>
-                    <button class="mission-tab-btn" onclick="switchGameTab('fortnite')">Fortnite Build & Edit</button>
-                    <button class="mission-tab-btn" onclick="switchGameTab('roblox')">Roblox Rivals Arena</button>
+                    <button class="mission-tab-btn active" onclick="switchGameTab('valorant', event)">Aim Trainer · Valorant</button>
+                    <button class="mission-tab-btn" onclick="switchGameTab('fortnite', event)">Aim Trainer · Fortnite</button>
+                    <button class="mission-tab-btn" onclick="switchGameTab('roblox', event)">Aim Trainer · Roblox</button>
                 </div>
 
                 <div style="background:#0a0a0a; border:1px solid #333; padding:12px; border-radius:8px; margin-bottom:12px; display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
@@ -517,10 +522,10 @@
                         </select>
                     </div>
                     <div>
-                        <label style="font-size:0.75em; color:#aaa;">Modo FPS:</label>
+                        <label style="font-size:0.75em; color:#aaa;">Frecuencia de aparición de objetivos:</label>
                         <select id="game-fps-mode" class="sidebar-input" style="padding:6px; font-size:0.85em;" onchange="actualizarAjustesJuego()">
-                            <option value="240">Modo 240 FPS Ultra</option>
-                            <option value="unlimited">Ilimitado (Performance)</option>
+                            <option value="normal">Normal</option>
+                            <option value="fast">Rápida</option>
                         </select>
                     </div>
                 </div>
@@ -801,7 +806,7 @@
                     <div class="shop-title">🎮 Jugar 1 Partida Conmigo</div>
                     <div class="shop-desc">Partida privada en directo a Rocket League / Fortnite / CS2.</div>
                     <div class="shop-price">1,000 PTS</div>
-                    <button class="btn-buy-item" onclick="iniciarCanjeItem('Partida con Driuk', 1000, true)">Canjear</button>
+                    <button class="btn-buy-item" type="button" disabled title="Canje desactivado hasta que exista un sistema de reservas y validación del servidor">Canje desactivado temporalmente</button>
                 </div>
             </div>
 
@@ -964,6 +969,63 @@
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
         const db = firebase.database();
+        const storage = firebase.storage();
+
+        // Todo dato recibido de Firebase se trata como contenido no confiable.
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+        function safeHttpsURL(value) {
+            try {
+                const u = new URL(String(value || '').trim());
+                if (u.protocol !== 'https:' || u.username || u.password) return '';
+                return u.href;
+            } catch (_) { return ''; }
+        }
+        function safeYouTubeEmbed(value) {
+            try {
+                const u = new URL(String(value || '').trim());
+                if (u.protocol !== 'https:') return '';
+                let id = '';
+                if (u.hostname === 'youtu.be') id = u.pathname.split('/').filter(Boolean)[0] || '';
+                else if (['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)) {
+                    if (u.pathname === '/watch') id = u.searchParams.get('v') || '';
+                    else if (u.pathname.startsWith('/shorts/')) id = u.pathname.split('/')[2] || '';
+                    else if (u.pathname.startsWith('/embed/')) id = u.pathname.split('/')[2] || '';
+                }
+                return /^[A-Za-z0-9_-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : '';
+            } catch (_) { return ''; }
+        }
+        const SAFE_EFFECT_CLASSES = new Set(['font-orbitron','glow-name','cyan-name']);
+        function setAvatarElement(element, rawURL, fallback='U') {
+            if (!element) return;
+            const url = safeHttpsURL(rawURL);
+            element.replaceChildren();
+            element.style.backgroundImage = 'none';
+            if (!url) { element.textContent = String(fallback || 'U').charAt(0).toUpperCase(); return; }
+            const img = document.createElement('img');
+            img.src = url; img.alt = 'Foto de perfil'; img.referrerPolicy = 'no-referrer';
+            img.onerror = () => { element.replaceChildren(); element.textContent = String(fallback || 'U').charAt(0).toUpperCase(); };
+            element.appendChild(img);
+        }
+
+        let activeUserListeners = [];
+        function detachUserListeners() {
+            activeUserListeners.forEach(({ref, eventName, callback}) => { try { ref.off(eventName, callback); } catch (_) {} });
+            activeUserListeners = [];
+        }
+        function listenForUser(ref, eventName, callback, onError) {
+            const refKey = ref.toString();
+            activeUserListeners = activeUserListeners.filter(listener => {
+                if (listener.eventName === eventName && listener.ref.toString() === refKey) {
+                    try { listener.ref.off(listener.eventName, listener.callback); } catch (_) {}
+                    return false;
+                }
+                return true;
+            });
+            ref.on(eventName, callback, onError || (err => console.error('Firebase listener:', err)));
+            activeUserListeners.push({ref, eventName, callback});
+        }
 
         let usuarioActual = null;
         let allPostsData = [];
@@ -978,10 +1040,10 @@
         let basketState = { ballY: 220, ballVY: 0, score: 0, rimX: 480 };
         let soccerState = { ballX: 300, ballY: 220, goalieX: 300, score: 0 };
 
-        function switchArcadeSport(sport) {
+        function switchArcadeSport(sport, ev) {
             arcadeSportActual = sport;
-            document.querySelectorAll('.missions-filter .mission-tab-btn').forEach(b => b.classList.remove('active'));
-            if(event && event.target) event.target.classList.add('active');
+            document.querySelectorAll('#arcade-sports .mission-tab-btn').forEach(b => b.classList.remove('active'));
+            if(ev && ev.currentTarget) ev.currentTarget.classList.add('active');
             iniciarJuegoArcade();
         }
 
@@ -1159,7 +1221,7 @@
         document.getElementById('arcade-sport-canvas')?.addEventListener('mousemove', (e) => {
             if(arcadeSportActual === 'pingpong') {
                 const rect = e.target.getBoundingClientRect();
-                pingPongState.p1Y = e.clientY - rect.top - 35;
+                pingPongState.p1Y = Math.max(0, Math.min(210, e.clientY - rect.top - 35));
             }
         });
 
@@ -1169,11 +1231,14 @@
         let gameScore = 0;
         let gameHits = 0;
         let targets = [];
+        let aimPointer = {x:300, y:130};
+        let gameSensitivity = 1;
+        let gameCrosshair = 'punto';
 
-        function switchGameTab(juego) {
+        function switchGameTab(juego, ev) {
             juegoActualTab = juego;
-            document.querySelectorAll('.missions-filter .mission-tab-btn').forEach(b => b.classList.remove('active'));
-            if(event && event.target) event.target.classList.add('active');
+            document.querySelectorAll('#gaming-minigames .mission-tab-btn').forEach(b => b.classList.remove('active'));
+            if(ev && ev.currentTarget) ev.currentTarget.classList.add('active');
             reiniciarMinijuego();
         }
 
@@ -1212,7 +1277,8 @@
             ctx.fillStyle = '#0a0a0a';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            if(Math.random() < 0.03 && targets.length < 4) {
+            const spawnRate = document.getElementById('game-fps-mode')?.value === 'fast' ? 0.07 : 0.03;
+            if(Math.random() < spawnRate && targets.length < 4) {
                 targets.push({
                     x: Math.random() * (canvas.width - 60) + 30,
                     y: Math.random() * (canvas.height - 60) + 30,
@@ -1230,6 +1296,8 @@
                 ctx.stroke();
             });
 
+            if (gameCrosshair === 'punto') { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(aimPointer.x, aimPointer.y, 3, 0, Math.PI*2); ctx.fill(); }
+            else { ctx.strokeStyle = gameCrosshair === 'cruz' ? '#ff4655' : '#00ff88'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(aimPointer.x, aimPointer.y, 10, 0, Math.PI*2); ctx.moveTo(aimPointer.x-15, aimPointer.y); ctx.lineTo(aimPointer.x+15, aimPointer.y); ctx.moveTo(aimPointer.x, aimPointer.y-15); ctx.lineTo(aimPointer.x, aimPointer.y+15); ctx.stroke(); }
             const hud = document.getElementById('game-hud');
             if(hud) hud.innerText = `Puntuación: ${gameScore} | Aciertos: ${gameHits}`;
         }
@@ -1240,13 +1308,15 @@
             
             const scaleX = canvas.width / rect.width;
             const scaleY = canvas.height / rect.height;
-            const x = (event.clientX - rect.left) * scaleX;
-            const y = (event.clientY - rect.top) * scaleY;
+            const centerX = rect.width / 2, centerY = rect.height / 2;
+            const x = (centerX + ((event.clientX - rect.left) - centerX) * gameSensitivity) * scaleX;
+            const y = (centerY + ((event.clientY - rect.top) - centerY) * gameSensitivity) * scaleY;
+            aimPointer = {x:Math.max(0,Math.min(canvas.width,x)), y:Math.max(0,Math.min(canvas.height,y))};
 
             let hit = false;
             for(let i = targets.length - 1; i >= 0; i--) {
                 const t = targets[i];
-                const dist = Math.hypot(t.x - x, t.y - y);
+                const dist = Math.hypot(t.x - aimPointer.x, t.y - aimPointer.y);
                 if(dist <= t.radius) {
                     targets.splice(i, 1);
                     gameScore += 100;
@@ -1258,22 +1328,40 @@
             if(!hit && gameScore >= 25) gameScore -= 25;
         }
 
-        function actualizarAjustesJuego() {}
+        function actualizarAjustesJuego() {
+            const sens = Number(document.getElementById('game-sens')?.value || 1);
+            gameSensitivity = Number.isFinite(sens) ? Math.min(3, Math.max(0.1, sens)) : 1;
+            gameCrosshair = document.getElementById('game-crosshair')?.value || 'punto';
+            const res = document.getElementById('game-res')?.value || '1920x1080';
+            const [w,h] = res.split('x').map(Number);
+            const canvas = document.getElementById('game-canvas');
+            if (canvas && w > 0 && h > 0 && w <= 2560 && h <= 1440) { canvas.width = w; canvas.height = h; canvas.style.aspectRatio = `${w} / ${h}`; }
+            const hud = document.getElementById('game-hud');
+            if (hud) hud.textContent = `Puntuación: ${gameScore} | Aciertos: ${gameHits} · Sens ${gameSensitivity.toFixed(2)}x`;
+            if (gameInterval) actualizarYRenderizarJuego();
+        }
+        document.getElementById('game-canvas')?.addEventListener('mousemove', ev => {
+            const canvas = document.getElementById('game-canvas'); const rect = canvas.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const px = (ev.clientX-rect.left)*canvas.width/rect.width;
+            const py = (ev.clientY-rect.top)*canvas.height/rect.height;
+            aimPointer = {x:Math.max(0,Math.min(canvas.width,px)),y:Math.max(0,Math.min(canvas.height,py))};
+        });
 
         const MISIONES_BASE = {
             diarias: [
                 { id: 'm_d1', titulo: '💬 Escribe 1 mensaje en el Chat Global', pts: 50, req: 1, type: 'chat_count' },
-                { id: 'm_d2', titulo: '❤️ Da Like a una publicación', pts: 30, req: 1, type: 'likes_given' },
-                { id: 'm_d3', titulo: '👥 Ten al menos 1 amigo agregado', pts: 40, req: 1, type: 'friends_count' }
+                { id: 'm_d2', titulo: '🧩 Publica una configuración de comunidad', pts: 30, req: 1, type: 'community_configs_count' },
+                { id: 'm_d3', titulo: '📹 Publica un contenido en el feed', pts: 40, req: 1, type: 'posts_created' }
             ],
             semanales: [
-                { id: 'm_s1', titulo: '🌐 Publica 1 contenido en la web', pts: 150, req: 1, type: 'posts_created' }
+                { id: 'm_s1', titulo: '🌐 Publica 5 contenidos en la web', pts: 150, req: 5, type: 'posts_created' }
             ],
             mensuales: [
-                { id: 'm_m1', titulo: '🔔 Suscríbete a 3 usuarios', pts: 300, req: 3, type: 'subscriptions_count' }
+                { id: 'm_m1', titulo: '🎯 Publica 3 configuraciones de comunidad', pts: 300, req: 3, type: 'community_configs_count' }
             ],
             cuatrimestrales: [
-                { id: 'm_c1', titulo: '🏆 Consigue 5 amigos agregados', pts: 1000, req: 5, type: 'friends_count' }
+                { id: 'm_c1', titulo: '💡 Envía 5 propuestas de mejora', pts: 1000, req: 5, type: 'suggestions_count' }
             ],
             anuales: [
                 { id: 'm_a1', titulo: '🌟 Escribe 50 mensajes en la comunidad', pts: 3000, req: 50, type: 'chat_count' }
@@ -1287,29 +1375,29 @@
             { nombre: '🎨 Nombre Color Cian Neón', rareza: 'Legendario', valor: 800, tipo: 'glow', class: 'cyan-name', prob: 10 }
         ];
 
-        function registrarUsuario() {
+        async function registrarUsuario() {
             const email = document.getElementById('auth-email').value.trim();
-            const password = document.getElementById('auth-password').value.trim();
+            const password = document.getElementById('auth-password').value;
             const name = document.getElementById('auth-username').value.trim();
             let handle = document.getElementById('auth-handle').value.trim().toLowerCase();
-
-            if(!email || !password || !name) return alert("Por favor, completa todos los campos.");
-            if(!handle.startsWith('@')) handle = '@' + handle;
-
-            auth.createUserWithEmailAndPassword(email, password)
-                .then(userCredential => {
-                    const uid = userCredential.user.uid;
-                    const userObj = { uid: uid, displayName: name, handle: handle, email: email, points: 0 };
-                    db.ref('users/' + uid).set(userObj);
-                    alert("¡Cuenta creada con éxito!");
-                    closeModal('auth-modal');
-                })
-                .catch(err => alert("Error al registrarse: " + err.message));
+            if (!email || !password || !name || !handle) return alert('Completa apodo, handle, correo y contraseña.');
+            if (password.length < 6) return alert('La contraseña debe tener al menos 6 caracteres.');
+            if (name.length > 30 || !/^[a-z0-9_]{3,20}$/.test(handle.replace(/^@/, ''))) return alert('Apodo máximo 30 caracteres y handle de 3–20 caracteres (letras, números o _).');
+            if (!handle.startsWith('@')) handle = '@' + handle;
+            try {
+                const credential = await auth.createUserWithEmailAndPassword(email, password);
+                const uid = credential.user.uid;
+                await db.ref('users/' + uid).set({uid, displayName:name, handle, points:0, createdAt:Date.now()});
+                alert('Cuenta creada.');
+                closeModal('auth-modal');
+            } catch (err) {
+                alert('No se pudo completar el registro: ' + (err?.message || 'error desconocido'));
+            }
         }
 
         function iniciarSesion() {
             const email = document.getElementById('auth-email').value.trim();
-            const password = document.getElementById('auth-password').value.trim();
+            const password = document.getElementById('auth-password').value;
 
             if(!email || !password) return alert("Introduce tu correo y contraseña.");
 
@@ -1322,10 +1410,8 @@
         }
 
         function cerrarSesion() {
-            auth.signOut().then(() => {
-                alert("Has cerrado sesión.");
-                location.reload();
-            });
+            auth.signOut().then(() => { alert('Has cerrado sesión.'); location.reload(); })
+                .catch(err => alert('No se pudo cerrar sesión: ' + err.message));
         }
 
         auth.onAuthStateChanged(user => {
@@ -1334,6 +1420,7 @@
             const chatInput = document.getElementById('chat-input');
             const chatBtn = document.getElementById('chat-btn');
 
+            detachUserListeners();
             if (user) {
                 usuarioActual = user;
                 if(loginBtn) loginBtn.style.display = 'none';
@@ -1341,12 +1428,7 @@
                     avatar.style.display = 'flex';
                     db.ref('users/' + user.uid).once('value', snap => {
                         const d = snap.val() || {};
-                        if(d.photoURL) {
-                            avatar.style.backgroundImage = `url(${d.photoURL})`;
-                            avatar.innerText = '';
-                        } else {
-                            avatar.innerText = (d.displayName || 'U').charAt(0).toUpperCase();
-                        }
+                        setAvatarElement(avatar, d.photoURL, d.displayName || 'U');
                     });
                 }
                 if(chatInput) { chatInput.disabled = false; chatInput.placeholder = "Escribe un mensaje..."; }
@@ -1361,6 +1443,7 @@
                     renderMisiones();
                 });
             } else {
+                detachUserListeners();
                 usuarioActual = null;
                 if(loginBtn) loginBtn.style.display = 'block';
                 if(avatar) avatar.style.display = 'none';
@@ -1371,7 +1454,7 @@
 
         function escucharPuntosUsuario() {
             if(!usuarioActual) return;
-            db.ref(`users/${usuarioActual.uid}/points`).on('value', snap => {
+            listenForUser(db.ref(`users/${usuarioActual.uid}/points`), 'value', snap => {
                 const el = document.getElementById('widget-points');
                 if(el) el.innerText = `${(snap.val() || 0).toLocaleString()} PUNTOS`;
             });
@@ -1384,7 +1467,7 @@
             const dpiCurr = parseFloat(document.getElementById('conv-curr-dpi').value);
             const dpiTarget = parseFloat(document.getElementById('conv-target-dpi').value);
 
-            if(!sens || !dpiCurr || !dpiTarget) return alert("Introduce valores válidos.");
+            if(!Number.isFinite(sens) || !Number.isFinite(dpiCurr) || !Number.isFinite(dpiTarget) || sens <= 0 || dpiCurr <= 0 || dpiTarget <= 0) return alert("Introduce valores positivos y válidos.");
 
             const edpi = sens * dpiCurr;
             const targetSens = (edpi / dpiTarget).toFixed(2);
@@ -1396,28 +1479,31 @@
 
         function copiarSensResultado() {
             if(!ultimaSensCalculada) return;
-            navigator.clipboard.writeText(ultimaSensCalculada);
-            alert(`¡Sensibilidad ${ultimaSensCalculada} copiada al portapapeles!`);
+            if (!navigator.clipboard?.writeText) return alert('El navegador no permite copiar automáticamente en este contexto. Copia el valor manualmente.');
+            navigator.clipboard.writeText(ultimaSensCalculada).then(() => alert(`Sensibilidad ${ultimaSensCalculada} copiada.`)).catch(() => alert('No se pudo copiar. Copia el valor manualmente.'));
         }
 
         /* AJUSTES PERSONALES POR CUENTA / SMURF */
         function guardarMisAjustesPrivados() {
             if(!usuarioActual) return alert("Inicia sesión para guardar tus ajustes.");
             const juego = document.getElementById('my-game-select').value;
+            if (!['fortnite','cs2','rocket_league','valorant'].includes(juego)) return alert('Videojuego no válido.');
             const textoConfig = document.getElementById('my-game-config-text').value.trim();
 
+            if (textoConfig.length > 5000) return alert('La configuración no puede superar 5.000 caracteres.');
             db.ref(`user_private_configs/${usuarioActual.uid}/${juego}`).set(textoConfig).then(() => {
-                alert("¡Configuración guardada en tu cuenta de forma segura!");
-            });
+                alert('Configuración guardada en tu cuenta.');
+            }).catch(err => alert('No se pudo guardar: ' + err.message));
         }
 
         function cargarMisAjustesPrivados() {
             if(!usuarioActual) return;
             const juego = document.getElementById('my-game-select').value;
-            db.ref(`user_private_configs/${usuarioActual.uid}/${juego}`).once('value', snap => {
+            if (!['fortnite','cs2','rocket_league','valorant'].includes(juego)) return alert('Videojuego no válido.');
+            db.ref(`user_private_configs/${usuarioActual.uid}/${juego}`).once('value').then(snap => {
                 const val = snap.val() || '';
-                document.getElementById('my-game-config-text').value = val;
-            });
+                document.getElementById('my-game-config-text').value = typeof val === 'string' ? val : '';
+            }).catch(err => alert('No se pudieron cargar los ajustes: ' + err.message));
         }
 
         /* PUBLICAR CONFIGURACIONES DE LA COMUNIDAD (CUESTIONARIO) */
@@ -1426,96 +1512,77 @@
             openModal('publish-config-modal');
         }
 
-        function publicarConfiguracionComunidad() {
-            if(!usuarioActual) return;
+        async function publicarConfiguracionComunidad() {
+            if (!usuarioActual) return alert("Inicia sesión para publicar tus ajustes.");
             const juego = document.getElementById('pub-conf-game').value;
             const sens = document.getElementById('pub-conf-sens').value.trim();
             const resolucion = document.getElementById('pub-conf-res').value.trim();
             const crosshair = document.getElementById('pub-conf-crosshair').value.trim();
             const custom = document.getElementById('pub-conf-custom').value.trim();
-
-            if(!sens) return alert("Por favor, al menos indica la sensibilidad y DPI.");
-
-            db.ref('users/' + usuarioActual.uid).once('value', uSnap => {
-                const authorName = (uSnap.val() || {}).displayName || 'Usuario';
-                db.ref('community_configs').push({
-                    uid: usuarioActual.uid,
-                    authorName: authorName,
-                    juego: juego,
-                    sens: sens,
-                    resolucion: resolucion || 'No especificada',
-                    crosshair: crosshair || 'Por defecto',
-                    custom: custom || 'Ninguno',
-                    timestamp: Date.now()
-                }).then(() => {
-                    alert("¡Configuración publicada correctamente en la comunidad!");
-                    closeModal('publish-config-modal');
-                    document.getElementById('pub-conf-sens').value = '';
-                    document.getElementById('pub-conf-res').value = '';
-                    document.getElementById('pub-conf-crosshair').value = '';
-                    document.getElementById('pub-conf-custom').value = '';
-                });
-            });
+            if (!['Fortnite','Counter-Strike 2','Rocket League','Valorant'].includes(juego)) return alert('Videojuego no válido.');
+            if (!sens) return alert('Por favor, al menos indica la sensibilidad y DPI.');
+            if (sens.length > 120 || resolucion.length > 80 || crosshair.length > 120 || custom.length > 500) return alert('Uno de los campos supera su límite de longitud.');
+            try {
+                const uSnap = await db.ref('users/' + usuarioActual.uid).once('value');
+                const authorName = String((uSnap.val() || {}).displayName || 'Usuario').slice(0,30);
+                await db.ref('community_configs').push({uid:usuarioActual.uid, authorName, juego, sens, resolucion:resolucion || 'No especificada', crosshair:crosshair || 'Por defecto', custom:custom || 'Ninguno', timestamp:Date.now()});
+                alert('¡Configuración publicada correctamente en la comunidad!');
+                closeModal('publish-config-modal');
+                ['pub-conf-sens','pub-conf-res','pub-conf-crosshair','pub-conf-custom'].forEach(id => document.getElementById(id).value = '');
+                renderMisiones();
+            } catch (err) { alert('No se pudo publicar la configuración: ' + err.message); }
         }
 
         function cargarConfigsComunidad() {
-            db.ref('community_configs').limitToLast(20).on('value', snap => {
+            listenForUser(db.ref('community_configs').limitToLast(20), 'value', snap => {
                 const container = document.getElementById('community-configs-list');
                 if(!container) return;
                 container.innerHTML = '';
                 if(!snap.exists()) return container.innerHTML = '<p style="color:#888;">No hay configuraciones publicadas aún.</p>';
 
                 snap.forEach(child => {
-                    const cfg = child.val();
+                    const cfg = child.val() || {};
                     container.innerHTML += `
                         <div class="item-card-inv" style="display:flex; flex-direction:column; align-items:flex-start; gap:6px;">
                             <div style="display:flex; justify-content:space-between; width:100%;">
-                                <strong style="color:var(--primary-red);">${cfg.authorName}</strong>
-                                <span class="tag-badge">${cfg.juego}</span>
+                                <strong style="color:var(--primary-red);">${escapeHTML(cfg.authorName)}</strong>
+                                <span class="tag-badge">${escapeHTML(cfg.juego)}</span>
                             </div>
                             <div style="font-size:0.85em; color:#ccc;">
-                                <div>⚡ <strong>Sens/DPI:</strong> ${cfg.sens}</div>
-                                <div>🖥️ <strong>Resolución:</strong> ${cfg.resolucion}</div>
-                                <div>🎯 <strong>Mira:</strong> ${cfg.crosshair}</div>
-                                <div>📌 <strong>Notas:</strong> ${cfg.custom}</div>
+                                <div>⚡ <strong>Sens/DPI:</strong> ${escapeHTML(cfg.sens)}</div>
+                                <div>🖥️ <strong>Resolución:</strong> ${escapeHTML(cfg.resolucion)}</div>
+                                <div>🎯 <strong>Mira:</strong> ${escapeHTML(cfg.crosshair)}</div>
+                                <div>📌 <strong>Notas:</strong> ${escapeHTML(cfg.custom)}</div>
                             </div>
                         </div>
                     `;
                 });
-            });
+            }, err => { const el = document.getElementById('community-configs-list'); if (el) el.textContent = 'No se pudieron cargar configuraciones: ' + err.message; });
         }
 
         /* INSCRIPCIÓN EN TORNEOS CON ID DE JUEGO */
-        function inscribirseTorneo(juego) {
-            if(!usuarioActual) return alert("Inicia sesión para inscribirte en el torneo.");
-            
+        async function inscribirseTorneo(juego) {
+            if (!usuarioActual) return alert('Inicia sesión para inscribirte en el torneo.');
+            if (!['fortnite','rocket_league'].includes(juego)) return alert('Torneo no válido.');
             const rankSelect = document.getElementById(juego === 'fortnite' ? 'user-fortnite-rank' : 'user-rl-rank');
             const inputId = document.getElementById(juego === 'fortnite' ? 'fn-game-id' : 'rl-game-id');
-            
-            const rango = rankSelect ? rankSelect.value : 'General';
-            const gameId = inputId ? inputId.value.trim() : '';
-
-            if(!gameId) return alert("⚠️ Por favor, introduce tu ID de juego o usuario para que Driuk pueda agregarte.");
-
-            db.ref('users/' + usuarioActual.uid).once('value', uSnap => {
+            const rango = rankSelect?.value || 'General';
+            const gameId = inputId?.value.trim() || '';
+            if (!gameId) return alert('Introduce tu ID de juego.');
+            if (gameId.length > 40) return alert('El ID no puede superar 40 caracteres.');
+            try {
+                const uSnap = await db.ref('users/' + usuarioActual.uid).once('value');
                 const uData = uSnap.val() || {};
-                const displayName = uData.displayName || uData.handle || 'Usuario';
-
-                db.ref(`tournament_enrollments/${juego}/${usuarioActual.uid}`).set({
-                    uid: usuarioActual.uid,
-                    displayName: displayName,
-                    gameId: gameId,
-                    rango: rango,
-                    timestamp: Date.now()
-                }).then(() => {
-                    alert(`🏆 ¡Inscripción confirmada en ${juego === 'fortnite' ? 'Fortnite' : 'Rocket League'} (${rango}) con ID: ${gameId}!`);
-                    if(inputId) inputId.value = '';
-                });
-            });
+                const displayName = String(uData.displayName || uData.handle || 'Usuario').slice(0,30);
+                await db.ref(`tournament_enrollments/${juego}/${usuarioActual.uid}`).set({uid:usuarioActual.uid, displayName, gameId, rango, timestamp:Date.now()});
+                alert(`🏆 ¡Inscripción confirmada en ${juego === 'fortnite' ? 'Fortnite' : 'Rocket League'} (${rango}) con ID: ${gameId}!`);
+                if (inputId) inputId.value = '';
+            } catch (err) { alert('No se pudo completar la inscripción: ' + err.message); }
         }
 
         /* VER LISTA DE INSCRITOS Y RANGOS */
         function verInscritos(juego) {
+            if (!['fortnite','rocket_league'].includes(juego)) return alert('Torneo no válido.');
             openModal(juego === 'fortnite' ? 'fn-enrolled-modal' : 'rl-enrolled-modal');
             db.ref(`tournament_enrollments/${juego}`).once('value', snap => {
                 const container = document.getElementById(juego === 'fortnite' ? 'fn-enrolled-list' : 'rl-enrolled-list');
@@ -1524,57 +1591,56 @@
                 if(!snap.exists()) return container.innerHTML = '<p style="color:#888;">No hay participantes inscritos todavía.</p>';
 
                 snap.forEach(child => {
-                    const data = child.val();
+                    const data = child.val() || {};
                     container.innerHTML += `
                         <div class="item-card-inv" style="display:flex; justify-content:space-between; align-items:center;">
                             <div>
-                                <strong style="color:var(--gold-color);">${data.displayName}</strong>
-                                <div style="font-size:0.8em; color:#aaa;">ID: <code style="color:#00ffff;">${data.gameId}</code></div>
+                                <strong style="color:var(--gold-color);">${escapeHTML(data.displayName)}</strong>
+                                <div style="font-size:0.8em; color:#aaa;">ID: <code style="color:#00ffff;">${escapeHTML(data.gameId)}</code></div>
                             </div>
-                            <span class="tag-badge" style="background:var(--primary-red);">${data.rango}</span>
+                            <span class="tag-badge" style="background:var(--primary-red);">${escapeHTML(data.rango)}</span>
                         </div>
                     `;
                 });
-            });
+            }, err => { const el = document.getElementById(juego === 'fortnite' ? 'fn-enrolled-list' : 'rl-enrolled-list'); if (el) el.textContent = 'No se pudieron cargar los inscritos: ' + err.message; });
         }
 
-        function enviarPropuesta() {
-            if(!usuarioActual) return alert("Inicia sesión para enviar propuestas.");
+        async function enviarPropuesta() {
+            if (!usuarioActual) return alert('Inicia sesión para enviar propuestas.');
             const ahora = Date.now();
             if (ahora - ultimaPropuestaTiempo < 5 * 60 * 1000) {
                 const restanteSec = Math.ceil((5 * 60 * 1000 - (ahora - ultimaPropuestaTiempo)) / 1000);
                 return alert(`⏳ Debes esperar ${Math.ceil(restanteSec/60)} minutos para enviar otra propuesta.`);
             }
-
             const input = document.getElementById('suggestion-input');
-            const texto = input.value.trim();
-            if(!texto) return alert("Escribe tu propuesta.");
-
-            ultimaPropuestaTiempo = ahora;
-
-            db.ref('users/' + usuarioActual.uid).once('value', uSnap => {
-                const myName = (uSnap.val() || {}).displayName || 'Usuario';
-                db.ref('suggestions').push({
-                    authorName: myName,
-                    texto: texto,
-                    timestamp: Date.now()
-                });
-                db.ref(`users/${usuarioActual.uid}/points`).transaction(c => (c || 0) + 15);
-                alert("¡Propuesta enviada! Has ganado +15 PTS.");
-                input.value = '';
-            });
+            const texto = input?.value.trim() || '';
+            if (!texto) return alert('Escribe tu propuesta.');
+            if (texto.length > 300) return alert('La propuesta no puede superar 300 caracteres.');
+            try {
+                const userSnap = await db.ref('users/' + usuarioActual.uid).once('value');
+                const myName = String((userSnap.val() || {}).displayName || 'Usuario').slice(0,30);
+                const suggestionRef = db.ref('suggestions').push();
+                await suggestionRef.set({uid:usuarioActual.uid, authorName:myName, texto, timestamp:Date.now()});
+                const result = await db.ref(`users/${usuarioActual.uid}/points`).transaction(current => (Number(current) || 0) + 15);
+                if (!result.committed) {
+                    await suggestionRef.remove().catch(() => {});
+                    throw new Error('No se pudieron asignar los puntos; se ha intentado retirar la propuesta sin recompensa.');
+                }
+                ultimaPropuestaTiempo = Date.now();
+                alert('Propuesta enviada. +15 puntos.'); input.value = ''; renderMisiones();
+            } catch (err) { alert('No se pudo enviar la propuesta: ' + err.message); }
         }
 
         function cargarPropuestas() {
-            db.ref('suggestions').limitToLast(20).on('value', snap => {
+            listenForUser(db.ref('suggestions').limitToLast(20), 'value', snap => {
                 const container = document.getElementById('suggestions-list');
                 if(!container) return;
                 container.innerHTML = '';
                 if(!snap.exists()) return container.innerHTML = '<p style="color:#888; font-size:0.85em;">Aún no hay propuestas. ¡Sé el primero en aportar una!</p>';
 
                 snap.forEach(child => {
-                    const data = child.val();
-                    container.innerHTML += `<div class="chat-msg" style="border-left-color:var(--gold-color);"><strong>${data.authorName}:</strong> ${data.texto}</div>`;
+                    const data = child.val() || {};
+                    container.innerHTML += `<div class="chat-msg" style="border-left-color:var(--gold-color);"><strong>${escapeHTML(data.authorName)}:</strong> ${escapeHTML(data.texto)}</div>`;
                 });
             });
         }
@@ -1585,11 +1651,12 @@
             const fileInput = document.getElementById('avatar-file-input');
 
             if (fileInput && fileInput.files && fileInput.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) { aplicarFotoURL(e.target.result); };
-                reader.readAsDataURL(fileInput.files[0]);
+                const file = fileInput.files[0];
+                if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024) return alert('Usa JPG, PNG o WebP de máximo 2 MB. Sube la imagen a un servicio HTTPS y pega el enlace.');
+                return alert('La subida directa de avatar está pendiente de reglas seguras de Firebase Storage. Pega una URL HTTPS de la imagen.');
             } else if (url) {
-                aplicarFotoURL(url);
+                if (!safeHttpsURL(url)) return alert('La URL debe ser HTTPS y válida.');
+                aplicarFotoURL(safeHttpsURL(url));
             } else {
                 alert("Introduce una URL válida o selecciona un archivo de imagen.");
             }
@@ -1598,12 +1665,9 @@
         function aplicarFotoURL(url) {
             db.ref('users/' + usuarioActual.uid).update({ photoURL: url }).then(() => {
                 const avatar = document.getElementById('user-avatar');
-                if(avatar) {
-                    avatar.style.backgroundImage = `url(${url})`;
-                    avatar.innerText = '';
-                }
-                alert("¡Foto de perfil actualizada con éxito!");
-            });
+                setAvatarElement(avatar, url, 'U');
+                alert('¡Foto de perfil actualizada con éxito!');
+            }).catch(err => alert('No se pudo guardar la foto: ' + err.message));
         }
 
         function actualizarPerfilYHandle() {
@@ -1611,7 +1675,9 @@
             const newName = document.getElementById('new-displayname-input').value.trim();
             let newHandle = document.getElementById('new-handle-input').value.trim().toLowerCase();
 
+            if(newName.length > 30) return alert('El apodo no puede superar 30 caracteres.');
             if(newHandle && !newHandle.startsWith('@')) newHandle = '@' + newHandle;
+            if(newHandle && !/^@[a-z0-9_]{3,20}$/.test(newHandle)) return alert('El handle debe tener entre 3 y 20 letras, números o guiones bajos.');
 
             const updates = {};
             if(newName) updates.displayName = newName;
@@ -1620,9 +1686,9 @@
             if(Object.keys(updates).length === 0) return alert("Introduce al menos un campo para actualizar.");
 
             db.ref('users/' + usuarioActual.uid).update(updates).then(() => {
-                alert("¡Perfil actualizado correctamente!");
+                alert('¡Perfil actualizado correctamente!');
                 location.reload();
-            });
+            }).catch(err => alert('No se pudo actualizar el perfil: ' + err.message));
         }
 
         function verMiPropioCanal() {
@@ -1633,226 +1699,282 @@
                 const d = snap.val() || {};
                 document.getElementById('chan-title').innerText = d.displayName || d.handle || 'Mi Canal';
                 const av = document.getElementById('chan-avatar');
-                if(d.photoURL) { av.style.backgroundImage = `url(${d.photoURL})`; av.innerText = ''; }
-                else { av.innerText = (d.displayName || 'U').charAt(0).toUpperCase(); }
+                setAvatarElement(av, d.photoURL, d.displayName || 'U');
             });
 
-            db.ref('posts').orderByChild('uid').equalTo(usuarioActual.uid).on('value', snap => {
+            listenForUser(db.ref('posts').orderByChild('uid').equalTo(usuarioActual.uid), 'value', snap => {
                 const list = document.getElementById('chan-posts-list');
                 list.innerHTML = '';
                 if(!snap.exists()) return list.innerHTML = '<p style="color:#888;">No has publicado nada todavía.</p>';
                 snap.forEach(c => {
-                    const p = c.val();
-                    list.innerHTML += `<div class="post-card"><strong>${p.titulo}</strong><p style="font-size:0.8em; color:#aaa; margin:4px 0;">${p.descripcion || ''}</p></div>`;
+                    const p = c.val() || {};
+                    list.innerHTML += `<div class="post-card"><strong>${escapeHTML(p.titulo || 'Publicación')}</strong><p style="font-size:0.8em; color:#aaa; margin:4px 0;">${escapeHTML(p.descripcion || '')}</p></div>`;
                 });
             });
         }
 
+        function missionPeriodKey(category = categoriaMisionActual, now = new Date()) {
+            const pad = n => String(n).padStart(2, '0');
+            const y = now.getFullYear(), m = now.getMonth();
+            if (category === 'diarias') return `D-${y}-${pad(m+1)}-${pad(now.getDate())}`;
+            if (category === 'semanales') { const monday = new Date(y,m,now.getDate() - ((now.getDay()+6)%7)); return `W-${monday.getFullYear()}-${pad(monday.getMonth()+1)}-${pad(monday.getDate())}`; }
+            if (category === 'mensuales') return `M-${y}-${pad(m+1)}`;
+            if (category === 'cuatrimestrales') return `C-${y}-${Math.floor(m/4)+1}`;
+            return `Y-${y}`;
+        }
+        function nextMissionReset(category = categoriaMisionActual, now = new Date()) {
+            const reset = new Date(now); reset.setHours(0,0,0,0);
+            if (category === 'diarias') reset.setDate(reset.getDate()+1);
+            else if (category === 'semanales') reset.setDate(reset.getDate() + (((8 - reset.getDay()) % 7) || 7));
+            else if (category === 'mensuales') reset.setMonth(reset.getMonth()+1,1);
+            else if (category === 'cuatrimestrales') { const nextMonth = (Math.floor(reset.getMonth()/4)+1)*4; reset.setFullYear(reset.getFullYear() + Math.floor(nextMonth/12), nextMonth%12, 1); }
+            else reset.setFullYear(reset.getFullYear()+1,0,1);
+            return reset;
+        }
         function actualizarContadorMisiones() {
             const timerEl = document.getElementById('mission-timer');
-            if(!timerEl) return;
-            const now = new Date();
-            let nextReset = new Date();
-
-            if (categoriaMisionActual === 'diarias') nextReset.setHours(24,0,0,0);
-            else if (categoriaMisionActual === 'semanales') { nextReset.setDate(now.getDate() + (7 - now.getDay())); nextReset.setHours(24,0,0,0); }
-            else if (categoriaMisionActual === 'mensuales') nextReset = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-            else if (categoriaMisionActual === 'cuatrimestrales') nextReset = new Date(now.getFullYear(), now.getMonth() + 4, 1);
-            else nextReset = new Date(now.getFullYear() + 1, 0, 1);
-
-            const diff = nextReset - now;
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((diff / (1000 * 60)) % 60);
-            const seconds = Math.floor((diff / 1000) % 60);
-
-            timerEl.innerText = `Se reinician en: ${hours}h ${minutes}m ${seconds}s`;
+            if (!timerEl) return;
+            const diff = Math.max(0, nextMissionReset() - new Date());
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff % 86400000) / 3600000);
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+            timerEl.innerText = `Se reinician en: ${days}d ${hours}h ${minutes}m ${seconds}s`;
         }
         setInterval(actualizarContadorMisiones, 1000);
 
         async function renderMisiones() {
             const container = document.getElementById('missions-list');
-            if(!container) return;
-            container.innerHTML = '<p style="color:#888;">Verificando misiones...</p>';
+            if (!container) return;
+            container.innerHTML = '<p style="color:#888;">Verificando misiones…</p>';
             const misiones = MISIONES_BASE[categoriaMisionActual] || [];
             actualizarContadorMisiones();
-
-            if(!usuarioActual) {
-                container.innerHTML = '';
-                misiones.forEach(m => {
-                    container.innerHTML += `<div class="mission-card"><div class="mission-info"><h4>${m.titulo}</h4><p class="mission-reward">+${m.pts} PTS</p></div><button class="btn-claim-mission" disabled>Inicia Sesión</button></div>`;
-                });
+            if (!usuarioActual) {
+                container.innerHTML = misiones.map(m => `<div class="mission-card"><div class="mission-info"><h4>${escapeHTML(m.titulo)}</h4><p class="mission-reward">+${m.pts} PTS</p></div><button class="btn-claim-mission" disabled>Inicia sesión</button></div>`).join('');
                 return;
             }
-
-            const claimedSnap = await db.ref(`user_missions/${usuarioActual.uid}`).once('value');
-            const claimed = claimedSnap.val() || {};
-            container.innerHTML = '';
-
-            for (let m of misiones) {
-                const isClaimed = claimed[m.id] === true;
-                const progreso = await verificarProgresoMision(m);
-                const cumplida = progreso >= m.req;
-
-                let btnHtml = isClaimed 
-                    ? `<button class="btn-claim-mission" disabled style="background:#222; color:#00ff66;">✓ Reclamado</button>`
-                    : cumplida 
-                        ? `<button class="btn-claim-mission" id="btn-m-${m.id}" onclick="reclamarMisionAntidelay('${m.id}', ${m.pts})">Reclamar +${m.pts} PTS 🚀</button>`
-                        : `<button class="btn-claim-mission" disabled style="background:#1a1a1a; color:#666;">(${progreso}/${m.req}) Incompleta</button>`;
-
-                container.innerHTML += `<div class="mission-card"><div class="mission-info"><h4>${m.titulo}</h4><p class="mission-reward">+${m.pts} PUNTOS — Progreso: ${progreso}/${m.req}</p></div>${btnHtml}</div>`;
+            try {
+                const periodKey = missionPeriodKey();
+                const claimedSnap = await db.ref(`user_missions/${usuarioActual.uid}/${periodKey}`).once('value');
+                const claimed = claimedSnap.val() || {};
+                const rows = [];
+                for (const m of misiones) {
+                    const progreso = await verificarProgresoMision(m);
+                    const isClaimed = claimed[m.id] === true;
+                    const cumplida = progreso >= m.req;
+                    const button = isClaimed
+                        ? '<button class="btn-claim-mission" disabled>✓ Reclamado</button>'
+                        : cumplida
+                            ? `<button class="btn-claim-mission" data-claim-mission="${escapeHTML(m.id)}" data-claim-points="${m.pts}">Reclamar +${m.pts} PTS</button>`
+                            : `<button class="btn-claim-mission" disabled>(${progreso}/${m.req}) Incompleta</button>`;
+                    rows.push(`<div class="mission-card"><div class="mission-info"><h4>${escapeHTML(m.titulo)}</h4><p class="mission-reward">+${m.pts} PUNTOS — Progreso: ${progreso}/${m.req}</p></div>${button}</div>`);
+                }
+                container.innerHTML = rows.join('') || '<p class="muted">No hay misiones en esta categoría.</p>';
+            } catch (err) {
+                console.error('Error al cargar misiones:', err);
+                container.innerHTML = '<p style="color:#ff8795;">No se pudieron cargar las misiones. Comprueba la conexión y los permisos de Firebase.</p>';
             }
         }
-
+        function missionStartTimestamp(category = categoriaMisionActual, now = new Date()) {
+            const start = new Date(now); start.setHours(0,0,0,0);
+            if (category === 'diarias') return start.getTime();
+            if (category === 'semanales') { start.setDate(start.getDate() - ((start.getDay()+6)%7)); return start.getTime(); }
+            if (category === 'mensuales') { start.setDate(1); return start.getTime(); }
+            if (category === 'cuatrimestrales') { start.setMonth(Math.floor(start.getMonth()/4)*4, 1); return start.getTime(); }
+            start.setMonth(0,1); return start.getTime();
+        }
         async function verificarProgresoMision(m) {
             if (!usuarioActual) return 0;
             const uid = usuarioActual.uid;
-            if (m.type === 'chat_count') {
-                const snap = await db.ref('chat_global').orderByChild('uid').equalTo(uid).once('value');
-                return snap.numChildren();
-            } else if (m.type === 'posts_created') {
-                const snap = await db.ref('posts').orderByChild('uid').equalTo(uid).once('value');
-                return snap.numChildren();
-            } else if (m.type === 'friends_count') {
-                const snap = await db.ref('friends/' + uid).once('value');
-                return snap.numChildren();
-            }
-            return 0;
+            const pathByType = {chat_count:'chat_global', posts_created:'posts', community_configs_count:'community_configs', suggestions_count:'suggestions'};
+            const path = pathByType[m.type];
+            if (!path) return 0;
+            const snap = await db.ref(path).orderByChild('uid').equalTo(uid).once('value');
+            const periodStart = missionStartTimestamp();
+            let count = 0;
+            snap.forEach(child => { const data = child.val() || {}; if (Number(data.timestamp) >= periodStart) count++; });
+            return count;
         }
 
-        function reclamarMisionAntidelay(misionId, cantidad) {
-            if(!usuarioActual) return;
-            const btn = document.getElementById(`btn-m-${misionId}`);
-            if(btn) { btn.disabled = true; btn.innerText = "Procesando..."; }
-
-            const claimedRef = db.ref(`user_missions/${usuarioActual.uid}/${misionId}`);
-            claimedRef.once('value', snap => {
-                if(!snap.exists()) {
-                    db.ref(`users/${usuarioActual.uid}/points`).transaction(c => (c || 0) + cantidad);
-                    claimedRef.set(true);
-                    alert(`¡Enhorabuena! Has ganado +${cantidad} PUNTOS.`);
-                }
-                renderMisiones();
-            });
+        async function reclamarMisionAntidelay(misionId, cantidad) {
+            if (!usuarioActual || !/^[a-z0-9_]+$/.test(misionId)) return;
+            const mission = Object.values(MISIONES_BASE).flat().find(item => item.id === misionId);
+            if (!mission || mission.pts !== cantidad) return alert('Misión o recompensa no válida.');
+            const btn = document.querySelector(`[data-claim-mission="${misionId}"]`);
+            if (btn) { btn.disabled = true; btn.textContent = 'Procesando…'; }
+            const uid = usuarioActual.uid;
+            const claimedRef = db.ref(`user_missions/${uid}/${missionPeriodKey()}/${misionId}`);
+            try {
+                const progress = await verificarProgresoMision(mission);
+                if (progress < mission.req) { alert('La misión aún no está completada.'); return; }
+                const result = await claimedRef.transaction(current => current === true ? undefined : true);
+                if (!result.committed) { alert('Esta misión ya se ha reclamado en el periodo actual.'); return renderMisiones(); }
+                const pointsResult = await db.ref(`users/${uid}/points`).transaction(current => (Number(current) || 0) + mission.pts);
+                if (!pointsResult.committed) throw new Error('No se pudo confirmar la recompensa.');
+                alert(`Misión completada: +${cantidad} puntos.`);
+            } catch (err) {
+                await claimedRef.remove().catch(() => {});
+                alert('No se pudo reclamar la misión: ' + err.message);
+            } finally { renderMisiones(); }
         }
+        document.addEventListener('click', event => {
+            const btn = event.target.closest('[data-claim-mission]');
+            if (!btn) return;
+            reclamarMisionAntidelay(btn.dataset.claimMission, Number(btn.dataset.claimPoints));
+        });
 
-        function comprarCajaOpcion() {
-            if(!usuarioActual) return alert("Inicia sesión para comprar una caja.");
-            db.ref(`users/${usuarioActual.uid}/points`).once('value', snap => {
-                const pts = snap.val() || 0;
-                if(pts < 300) return alert("Necesitas 300 PUNTOS para comprar la caja.");
-
-                if(confirm("¿Quieres guardar la Caja en tu Inventario? (Aceptar = Guardar | Cancelar = Abrir Ahora)")) {
-                    db.ref(`users/${usuarioActual.uid}/points`).set(pts - 300);
-                    db.ref(`inventory/${usuarioActual.uid}`).push({
-                        nombre: '📦 Caja Drop Misteriosa', rareza: 'Épico', tipo: 'caja_cerrada'
-                    });
-                    alert("¡Caja guardada en tu Inventario!");
-                    cargarInventario();
-                    closeModal('shop-modal');
+        async function comprarCajaOpcion() {
+            if (!usuarioActual) return alert('Inicia sesión para comprar una caja.');
+            const keep = confirm('¿Quieres guardar la Caja en tu Inventario? (Aceptar = Guardar | Cancelar = Abrir ahora)');
+            if (!confirm('La caja cuesta 300 puntos. ¿Confirmas el gasto?')) return;
+            const uid = usuarioActual.uid;
+            const pointsRef = db.ref(`users/${uid}/points`);
+            let deducted = false;
+            try {
+                const result = await pointsRef.transaction(current => {
+                    const points = Number(current) || 0;
+                    return points >= 300 ? points - 300 : undefined;
+                });
+                if (!result.committed) return alert('No tienes 300 puntos suficientes.');
+                deducted = true;
+                if (keep) {
+                    await db.ref(`inventory/${uid}`).push({nombre:'📦 Caja Drop Misteriosa',rareza:'Épico',tipo:'caja_cerrada'});
+                    alert('Caja guardada en el inventario.'); cargarInventario(); closeModal('shop-modal');
                 } else {
-                    db.ref(`users/${usuarioActual.uid}/points`).set(pts - 300);
-                    closeModal('shop-modal');
-                    ejecutarAnimacionDrop();
+                    closeModal('shop-modal'); ejecutarAnimacionDrop({kind:'purchase', uid, refund:300});
                 }
-            });
+            } catch (err) {
+                if (deducted) await pointsRef.transaction(current => (Number(current) || 0) + 300).catch(() => {});
+                alert('No se pudo completar la compra. Se ha intentado devolver el saldo: ' + err.message);
+            }
         }
 
-        function abrirCajaDesdeInventario(itemId) {
-            if(!usuarioActual) return;
-            db.ref(`inventory/${usuarioActual.uid}/${itemId}`).remove();
-            closeModal('inventory-modal');
-            ejecutarAnimacionDrop();
+        async function abrirCajaDesdeInventario(itemId) {
+            if (!usuarioActual || !/^[A-Za-z0-9_-]{1,128}$/.test(itemId)) return;
+            const uid = usuarioActual.uid;
+            const itemRef = db.ref(`inventory/${uid}/${itemId}`);
+            try {
+                let removedBox = null;
+                const result = await itemRef.transaction(current => {
+                    if (current?.tipo !== 'caja_cerrada') return undefined;
+                    removedBox = current;
+                    return null;
+                });
+                if (!result.committed || !removedBox) return alert('La caja ya no está en tu inventario.');
+                closeModal('inventory-modal');
+                ejecutarAnimacionDrop({kind:'inventory', uid, restoreBox:removedBox});
+            } catch (err) { alert('No se pudo abrir la caja: ' + err.message); }
         }
 
-        function ejecutarAnimacionDrop() {
+        function ejecutarAnimacionDrop(recovery = {}) {
+            const uid = recovery.uid || usuarioActual?.uid;
+            if (!uid) return alert('Inicia sesión para abrir una caja.');
             openModal('drop-anim-modal');
             const dropElem = document.getElementById('drop-box-elem');
             const titleElem = document.getElementById('drop-result-title');
             const descElem = document.getElementById('drop-result-desc');
             const btnClose = document.getElementById('btn-close-drop');
+            if (dropElem) dropElem.className = 'drop-box-anim drop-opening';
+            if (titleElem) { titleElem.style.display = 'none'; titleElem.textContent = ''; }
+            if (descElem) { descElem.style.display = 'none'; descElem.textContent = ''; }
+            if (btnClose) btnClose.style.display = 'none';
 
-            if(dropElem) dropElem.className = 'drop-box-anim drop-opening';
-            if(titleElem) titleElem.style.display = 'none';
-            if(descElem) descElem.style.display = 'none';
-            if(btnClose) btnClose.style.display = 'none';
-
-            setTimeout(() => {
+            setTimeout(async () => {
                 const rand = Math.random() * 100;
-                let cum = 0;
-                let itemObtenido = DROPS_POOL[0];
-                for(let item of DROPS_POOL) {
-                    cum += item.prob;
-                    if(rand <= cum) { itemObtenido = item; break; }
+                let cumulative = 0;
+                let obtained = DROPS_POOL[0];
+                for (const item of DROPS_POOL) {
+                    cumulative += Number(item.prob) || 0;
+                    if (rand < cumulative) { obtained = item; break; }
                 }
-
-                if(dropElem) dropElem.className = 'drop-box-anim';
-                
-                if(itemObtenido.tipo === 'pts') {
-                    db.ref(`users/${usuarioActual.uid}/points`).transaction(c => (c || 0) + itemObtenido.cantidad);
-                    if(titleElem) titleElem.innerText = `¡${itemObtenido.nombre}!`;
-                    if(descElem) descElem.innerText = `Has recibido +${itemObtenido.cantidad} puntos.`;
-                } else {
-                    db.ref(`inventory/${usuarioActual.uid}`).push(itemObtenido);
-                    if(titleElem) titleElem.innerText = `¡${itemObtenido.nombre}!`;
-                    if(descElem) descElem.innerText = `Rareza: ${itemObtenido.rareza} | Guardado en Inventario.`;
+                if (dropElem) dropElem.className = 'drop-box-anim';
+                try {
+                    if (obtained.tipo === 'pts') {
+                        const pointResult = await db.ref(`users/${uid}/points`).transaction(current => (Number(current) || 0) + Number(obtained.cantidad));
+                        if (!pointResult.committed) throw new Error('No se pudo guardar la recompensa de puntos.');
+                        if (titleElem) titleElem.textContent = `¡${obtained.nombre}!`;
+                        if (descElem) descElem.textContent = `Has recibido +${obtained.cantidad} puntos.`;
+                    } else {
+                        await db.ref(`inventory/${uid}`).push(obtained);
+                        if (titleElem) titleElem.textContent = `¡${obtained.nombre}!`;
+                        if (descElem) descElem.textContent = `Rareza: ${obtained.rareza} | Guardado en Inventario.`;
+                    }
+                    if (titleElem) titleElem.style.display = 'block';
+                    if (descElem) descElem.style.display = 'block';
+                    if (btnClose) { btnClose.textContent = 'Aceptar y guardar'; btnClose.style.display = 'block'; }
+                    cargarInventario();
+                } catch (err) {
+                    let recovered = false;
+                    if (recovery.kind === 'inventory' && recovery.restoreBox) {
+                        try { await db.ref(`inventory/${uid}`).push(recovery.restoreBox); recovered = true; } catch (_) {}
+                    } else if (recovery.kind === 'purchase' && recovery.refund) {
+                        try {
+                            const refund = await db.ref(`users/${uid}/points`).transaction(current => (Number(current) || 0) + recovery.refund);
+                            recovered = refund.committed;
+                        } catch (_) {}
+                    }
+                    if (titleElem) { titleElem.textContent = 'No se pudo guardar la recompensa'; titleElem.style.display = 'block'; }
+                    if (descElem) { descElem.textContent = (recovered ? 'La caja o el saldo se han restaurado. ' : 'No se pudo confirmar la restauración automática. ') + err.message; descElem.style.display = 'block'; }
+                    if (btnClose) { btnClose.textContent = 'Cerrar'; btnClose.style.display = 'block'; }
                 }
-
-                if(titleElem) titleElem.style.display = 'block';
-                if(descElem) descElem.style.display = 'block';
-                if(btnClose) btnClose.style.display = 'block';
-                cargarInventario();
             }, 2500);
         }
 
         function cargarInventario() {
-            if(!usuarioActual) return;
-            db.ref(`inventory/${usuarioActual.uid}`).on('value', snap => {
+            if (!usuarioActual) return;
+            listenForUser(db.ref(`inventory/${usuarioActual.uid}`), 'value', snap => {
                 const container = document.getElementById('inventory-list');
-                if(!container) return;
+                if (!container) return;
                 container.innerHTML = '';
-                if(!snap.exists()) return container.innerHTML = '<p style="color:#888;">Inventario vacío.</p>';
-
+                if (!snap.exists()) { container.innerHTML = '<p style="color:#888;">Inventario vacío.</p>'; return; }
                 snap.forEach(child => {
-                    const item = child.val();
+                    const item = child.val() || {};
                     const itemId = child.key;
-                    
-                    const div = document.createElement('div');
-                    div.className = `item-card-inv item-rarity-${item.rareza}`;
-
-                    let actionBtn = '';
-                    if (item.tipo === 'caja_cerrada') {
-                        actionBtn = `<button onclick="abrirCajaDesdeInventario('${itemId}')" style="background:var(--gold-color); color:black; border:none; padding:5px 10px; border-radius:4px; font-weight:bold; cursor:pointer; margin-right:5px;">Abrir Caja 🎁</button>`;
-                    } else if (item.tipo === 'font' || item.tipo === 'glow') {
-                        actionBtn = `<button onclick="equiparEfecto('${item.class}')" style="background:var(--primary-red); color:white; border:none; padding:5px 10px; border-radius:4px; font-weight:bold; cursor:pointer; margin-right:5px;">Equipar</button>`;
-                    }
-
-                    div.innerHTML = `
-                        <div>
-                            <strong class="${item.class || ''}">${item.nombre}</strong>
-                            <div style="font-size:0.75em; color:#888;">Rareza: ${item.rareza}</div>
-                        </div>
-                        <div>
-                            ${actionBtn}
-                            <button onclick="venderItem('${itemId}', 100)" style="background:#222; color:var(--gold-color); border:1px solid var(--gold-color); padding:5px 10px; border-radius:4px; cursor:pointer;">Vender</button>
-                        </div>
-                    `;
+                    if (!/^[A-Za-z0-9_-]{1,128}$/.test(itemId)) return;
+                    const rarity = ['Común','Raro','Épico','Legendario'].includes(item.rareza) ? item.rareza : 'Común';
+                    const effectClass = SAFE_EFFECT_CLASSES.has(item.class) ? item.class : '';
+                    const div = document.createElement('div'); div.className = `item-card-inv item-rarity-${rarity}`;
+                    const action = item.tipo === 'caja_cerrada' ? 'Abrir Caja 🎁' : (item.tipo === 'font' || item.tipo === 'glow' ? 'Equipar' : '');
+                    div.innerHTML = `<div><strong class="${effectClass}">${escapeHTML(item.nombre || 'Objeto')}</strong><div style="font-size:0.75em;color:#888;">Rareza: ${escapeHTML(rarity)}</div></div><div class="inventory-actions">${action ? `<button type="button" data-inv-action="${item.tipo === 'caja_cerrada' ? 'open' : 'equip'}" data-item-id="${escapeHTML(itemId)}" data-effect="${escapeHTML(effectClass)}">${action}</button>` : ''}<button type="button" data-inv-action="sell" data-item-id="${escapeHTML(itemId)}">Vender</button></div>`;
                     container.appendChild(div);
                 });
-            });
+            }, err => { const el = document.getElementById('inventory-list'); if (el) el.textContent = 'No se pudo cargar el inventario: ' + err.message; });
         }
+        document.addEventListener('click', event => {
+            const btn = event.target.closest('[data-inv-action]'); if (!btn) return;
+            const id = btn.dataset.itemId;
+            if (btn.dataset.invAction === 'open') abrirCajaDesdeInventario(id);
+            else if (btn.dataset.invAction === 'sell') venderItem(id, 100);
+            else if (btn.dataset.invAction === 'equip') equiparEfecto(btn.dataset.effect);
+        });
 
         function equiparEfecto(clase) {
-            if(!usuarioActual) return;
-            db.ref(`users/${usuarioActual.uid}/customClass`).set(clase);
-            alert("¡Estilo y fuente equipada en tu nombre!");
-            closeModal('inventory-modal');
+            if (!usuarioActual || !SAFE_EFFECT_CLASSES.has(clase)) return alert('Efecto no válido.');
+            db.ref(`users/${usuarioActual.uid}/customClass`).set(clase).then(() => { alert('Efecto equipado.'); closeModal('inventory-modal'); }).catch(err => alert('No se pudo equipar: ' + err.message));
         }
 
-        function venderItem(itemId, valor) {
-            if(!usuarioActual) return;
-            db.ref(`inventory/${usuarioActual.uid}/${itemId}`).remove();
-            db.ref(`users/${usuarioActual.uid}/points`).transaction(c => (c || 0) + valor);
-            alert(`Vendido por +${valor} PTS.`);
+        async function venderItem(itemId, valor) {
+            if (!usuarioActual || !/^[A-Za-z0-9_-]{1,128}$/.test(itemId) || valor !== 100) return;
+            const itemRef = db.ref(`inventory/${usuarioActual.uid}/${itemId}`);
+            let removedItem = null;
+            try {
+                const removed = await itemRef.transaction(current => {
+                    if (!current) return undefined;
+                    removedItem = current;
+                    return null;
+                });
+                if (!removed.committed || !removedItem) return alert('Ese objeto ya no está en tu inventario.');
+                const pointsResult = await db.ref(`users/${usuarioActual.uid}/points`).transaction(current => (Number(current) || 0) + valor);
+                if (!pointsResult.committed) throw new Error('No se pudo confirmar el abono.');
+                alert(`Objeto vendido por +${valor} puntos.`);
+                cargarInventario();
+            } catch (err) {
+                if (removedItem) {
+                    const restored = await itemRef.transaction(current => current === null ? removedItem : undefined).catch(() => null);
+                    if (!restored?.committed) alert('Aviso: no se pudo restaurar automáticamente el objeto; contacta con el administrador con esta incidencia.');
+                }
+                alert('No se pudo completar la venta: ' + err.message);
+            }
         }
 
         function toggleChatRight() {
@@ -1860,27 +1982,26 @@
             if(chat) chat.classList.toggle('hidden');
         }
 
-        function enviarMensajeFirebase() {
+        async function enviarMensajeFirebase() {
+            if (!usuarioActual) return alert('Inicia sesión para usar el chat.');
             const ahora = Date.now();
-            if (ahora - ultimoMensajeTiempo < 3000) {
-                return alert("⚠️ Debes esperar 3 segundos entre mensaje y mensaje para evitar spam.");
-            }
-
+            if (ahora - ultimoMensajeTiempo < 3000) return alert('⚠️ Debes esperar 3 segundos entre mensaje y mensaje para evitar spam.');
             const input = document.getElementById('chat-input');
-            if(!input) return;
+            if (!input) return;
             const texto = input.value.trim();
-            if (!texto || !usuarioActual) return;
-
-            ultimoMensajeTiempo = ahora;
-
-            db.ref('users/' + usuarioActual.uid).once('value', uSnap => {
+            if (!texto) return;
+            if (texto.length > 300) return alert('El mensaje no puede superar 300 caracteres.');
+            try {
+                const uid = usuarioActual.uid;
+                const uSnap = await db.ref('users/' + uid).once('value');
                 const uData = uSnap.val() || {};
-                const myName = uData.displayName || uData.handle || 'Usuario';
-                const customClass = uData.customClass || '';
-                db.ref('chat_global').push({ uid: usuarioActual.uid, authorName: myName, customClass: customClass, mensaje: texto, timestamp: Date.now() });
+                const myName = String(uData.displayName || uData.handle || 'Usuario').slice(0,30);
+                const customClass = SAFE_EFFECT_CLASSES.has(uData.customClass) ? uData.customClass : '';
+                await db.ref('chat_global').push({uid, authorName:myName, customClass, mensaje:texto, timestamp:Date.now()});
+                ultimoMensajeTiempo = Date.now();
                 input.value = '';
                 renderMisiones();
-            });
+            } catch (err) { alert('No se pudo enviar el mensaje: ' + err.message); }
         }
 
         db.ref('chat_global').limitToLast(40).on('value', snapshot => {
@@ -1888,87 +2009,86 @@
             if(!container) return;
             container.innerHTML = '';
             snapshot.forEach(child => {
-                const data = child.val();
+                const data = child.val() || {};
                 const msgDiv = document.createElement('div');
                 msgDiv.className = 'chat-msg';
-                msgDiv.innerHTML = `<strong class="${data.customClass || ''}">${data.authorName}:</strong> ${data.mensaje}`;
+                const strong = document.createElement('strong');
+                strong.className = SAFE_EFFECT_CLASSES.has(data.customClass) ? data.customClass : '';
+                strong.textContent = String(data.authorName || 'Usuario') + ': ';
+                msgDiv.appendChild(strong);
+                msgDiv.appendChild(document.createTextNode(String(data.mensaje || '')));
                 container.appendChild(msgDiv);
             });
             container.scrollTop = container.scrollHeight;
         });
 
-        function publicarContenidoStudio() {
-            if(!usuarioActual) return alert("Inicia sesión para publicar.");
+        async function publicarContenidoStudio() {
+            if (!usuarioActual) return alert('Inicia sesión para publicar.');
             const type = document.getElementById('studio-type').value;
             const title = document.getElementById('studio-title').value.trim();
             const urlInput = document.getElementById('studio-url').value.trim();
             const fileInput = document.getElementById('studio-file');
             const desc = document.getElementById('studio-desc').value.trim();
-
-            if(!title) return alert("Escribe un título.");
-
-            db.ref('users/' + usuarioActual.uid).once('value', uSnap => {
-                const authorName = (uSnap.val() || {}).displayName || 'Usuario';
-
-                if (fileInput && fileInput.files && fileInput.files[0]) {
+            if (!title || title.length > 100 || desc.length > 1000) return alert('El título es obligatorio (máximo 100 caracteres) y la descripción no puede superar 1.000.');
+            try {
+                const userSnap = await db.ref('users/' + usuarioActual.uid).once('value');
+                const authorName = (userSnap.val() || {}).displayName || 'Usuario';
+                let mediaUrl = '';
+                if (fileInput?.files?.[0]) {
                     const file = fileInput.files[0];
-                    if (file.size > 5 * 1024 * 1024) {
-                        return alert("⚠️ El archivo supera los 5MB. Te recomendamos usar enlaces de YouTube o comprimir el archivo.");
-                    }
-                    const reader = new FileReader();
-                    reader.onload = function(e) { guardarPostBD(authorName, type, title, e.target.result, desc); };
-                    reader.readAsDataURL(file);
-                } else if (urlInput) {
-                    guardarPostBD(authorName, type, title, urlInput, desc);
+                    const allowed = ['image/jpeg','image/png','image/webp','video/mp4','video/webm'];
+                    if (!allowed.includes(file.type) || file.size > 50 * 1024 * 1024) return alert('Solo JPG, PNG, WebP, MP4 o WebM de hasta 50 MB.');
+                    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80);
+                    const ref = storage.ref().child(`community-media/${usuarioActual.uid}/${Date.now()}-${safeName}`);
+                    const upload = await ref.put(file, {contentType:file.type});
+                    mediaUrl = await upload.ref.getDownloadURL();
                 } else {
-                    alert("Proporciona un enlace URL o adjunta un archivo válido.");
+                    mediaUrl = safeHttpsURL(urlInput);
+                    if (!mediaUrl) return alert('Introduce una URL HTTPS válida o adjunta un archivo permitido.');
                 }
-            });
+                await guardarPostBD(authorName, type, title, mediaUrl, desc);
+                document.getElementById('studio-title').value = '';
+                document.getElementById('studio-url').value = '';
+                document.getElementById('studio-desc').value = '';
+                if (fileInput) fileInput.value = '';
+                alert('Contenido publicado.'); closeModal('studio-modal');
+            } catch (err) {
+                alert('No se pudo publicar. Comprueba las reglas de Firebase Database y Storage: ' + err.message);
+            }
         }
-
-        function guardarPostBD(authorName, type, title, mediaUrl, desc) {
-            db.ref('posts').push({
-                uid: usuarioActual.uid, authorName: authorName, tipo: type, titulo: title, url: mediaUrl, descripcion: desc, timestamp: Date.now()
-            });
-            alert("¡Publicado en la web!");
-            closeModal('studio-modal');
-            renderMisiones();
+        async function guardarPostBD(authorName, type, title, mediaUrl, desc) {
+            const allowedTypes = new Set(['video','short','photo','live']);
+            if (!allowedTypes.has(type) || !safeHttpsURL(mediaUrl)) throw new Error('Tipo de publicación o URL no válido.');
+            await db.ref('posts').push({uid:usuarioActual.uid, authorName:String(authorName).slice(0,30), tipo:type, titulo:title, url:mediaUrl, descripcion:desc, timestamp:Date.now()});
+            await renderMisiones();
         }
-
         function cargarFeedComunidad() {
             db.ref('posts').limitToLast(30).on('value', snapshot => {
                 allPostsData = [];
-                if(snapshot.exists()) snapshot.forEach(child => allPostsData.unshift({ id: child.key, ...child.val() }));
+                if (snapshot.exists()) snapshot.forEach(child => allPostsData.unshift({id:child.key, ...child.val()}));
                 filtrarFeedComunidad();
-            });
+            }, err => { const el = document.getElementById('community-feed'); if (el) el.textContent = 'No se pudo cargar el feed: ' + err.message; });
         }
-
         function filtrarFeedComunidad() {
-            const query = (document.getElementById('feed-search-input').value || '').toLowerCase();
+            const search = document.getElementById('feed-search-input');
+            const query = (search?.value || '').toLowerCase();
             const container = document.getElementById('community-feed');
-            if(!container) return;
+            if (!container) return;
             container.innerHTML = '';
-
-            const filtered = allPostsData.filter(p => (p.titulo || '').toLowerCase().includes(query));
-            if(filtered.length === 0) return container.innerHTML = '<p style="color:#888;">Sin publicaciones.</p>';
-
+            const filtered = allPostsData.filter(post => `${post.titulo || ''} ${post.descripcion || ''}`.toLowerCase().includes(query));
+            if (!filtered.length) { container.innerHTML = '<p style="color:#888;">Sin publicaciones.</p>'; return; }
             filtered.forEach(post => {
+                const url = safeHttpsURL(post.url);
                 let mediaHtml = '';
-                if(post.url && post.url.startsWith('data:video')) mediaHtml = `<video src="${post.url}" controls style="width:100%; max-height:300px; border-radius:8px; margin-top:8px;"></video>`;
-                else if(post.url && post.url.startsWith('data:image')) mediaHtml = `<img src="${post.url}" style="max-width:100%; border-radius:8px; margin-top:8px;">`;
-                else if(post.url && (post.url.includes('youtube.com') || post.url.includes('youtu.be'))) {
-                    let embed = post.url.replace('watch?v=', 'embed/').replace('youtu.be/', 'youtube.com/embed/');
-                    mediaHtml = `<iframe src="${embed}" style="width:100%; height:240px; border:none; border-radius:8px; margin-top:8px;" allowfullscreen></iframe>`;
+                if (url) {
+                    const youtube = safeYouTubeEmbed(url);
+                    if (youtube) mediaHtml = `<iframe src="${escapeHTML(youtube)}" title="Vídeo de YouTube" loading="lazy" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:240px;border:0;border-radius:8px;margin-top:8px" allowfullscreen></iframe>`;
+                    else if (post.tipo === 'photo') mediaHtml = `<img src="${escapeHTML(url)}" alt="Imagen publicada por la comunidad" loading="lazy" referrerpolicy="no-referrer" style="display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:8px;margin-top:8px">`;
+                    else if (post.tipo === 'video' || post.tipo === 'short') mediaHtml = `<video src="${escapeHTML(url)}" controls preload="metadata" playsinline style="display:block;width:100%;max-height:420px;background:#000;border-radius:8px;margin-top:8px">Tu navegador no puede reproducir este vídeo.</video>`;
+                    else mediaHtml = `<p><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">Abrir contenido externo</a></p>`;
                 }
-
-                const card = document.createElement('div');
-                card.className = 'post-card';
-                card.innerHTML = `
-                    <strong style="color:var(--primary-red);">${post.authorName}</strong>
-                    <h4 style="margin:5px 0;">${post.titulo}</h4>
-                    <p style="font-size:0.85em; color:#ccc; margin:0;">${post.descripcion || ''}</p>
-                    ${mediaHtml}
-                `;
+                const card = document.createElement('div'); card.className = 'post-card';
+                card.innerHTML = `<strong style="color:var(--primary-red);">${escapeHTML(post.authorName || 'Usuario')}</strong><h4 style="margin:5px 0;">${escapeHTML(post.titulo || 'Publicación')}</h4><p style="font-size:0.85em;color:#ccc;margin:0;">${escapeHTML(post.descripcion || '')}</p>${mediaHtml}`;
                 container.appendChild(card);
             });
         }
@@ -1983,19 +2103,17 @@
         function toggleSidebar() { const s = document.getElementById('sidebar'); if(s) s.classList.toggle('active'); }
         function toggleProfileDropdown(e) { if(e) e.stopPropagation(); const d = document.getElementById('profile-dropdown'); if(d) d.style.display = d.style.display === 'flex' ? 'none' : 'flex'; }
         function switchTab(id, ev) { 
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); 
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active')); 
+            document.querySelectorAll('#sidebar .tab-btn').forEach(b => b.classList.remove('active')); 
+            document.querySelectorAll('#sidebar .tab-content').forEach(c => c.classList.remove('active')); 
             if(ev && ev.currentTarget) ev.currentTarget.classList.add('active'); 
             const t = document.getElementById(id); 
             if(t) t.classList.add('active'); 
         }
-        function filtrarMisiones(cat, ev) { 
-            categoriaMisionActual = cat; 
-            document.querySelectorAll('#missions-list').forEach(c => c.dataset.category = cat); 
-            const missionButtons = document.querySelectorAll('.missions-filter .mission-tab-btn');
-            missionButtons.forEach(b => b.classList.remove('active')); 
-            if(ev && ev.currentTarget) ev.currentTarget.classList.add('active'); 
-            renderMisiones(); 
+        function filtrarMisiones(cat, ev) {
+            categoriaMisionActual = cat;
+            document.querySelectorAll('#missions .mission-tab-btn').forEach(b => b.classList.remove('active'));
+            if (ev && ev.currentTarget) ev.currentTarget.classList.add('active');
+            renderMisiones(); actualizarContadorMisiones();
         }
     </script>
 
