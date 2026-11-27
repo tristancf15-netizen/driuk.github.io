@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101b2c">
+  <title>VÉRTICE: El Pulso de las Dos Mareas</title>
+  <style>
+:root{color-scheme:dark;--ink:#e8f0ed;--muted:#a9b9b8;--gold:#e8c77d;--line:rgba(222,239,231,.14)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#08111e;color:var(--ink);font-family:Manrope,system-ui,sans-serif}body{display:flex;justify-content:center;align-items:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#1d3345 0,#0a1726 48%,#050b13 100%)}
+#shell{width:min(1120px,100%);border:1px solid rgba(202,226,217,.16);background:#0d1927;box-shadow:0 28px 90px rgba(0,0,0,.5);border-radius:16px;overflow:hidden}
+.topbar,.footbar{height:46px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#0b1521;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.13em;color:#a8bcb8}.brand{display:flex;gap:10px;align-items:center;font-weight:800}.brand small{display:block;font-size:8px;letter-spacing:.2em;color:#718884;font-weight:500}.brand-mark{font-size:23px;color:var(--gold)}.top-actions{display:flex;gap:8px}.small-btn{background:transparent;color:#c7d7d1;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font:inherit;letter-spacing:0;cursor:pointer}.small-btn:hover{border-color:var(--gold);color:var(--gold)}
+#gameFrame{position:relative;width:100%;aspect-ratio:8/5;background:#0e1c25;overflow:hidden}canvas{display:block;width:100%;height:100%;image-rendering:auto;outline:none}.footbar{height:34px;border-top:1px solid var(--line);border-bottom:0;font:9px 'DM Mono',monospace;letter-spacing:.08em;color:#718c89}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(5,13,22,.55),rgba(4,10,17,.86));backdrop-filter:blur(4px);transition:opacity .25s}.overlay.hidden{opacity:0;pointer-events:none}.title-card{width:min(560px,90%);text-align:center;padding:28px 22px 24px;border:1px solid rgba(223,206,151,.32);background:linear-gradient(145deg,rgba(20,41,53,.96),rgba(11,24,36,.96));box-shadow:0 24px 70px rgba(0,0,0,.4);border-radius:14px;position:relative}.title-card:before,.title-card:after{content:"";position:absolute;width:60px;height:60px;border-color:#bcaa70;opacity:.5}.title-card:before{left:9px;top:9px;border-left:1px solid;border-top:1px solid}.title-card:after{right:9px;bottom:9px;border-right:1px solid;border-bottom:1px solid}.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.25em;color:#b5c5b9}.logo-rune{margin:15px auto 0;color:#e3c77e;font-size:32px;text-shadow:0 0 25px rgba(231,192,109,.5)}h1{font:800 clamp(48px,8vw,78px)/.95 'Playfair Display',Georgia,serif;letter-spacing:.11em;margin:4px 0;color:#f0e5c4;text-shadow:0 5px 25px rgba(0,0,0,.55)}h2{font:500 12px 'DM Mono',monospace;letter-spacing:.28em;color:#c4d2c8;margin:14px 0 18px}.lead{color:#b4c6bf;font-size:13px;line-height:1.6;max-width:380px;margin:0 auto 23px}.title-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}button{font-family:inherit}.primary,.secondary{padding:12px 20px;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.04em;cursor:pointer;transition:transform .15s,filter .15s}.primary{background:linear-gradient(135deg,#e7cb82,#b98e4d);border:1px solid #f0d99c;color:#18232a;box-shadow:0 7px 24px rgba(180,137,69,.22)}.secondary{background:rgba(213,228,219,.07);border:1px solid rgba(213,228,219,.24);color:#e2eee8}.primary:hover,.secondary:hover{transform:translateY(-2px);filter:brightness(1.08)}.title-note{margin:22px 0 0;font:9px 'DM Mono',monospace;letter-spacing:.1em;color:#718d87}
+.toast{position:absolute;left:50%;top:18px;transform:translate(-50%,-12px);padding:10px 15px;border:1px solid rgba(224,206,147,.38);border-radius:8px;background:rgba(12,26,35,.93);color:#f0dfab;font-size:12px;opacity:0;pointer-events:none;transition:all .22s;white-space:nowrap;box-shadow:0 8px 25px rgba(0,0,0,.3)}.toast.show{opacity:1;transform:translate(-50%,0)}.dialogue{position:absolute;left:8%;right:8%;bottom:22px;padding:16px 20px 14px;background:linear-gradient(120deg,rgba(10,22,31,.97),rgba(24,43,48,.96));border:1px solid rgba(222,204,147,.5);border-radius:9px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:13px;line-height:1.55;color:#e5eee7}.dialogue-name{font:700 11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#e5c77d;margin-bottom:6px}.dialogue-hint{text-align:right;font:9px 'DM Mono',monospace;color:#8aa39b;margin-top:8px}
+.mobile-controls{display:none;position:absolute;left:12px;right:12px;bottom:12px;justify-content:space-between;pointer-events:none}.mobile-controls button{pointer-events:auto;background:rgba(9,24,31,.65);border:1px solid rgba(230,235,218,.35);color:#eef2dd;border-radius:12px;min-width:42px;min-height:42px;font-weight:800;backdrop-filter:blur(5px);touch-action:none}.dpad>button{margin:0 42px 3px}.dpad div{display:flex;gap:4px}.action-pad{display:flex;align-items:flex-end;justify-content:flex-end;gap:5px;flex-wrap:wrap;max-width:62%}.action-pad button{padding:5px;font-size:12px;min-width:34px;min-height:38px}.action-pad small{font-size:8px;font-weight:500}.dialogue~.mobile-controls{display:none}
+@media(max-width:700px){body{padding:0;align-items:stretch}#shell{border-radius:0;width:100%;min-height:100vh;display:flex;flex-direction:column}.topbar{height:42px}.footbar{height:27px;font-size:7px}.footbar span:last-child{display:none}#gameFrame{flex:1;aspect-ratio:auto;min-height:calc(100vh - 69px)}.mobile-controls{display:flex}.title-card{padding:24px 15px}.lead{font-size:12px}.dialogue{bottom:100px;left:4%;right:4%;font-size:12px}.top-actions .small-btn{padding:6px 7px;font-size:9px}}
+
+  </style>
+</head>
+<body>
+  <main id="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✧</span><span>ESTUDIO BRUMA <small>presenta</small></span></div>
+      <div class="top-actions">
+        <button id="soundBtn" class="small-btn" title="Activar o desactivar sonido">♫ Sonido: sí</button>
+        <button id="fullscreenBtn" class="small-btn" title="Pantalla completa">⛶ Pantalla</button>
+      </div>
+    </header>
+    <section id="gameFrame" aria-label="Juego Vértice">
+      <canvas id="game" width="960" height="600" aria-label="Pantalla de juego"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="title-card">
+          <div class="eyebrow">UNA AVENTURA DE EXPLORACIÓN Y MISTERIO</div>
+          <div class="logo-rune">✧</div>
+          <h1>VÉRTICE</h1>
+          <h2>EL PULSO DE LAS DOS MAREAS</h2>
+          <p class="lead">Cuando el mundo olvida su pasado, alguien debe escuchar sus ecos.</p>
+          <div class="title-buttons">
+            <button id="startBtn" class="primary">Comenzar aventura</button>
+            <button id="continueBtn" class="secondary" hidden>Continuar</button>
+          </div>
+          <p class="title-note">Una aventura original · Exploración, acertijos y combate</p>
+        </div>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <div id="dialogue" class="dialogue" hidden>
+        <div class="dialogue-name" id="dialogueName"></div>
+        <div id="dialogueText"></div>
+        <div class="dialogue-hint">E · continuar</div>
+      </div>
+      <div id="mobileControls" class="mobile-controls" aria-label="Controles táctiles">
+        <div class="dpad">
+          <button data-key="ArrowUp">▲</button>
+          <div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div>
+        </div>
+        <div class="action-pad">
+          <button data-key="e">E<br><small>Usar</small></button>
+          <button data-key=" ">✦<br><small>Golpe</small></button>
+          <button data-key="q">◐<br><small>Marea</small></button>
+          <button data-key="r">♫<br><small>Reson.</small></button>
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+        </div>
+      </div>
+    </section>
+    <footer class="footbar">
+      <span>VÉRTICE · DEMO JUGABLE 0.9</span>
+      <span>Hecho para navegador · Sin descargas externas ni recursos de terceros</span>
+    </footer>
+  </main>
+  <script>
+'use strict';
+(() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const overlay = document.getElementById('overlay');
+  const startBtn = document.getElementById('startBtn');
+  const continueBtn = document.getElementById('continueBtn');
+  const soundBtn = document.getElementById('soundBtn');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  const toastEl = document.getElementById('toast');
+  const dialogueEl = document.getElementById('dialogue');
+  const dialogueName = document.getElementById('dialogueName');
+  const dialogueText = document.getElementById('dialogueText');
+  const W = 960, H = 600, TILE = 48;
+  const WORLD_W = 2304, WORLD_H = 1728;
+  const TAU = Math.PI * 2;
+
+  let mode = 'title';
+  let scene = 'world';
+  let uiPanel = null;
+  let lastTime = 0;
+  let elapsed = 0;
+  let toastTimer = 0;
+  let keys = Object.create(null);
+  let dialogueQueue = [];
+  let currentDialogue = null;
+  let lastSaveAt = 0;
+  let audioCtx = null;
+  let soundOn = true;
+  let resonatorOpen = false;
+  let noteBuffer = [];
+  let noteFlash = 0;
+  let globalMessage = '';
+
+  const player = {
+    x: WORLD_W / 2, y: WORLD_H / 2 + 60,
+    vx: 0, vy: 0, speed: 205,
+    hp: 5, maxHp: 5, invuln: 0,
+    facing: {x: 0, y: 1},
+    attacking: 0, attackCooldown: 0,
+    dash: 0, dashCooldown: 0,
+    riding: false,
+    steps: 0,
+    collected: 0
+  };
+
+  const regionData = [
+    {id:'grove', name:'Linde Verde', x:460, y:390, biome:'forest', subtitle:'Donde las raíces guardan recuerdos', color:'#a9d8a1'},
+    {id:'forge', name:'Cantera Carmesí', x:1840, y:390, biome:'rock', subtitle:'La montaña que respira bajo la piedra', color:'#e7a36e'},
+    {id:'fen', name:'Marjal de Cristal', x:460, y:1340, biome:'marsh', subtitle:'Aguas quietas, reflejos inquietos', color:'#82c9c4'},
+    {id:'dunes', name:'Dunas de Sal', x:1840, y:1340, biome:'desert', subtitle:'El viento escribe sobre la arena', color:'#e8d18c'},
+    {id:'haven', name:'Refugio de Bruma', x:1152, y:864, biome:'hub', subtitle:'El último lugar que recuerda el pulso', color:'#e7d59b'}
+  ];
+  const dungeonDefs = [
+    {id:'grove', name:'Santuario de las Raíces', region:'Linde Verde', x:470, y:235, sequence:[1,2,3], glyphs:'✧  ◒  ◉', boss:'La Polilla Madre', color:'#a8d7a1', clue:'Tres señales: brote, media luna y semilla.'},
+    {id:'forge', name:'Cámara del Latido', region:'Cantera Carmesí', x:1840, y:235, sequence:[2,3,1], glyphs:'◒  ◉  ✧', boss:'El Centinela Hueco', color:'#e3a06b', clue:'La piedra marca: media luna, semilla y brote.'},
+    {id:'fen', name:'Cripta del Agua Quieta', region:'Marjal de Cristal', x:470, y:1515, sequence:[3,1,2], glyphs:'◉  ✧  ◒', boss:'La Anguila de Vidrio', color:'#83cbc6', clue:'El reflejo ordena: semilla, brote y media luna.'},
+    {id:'dunes', name:'Observatorio Sepultado', region:'Dunas de Sal', x:1840, y:1515, sequence:[2,1,3], glyphs:'◒  ✧  ◉', boss:'El Escarabajo Solar', color:'#e9d18c', clue:'El reloj de arena señala: media luna, brote y semilla.'}
+  ];
+  const sequences = Object.fromEntries(dungeonDefs.map(d => [d.id, d.sequence]));
+  const seals = {grove:false, forge:false, fen:false, dunes:false};
+  const caches = [
+    {id:'cacheA',x:730,y:545,got:false,phase:1,label:'Eco oculto'},
+    {id:'cacheB',x:1575,y:570,got:false,phase:1,label:'Eco oculto'},
+    {id:'cacheC',x:720,y:1190,got:false,phase:1,label:'Eco oculto'},
+    {id:'cacheD',x:1590,y:1190,got:false,phase:1,label:'Eco oculto'}
+  ];
+  const npcs = [
+    {id:'sena',name:'Sena, guardiana del refugio',x:1150,y:790,color:'#dcae82',talk:[
+      'El mundo tiene dos mareas. Una muestra lo que existe; la otra, lo que fue escondido.',
+      'Los cuatro santuarios conservan notas del Pulso. Despiértalos y el Vértice volverá a latir.',
+      'No busques una puerta en el cielo. Escucha primero el suelo.'
+    ]},
+    {id:'orin',name:'Orin, cartógrafo',x:1270,y:910,color:'#8ec4bb',talk:[
+      'He dibujado caminos durante cuarenta años y todavía hay senderos que solo aparecen con la Marea Umbría.',
+      'Pulsa Q para cambiar de marea. Algunos rastros, cofres y mecanismos no existen en ambas.'
+    ]},
+    {id:'tavi',name:'Tavi, aprendiz de jardinera',x:390,y:610,color:'#d4d68a',talk:[
+      'Las luciérnagas azules no son insectos. Son recuerdos que han olvidado a quién pertenecen.',
+      'Si encuentras uno, tócalo durante la Marea Umbría. Quizá te devuelva algo.'
+    ]},
+    {id:'yaro',name:'Yaro, cantero',x:1950,y:510,color:'#c58b73',talk:[
+      'La cantera no está muerta. Si pegas la oreja a la roca, oirás un corazón enorme.',
+      'No golpees todo lo que brilla. Algunas piedras responden mejor a una melodía.'
+    ]}
+  ];
+
+  let worldObjects = [];
+  let worldEnemies = [];
+  let dungeon = null;
+  let clock = 0.22;
+  let phase = 0; // 0: Marea Clara, 1: Marea Umbria
+  let journalFlags = {intro:false, mount:false, final:false};
+  let defeatedEnemies = 0;
+  let echoes = 0;
+  let saveName = 'vertice_save_v1';
+  let ending = false;
+
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function dist(ax, ay, bx, by){ return Math.hypot(ax-bx, ay-by); }
+  function hash(x,y){ let n = (x*374761393 + y*668265263) | 0; n = (n ^ (n >>> 13)) * 1274126177; return ((n ^ (n >>> 16)) >>> 0) / 4294967295; }
+  function rndFrom(x,y,k=0){ return hash(x + k*73, y - k*117); }
+  function segmentDistance(px,py,x1,y1,x2,y2){
+    const dx=x2-x1, dy=y2-y1; const l=dx*dx+dy*dy || 1;
+    const t=clamp(((px-x1)*dx+(py-y1)*dy)/l,0,1);
+    return Math.hypot(px-(x1+t*dx),py-(y1+t*dy));
+  }
+  const roads = [
+    [1152,864,460,390],[1152,864,1840,390],[1152,864,460,1340],[1152,864,1840,1340],
+    [460,390,1840,390],[460,1340,1840,1340]
+  ];
+  function nearRoad(x,y,margin=76){ return roads.some(r=>segmentDistance(x,y,r[0],r[1],r[2],r[3])<margin); }
+  function biomeAt(x,y){
+    let best=null, bd=Infinity;
+    for(const r of regionData){ const d=dist(x,y,r.x,r.y); if(d<bd){bd=d;best=r;} }
+    if(best && bd < 410) return best.biome;
+    return nearRoad(x,y,85) ? 'road' : 'meadow';
+  }
+  function isHub(x,y){return dist(x,y,1152,864)<255;}
+
+  function buildWorld(){
+    worldObjects=[]; worldEnemies=[];
+    // Decorative and blocking objects are generated deterministically, so every visit is identical.
+    for(let gx=1;gx<48;gx++){
+      for(let gy=1;gy<36;gy++){
+        const x=gx*48+24, y=gy*48+24;
+        const r=rndFrom(gx,gy);
+        if(nearRoad(x,y,82) || isHub(x,y) || dungeonDefs.some(d=>dist(x,y,d.x,d.y)<105) || npcs.some(n=>dist(x,y,n.x,n.y)<62) || caches.some(c=>dist(x,y,c.x,c.y)<54)) continue;
+        const biome=biomeAt(x,y);
+        let chance=biome==='forest'?.54:biome==='rock'?.39:biome==='marsh'?.42:biome==='desert'?.27:.16;
+        if(r<chance){
+          const kind = biome==='forest' ? (r<chance*.70?'tree':'fern') : biome==='rock' ? (r<chance*.7?'rock':'crystal') : biome==='marsh' ? (r<chance*.55?'reed':'mushroom') : (r<chance*.6?'duneRock':'dryBush');
+          worldObjects.push({x:x+(rndFrom(gx,gy,2)-.5)*22,y:y+(rndFrom(gx,gy,3)-.5)*22,kind,scale:.75+rndFrom(gx,gy,4)*.55,solid:['tree','rock','crystal','duneRock'].includes(kind),id:'g'+gx+'_'+gy});
+        }
+      }
+    }
+    const enemyDefs=[
+      ['mote',700,380],['mote',260,500],['mote',650,660],['crawler',1720,470],['crawler',1990,650],
+      ['mote',300,1260],['mote',650,1450],['crawler',1740,1290],['crawler',1990,1450],['mote',1400,1020]
+    ];
+    enemyDefs.forEach((e,i)=>worldEnemies.push({id:'we'+i,type:e[0],x:e[1],y:e[2],hp:e[0]==='crawler'?3:2,alive:true,phase:i%3===0?1:0,hit:0,attack:0,seed:i}));
+  }
+  buildWorld();
+
+  function toast(msg, duration=2.6){
+    toastEl.textContent=msg; toastEl.classList.add('show'); toastTimer=duration;
+  }
+  function showDialogue(name, lines){
+    dialogueQueue=Array.isArray(lines)?lines.slice():[lines]; currentDialogue={name};
+    dialogueName.textContent=name; dialogueText.textContent=dialogueQueue.shift()||'';
+    dialogueEl.hidden=false;
+  }
+  function advanceDialogue(){
+    if(dialogueQueue.length){dialogueText.textContent=dialogueQueue.shift();}
+    else{dialogueEl.hidden=true;currentDialogue=null;}
+  }
+  function playTone(freq, duration=.16, type='sine', volume=.045){
+    if(!soundOn) return;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) return;
+      if(!audioCtx) audioCtx=new AC();
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+      osc.type=type; osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+      gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume,audioCtx.currentTime+.015);
+      gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
+      osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration+.02);
+    }catch(e){ /* audio is optional */ }
+  }
+  function toggleSound(){
+    soundOn=!soundOn; soundBtn.textContent='♫ Sonido: '+(soundOn?'sí':'no');
+    if(soundOn) playTone(523,.12,'triangle');
+  }
+  function setPhase(){
+    phase=1-phase; noteBuffer=[]; resonatorOpen=false; playTone(phase?392:523,.22,'sine',.055);
+    toast(phase?'MAREA UMBRÍA · Lo oculto toma forma':'MAREA CLARA · El mundo recupera su contorno');
+    if(scene==='dungeon'){
+      dungeon.phase=phase;
+      // Each sanctum has a different obstacle pattern depending on the tide.
+    }
+  }
+  function openResonator(){
+    resonatorOpen=!resonatorOpen; noteBuffer=[];
+    if(resonatorOpen) toast('RESONADOR · Pulsa 1, 2 o 3 para emitir una nota');
+    else toast('Resonador guardado');
+  }
+  function pressNote(n){
+    if(!resonatorOpen){toast('Pulsa R para preparar el resonador');return;}
+    noteBuffer.push(n); noteFlash=.45; playTone([392,494,587][n-1],.22,'triangle',.055);
+    if(noteBuffer.length>3) noteBuffer.shift();
+    if(scene==='dungeon' && dungeon && !dungeon.unlocked){
+      const i=noteBuffer.length-1;
+      if(n!==(dungeon.def.sequence||[])[i]){
+        toast('La secuencia no encaja. Escucha las tres señales.'); noteBuffer=[]; playTone(170,.25,'sawtooth',.035); return;
+      }
+      if(noteBuffer.length===3){
+        dungeon.unlocked=true; dungeon.bossActive=true; dungeon.boss={x:480,y:250,hp:7,maxHp:7,hit:0,attack:1.3,stun:0};
+        noteBuffer=[]; resonatorOpen=false; toast('EL SELLO RESPONDE · Ha despertado el guardián',3.3); playTone(660,.45,'triangle',.07);
+      }
+    } else if(scene==='world' && noteBuffer.length===3){
+      const code=noteBuffer.join('');
+      if(code==='123'){
+        const hidden=caches.find(c=>!c.got && dist(c.x,c.y,player.x,player.y)<210);
+        if(hidden){hidden.got=true;echoes++;player.hp=Math.min(player.maxHp,player.hp+1);toast('Eco recuperado · +1 vida y un recuerdo');saveGame();}
+        else toast('La melodía se dispersa entre el viento');
+      }
+      noteBuffer=[];
+    }
+  }
+  function saveGame(){
+    try{
+      const payload={x:player.x,y:player.y,hp:player.hp,phase,clock,seals,caches:caches.map(c=>c.got),echoes,defeatedEnemies,journalFlags,mount:player.riding};
+      localStorage.setItem(saveName,JSON.stringify(payload)); lastSaveAt=elapsed;
+    }catch(e){ /* private browsing can disable storage */ }
+    updateContinueButton();
+  }
+  function loadGame(){
+    try{
+      const raw=localStorage.getItem(saveName);if(!raw)return false;
+      const d=JSON.parse(raw); if(!d || typeof d.x!=='number')return false;
+      player.x=clamp(d.x,40,WORLD_W-40);player.y=clamp(d.y,40,WORLD_H-40);player.hp=clamp(d.hp||5,1,5);phase=d.phase||0;clock=d.clock||.22;
+      Object.assign(seals,d.seals||{}); caches.forEach((c,i)=>c.got=!!(d.caches||[])[i]);echoes=d.echoes||0;defeatedEnemies=d.defeatedEnemies||0;Object.assign(journalFlags,d.journalFlags||{});player.riding=!!d.mount;
+      return true;
+    }catch(e){return false;}
+  }
+  function updateContinueButton(){
+    try{continueBtn.hidden=!localStorage.getItem(saveName);}catch(e){continueBtn.hidden=true;}
+  }
+  function newGame(){
+    player.x=1152;player.y=930;player.hp=5;player.maxHp=5;player.invuln=0;player.facing={x:0,y:-1};player.riding=false;player.attacking=0;player.attackCooldown=0;player.dash=0;player.dashCooldown=0;
+    phase=0;clock=.23;echoes=0;defeatedEnemies=0;Object.keys(seals).forEach(k=>seals[k]=false);caches.forEach(c=>c.got=false);journalFlags={intro:false,mount:false,final:false};ending=false;buildWorld();
+    mode='playing';scene='world';uiPanel=null;overlay.classList.add('hidden');
+    showDialogue('Sena, guardiana del refugio',[
+      'Hace mucho, el Pulso mantenía unidas las dos mareas del mundo. Ahora sus cuatro notas se han dispersado.',
+      'Busca los santuarios de las regiones. Cada uno guarda una nota y un guardián. Cambia de marea cuando el camino parezca incompleto.',
+      'Tu Resonador puede escuchar las señales antiguas. Acércate a una cámara y sigue el orden que dejaron sus piedras.'
+    ]);
+    journalFlags.intro=true;saveGame();toast('Nueva aventura · Sigue los caminos desde el Refugio de Bruma',4);
+  }
+  function continueGame(){
+    if(!loadGame()) {newGame();return;}
+    mode='playing';scene='world';uiPanel=null;overlay.classList.add('hidden');buildWorld();toast('Partida recuperada · El Pulso te espera');
+  }
+
+  function getNearestInteractable(){
+    let items=[];
+    npcs.forEach(n=>items.push({type:'npc',obj:n,d:dist(player.x,player.y,n.x,n.y)}));
+    dungeonDefs.forEach(d=>items.push({type:'dungeon',obj:d,d:dist(player.x,player.y,d.x,d.y)}));
+    caches.forEach(c=>{if(!c.got && c.phase===phase)items.push({type:'cache',obj:c,d:dist(player.x,player.y,c.x,c.y)});});
+    if(seals.grove&&seals.forge&&seals.fen&&seals.dunes) items.push({type:'final',obj:{x:1152,y:1060,name:'Vértice'},d:dist(player.x,player.y,1152,1060)});
+    items.sort((a,b)=>a.d-b.d); return items[0]&&items[0].d<74?items[0]:null;
+  }
+  function interact(){
+    if(dialogueEl.hidden===false){advanceDialogue();return;}
+    const item=getNearestInteractable();
+    if(!item){toast('No hay nada con lo que interactuar aquí',1.3);return;}
+    if(item.type==='npc'){
+      const n=item.obj;showDialogue(n.name,n.talk);return;
+    }
+    if(item.type==='cache'){
+      item.obj.got=true;echoes++;player.hp=Math.min(player.maxHp,player.hp+1);toast('Has recuperado un Eco de Memoria · +1 vida');playTone(784,.35,'triangle');saveGame();return;
+    }
+    if(item.type==='dungeon'){
+      const d=item.obj;
+      if(seals[d.id]){toast('El santuario ya está en calma. Puedes volver a probar su guardián desde la entrada.');}
+      enterDungeon(d.id);return;
+    }
+    if(item.type==='final'){
+      startFinalTrial();return;
+    }
+  }
+  function enterDungeon(id){
+    const def=dungeonDefs.find(d=>d.id===id);
+    dungeon={id,def,phase,unlocked:false,bossActive:false,boss:null,step:0,enemies:[],projectiles:[],decor:[],returnX:player.x,returnY:player.y,complete:false};
+    player.x=480;player.y=500;player.hp=Math.max(1,player.hp);player.riding=false;scene='dungeon';uiPanel=null;resonatorOpen=false;noteBuffer=[];
+    dungeon.enemies=[{type:'wisp',x:275,y:315,hp:2,alive:true,seed:1},{type:'wisp',x:685,y:315,hp:2,alive:true,seed:2}];
+    toast('Has entrado en '+def.name,3);playTone(294,.3,'sine');
+  }
+  function exitDungeon(success=false){
+    const id=dungeon.id, rx=dungeon.returnX,ry=dungeon.returnY;
+    if(success){seals[id]=true;toast('SELLO OBTENIDO · '+dungeon.def.region,3.5);playTone(784,.5,'triangle',.07);if(!player.riding){player.riding=true;journalFlags.mount=true;toast('Nuevo medio de viaje: Tabla planeadora Nácar · pulsa F',3.5);}saveGame();}
+    scene='world';dungeon=null;player.x=rx;player.y=ry+66;player.hp=Math.min(player.maxHp,player.hp+1);saveGame();
+  }
+  function startFinalTrial(){
+    if(ending)return;
+    if(!(seals.grove&&seals.forge&&seals.fen&&seals.dunes)){toast('El Vértice sigue dormido: faltan sellos');return;}
+    dungeon={id:'final',def:{name:'Núcleo del Vértice',sequence:[1,3,2],glyphs:'✧  ◉  ◒',boss:'La Sombra del Olvido',color:'#e4c67f'},phase,unlocked:true,bossActive:true,boss:{x:480,y:220,hp:12,maxHp:12,hit:0,attack:1.4,stun:0},enemies:[],projectiles:[],returnX:player.x,returnY:player.y,complete:false,final:true};
+    player.x=480;player.y=510;scene='dungeon';toast('EL NÚCLEO DESPIERTA',3.5);
+  }
+
+  function solidAt(x,y){
+    if(x<34||y<34||x>WORLD_W-34||y>WORLD_H-34)return true;
+    if(phase===1 && ((x>1040&&x<1260&&y>500&&y<650)||(x>1030&&x<1270&&y>1100&&y<1240)))return false;
+    for(const o of worldObjects){if(!o.solid)continue;const rr=o.kind==='tree'?22:o.kind==='rock'?19:17;if(dist(x,y,o.x,o.y)<rr+12)return true;}
+    // A flooded causeway exists only during the clear tide.
+    if(x>1030&&x<1274&&y>490&&y<660&&phase===0)return true;
+    return false;
+  }
+  function movePlayer(dx,dy,dt){
+    const nx=player.x+dx,ny=player.y+dy;
+    if(!solidAt(nx,player.y))player.x=nx;
+    if(!solidAt(player.x,ny))player.y=ny;
+  }
+  function worldUpdate(dt){
+    const up=keys.ArrowUp||keys.w||keys.W, down=keys.ArrowDown||keys.s||keys.S;
+    const left=keys.ArrowLeft||keys.a||keys.A, right=keys.ArrowRight||keys.d||keys.D;
+    let dx=(right?1:0)-(left?1:0),dy=(down?1:0)-(up?1:0);
+    const len=Math.hypot(dx,dy);if(len){dx/=len;dy/=len;player.facing={x:dx,y:dy};}
+    if(player.dash>0){player.dash-=dt;movePlayer(player.facing.x*570*dt,player.facing.y*570*dt,dt);}
+    else if(len){const speed=player.speed*(player.riding?1.38:1);movePlayer(dx*speed*dt,dy*speed*dt,dt);player.steps+=dt*12;}
+    player.invuln=Math.max(0,player.invuln-dt);player.attackCooldown=Math.max(0,player.attackCooldown-dt);player.attacking=Math.max(0,player.attacking-dt);player.dashCooldown=Math.max(0,player.dashCooldown-dt);
+    updateWorldEnemies(dt);
+    if(elapsed-lastSaveAt>25)saveGame();
+  }
+  function updateWorldEnemies(dt){
+    for(const e of worldEnemies){if(!e.alive)continue;e.hit=Math.max(0,e.hit-dt);if(e.phase!==phase && e.type==='mote')continue;
+      const d=dist(player.x,player.y,e.x,e.y);
+      if(d<220){const a=Math.atan2(player.y-e.y,player.x-e.x);const sp=e.type==='crawler'?52:35;e.x+=Math.cos(a)*sp*dt;e.y+=Math.sin(a)*sp*dt;}
+      if(d<32 && player.invuln<=0){damagePlayer(1);const a=Math.atan2(player.y-e.y,player.x-e.x);player.x+=Math.cos(a)*18;player.y+=Math.sin(a)*18;}
+      if(player.attacking>0 && d<66 && e.hit<=0 && Math.abs(e.x-player.x)*Math.abs(player.facing.y)+Math.abs(e.y-player.y)*Math.abs(player.facing.x)<100){e.hp--;e.hit=.36;if(e.hp<=0){e.alive=false;defeatedEnemies++;if(e.type==='mote')echoes++;if(Math.random()<.25)player.hp=Math.min(player.maxHp,player.hp+1);}}
+    }
+  }
+  function damagePlayer(amount){
+    if(player.invuln>0)return;
+    player.hp=Math.max(0,player.hp-amount);player.invuln=1.05;playTone(120,.22,'sawtooth',.06);
+    if(player.hp<=0){player.hp=3;player.x=1152;player.y=930;if(scene==='dungeon'){scene='world';dungeon=null;}toast('La marea te devuelve al Refugio · Recuperas parte de tu energía',4);saveGame();}
+  }
+  function attack(){
+    if(player.attackCooldown>0||dialogueEl.hidden===false||uiPanel)return;
+    player.attacking=.25;player.attackCooldown=.36;playTone(220,.11,'triangle',.035);
+    if(scene==='world'){
+      const fx=player.x+player.facing.x*40,fy=player.y+player.facing.y*40;
+      worldEnemies.forEach(e=>{if(!e.alive||e.hit>0)return;const d=dist(player.x,player.y,e.x,e.y);const dot=(e.x-player.x)*player.facing.x+(e.y-player.y)*player.facing.y;if(d<78&&dot>-15){e.hp--;e.hit=.4;if(e.hp<=0){e.alive=false;defeatedEnemies++;echoes+=e.type==='mote'?1:0;toast('Amenaza dispersada',.9);}}});
+    } else if(scene==='dungeon' && dungeon?.bossActive && dungeon.boss){
+      const b=dungeon.boss;const d=dist(player.x,player.y,b.x,b.y);const dot=(b.x-player.x)*player.facing.x+(b.y-player.y)*player.facing.y;
+      if(d<92&&dot>-30&&b.hit<=0){b.hp--;b.hit=.52;b.stun=.28;playTone(95,.15,'square',.045);if(b.hp<=0){b.hp=0;dungeon.complete=true;toast('GUARDIÁN DERROTADO',2.4);setTimeout(()=>{if(dungeon&&dungeon.complete)finishDungeon();},850);}}
+    }
+  }
+  function finishDungeon(){
+    if(!dungeon)return;
+    if(dungeon.final){ending=true;scene='world';dungeon=null;uiPanel='ending';showEnding();return;}
+    const wasFinal=dungeon.id;exitDungeon(true);
+    if(seals.grove&&seals.forge&&seals.fen&&seals.dunes)toast('Los cuatro sellos laten. Vuelve al círculo bajo el Refugio.',4);
+  }
+  function showEnding(){
+    showDialogue('El Pulso de las Dos Mareas',[
+      'Las cuatro notas vuelven a encontrarse. Por primera vez en muchas estaciones, la Marea Clara y la Marea Umbría avanzan juntas.',
+      'Sena observa cómo las luces recorren el horizonte. No has borrado el pasado: has conseguido que vuelva a ser escuchado.',
+      'La aventura principal ha terminado. El mundo permanece abierto para explorar, reunir ecos y volver a desafiar a los guardianes.'
+    ]);
+    uiPanel=null;saveGame();
+  }
+
+  function dungeonUpdate(dt){
+    const up=keys.ArrowUp||keys.w||keys.W, down=keys.ArrowDown||keys.s||keys.S;
+    const left=keys.ArrowLeft||keys.a||keys.A, right=keys.ArrowRight||keys.d||keys.D;
+    let dx=(right?1:0)-(left?1:0),dy=(down?1:0)-(up?1:0);const len=Math.hypot(dx,dy);
+    if(len){dx/=len;dy/=len;player.facing={x:dx,y:dy};}
+    const sp=player.speed*.92;
+    let nx=player.x+dx*sp*dt,ny=player.y+dy*sp*dt;
+    nx=clamp(nx,66,894);ny=clamp(ny,72,540);
+    // Resonance pillars shift between tides and block some routes.
+    const pillars=dungeon.id==='grove'?[[330,290],[630,290]]:dungeon.id==='forge'?[[280,210],[680,390]]:[[315,390],[645,210]];
+    for(let i=0;i<pillars.length;i++){
+      const [px,py]=pillars[i];const active=(phase===0?i===0:i===1);
+      if(active && dist(nx,ny,px,py)<42){nx=player.x;ny=player.y;}
+    }
+    player.x=nx;player.y=ny;player.invuln=Math.max(0,player.invuln-dt);player.attackCooldown=Math.max(0,player.attackCooldown-dt);player.attacking=Math.max(0,player.attacking-dt);player.dashCooldown=Math.max(0,player.dashCooldown-dt);
+    for(const e of dungeon.enemies){if(!e.alive)continue;const d=dist(player.x,player.y,e.x,e.y);if(d<190){const a=Math.atan2(player.y-e.y,player.x-e.x);e.x+=Math.cos(a)*38*dt;e.y+=Math.sin(a)*38*dt;}if(d<30&&player.invuln<=0)damagePlayer(1);if(player.attacking>0&&d<66){e.hp--;e.alive=e.hp>0;if(!e.alive)playTone(350,.12,'sine');}}
+    if(dungeon.bossActive&&dungeon.boss){
+      const b=dungeon.boss;b.hit=Math.max(0,b.hit-dt);b.stun=Math.max(0,b.stun-dt);b.attack-=dt;
+      const d=dist(player.x,player.y,b.x,b.y);if(b.stun<=0&&d<280){const a=Math.atan2(player.y-b.y,player.x-b.x);b.x+=Math.cos(a)*26*dt;b.y+=Math.sin(a)*18*dt;}
+      if(b.attack<=0){b.attack=2.1;dungeon.projectiles.push({x:b.x,y:b.y,vx:(player.x-b.x)/Math.max(1,d)*125,vy:(player.y-b.y)/Math.max(1,d)*125,life:3});}
+      dungeon.projectiles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(dist(p.x,p.y,player.x,player.y)<20&&player.invuln<=0){damagePlayer(1);p.life=0;}});
+      dungeon.projectiles=dungeon.projectiles.filter(p=>p.life>0);
+    }
+  }
+
+  function onKeyDown(e){
+    const key=e.key;
+    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(key))e.preventDefault();
+    if(mode!=='playing')return;
+    if(!dialogueEl.hidden){if(key==='e'||key==='E'||key==='Enter'||key===' '){advanceDialogue();}return;}
+    if(key==='Escape'){
+      if(uiPanel){uiPanel=null;}else uiPanel='pause';e.preventDefault();return;
+    }
+    if(uiPanel){if(key==='Tab'||key==='j'||key==='J'){uiPanel=null;}return;}
+    if(key==='Tab'){uiPanel='map';e.preventDefault();return;}
+    if(key==='j'||key==='J'){uiPanel='journal';return;}
+    if(key==='e'||key==='E'){interact();return;}
+    if(key===' '){attack();return;}
+    if(key==='q'||key==='Q'){setPhase();return;}
+    if(key==='r'||key==='R'){openResonator();return;}
+    if(key==='1'||key==='2'||key==='3'){pressNote(Number(key));return;}
+    if(key==='f'||key==='F'){
+      if(player.riding){player.riding=false;toast('Tabla Nácar plegada');}
+      else if(journalFlags.mount){player.riding=true;toast('Tabla Nácar desplegada · más velocidad');}
+      else toast('Aún no has encontrado un medio de viaje');return;
+    }
+    if(key==='Shift'&&player.dashCooldown<=0){player.dash=.16;player.dashCooldown=.7;playTone(330,.12,'triangle',.04);return;}
+    keys[key]=true;
+  }
+  function onKeyUp(e){keys[e.key]=false;}
+  window.addEventListener('keydown',onKeyDown);window.addEventListener('keyup',onKeyUp);
+  document.querySelectorAll('[data-key]').forEach(btn=>{
+    const key=btn.dataset.key;
+    const down=e=>{e.preventDefault();keys[key]=true;if(key==='e')interact();if(key===' ')attack();if(key==='q')setPhase();if(key==='r')openResonator();if(key==='1'||key==='2'||key==='3')pressNote(Number(key));};
+    const up=e=>{e.preventDefault();keys[key]=false;};
+    btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointerleave',up);btn.addEventListener('contextmenu',e=>e.preventDefault());
+  });
+
+  // ---------- Rendering ----------
+  function drawWorld(){
+    const camX=clamp(player.x-W/2,0,WORLD_W-W),camY=clamp(player.y-H/2,0,WORLD_H-H);
+    ctx.save();ctx.translate(-camX,-camY);
+    const x0=Math.floor(camX/TILE)-1,y0=Math.floor(camY/TILE)-1,x1=Math.ceil((camX+W)/TILE)+1,y1=Math.ceil((camY+H)/TILE)+1;
+    for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){
+      const x=gx*TILE,y=gy*TILE,cx=x+TILE/2,cy=y+TILE/2,b=biomeAt(cx,cy),v=rndFrom(gx,gy,8);
+      let col='#789a70';
+      if(b==='forest')col=v>.5?'#527d5e':'#5b8665';
+      else if(b==='rock')col=v>.5?'#8f6654':'#9c705a';
+      else if(b==='marsh')col=v>.5?'#507e79':'#5d8b81';
+      else if(b==='desert')col=v>.5?'#b59a61':'#c3a86b';
+      else if(b==='hub')col=v>.5?'#71917a':'#789b80';
+      else if(b==='road')col=v>.5?'#998b68':'#a39773';
+      else col=v>.5?'#72916c':'#789a70';
+      ctx.fillStyle=col;ctx.fillRect(x,y,TILE+1,TILE+1);
+      if(b==='road'){
+        ctx.fillStyle='rgba(238,213,158,.13)';ctx.fillRect(x+4,y+4,TILE-8,TILE-8);
+      } else if(v>.48){
+        ctx.fillStyle=b==='desert'?'rgba(246,223,159,.18)':b==='rock'?'rgba(49,33,30,.12)':'rgba(220,242,195,.10)';
+        ctx.beginPath();ctx.arc(x+8+v*28,y+10+rndFrom(gx,gy,4)*24,1.5+v*1.5,0,TAU);ctx.fill();
+      }
+      if(b==='marsh'&&rndFrom(gx,gy,9)>.86){ctx.strokeStyle='rgba(175,223,196,.2)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x+24,y+24,8,0,Math.PI*1.4);ctx.stroke();}
+    }
+    // Winding, painted trail lines.
+    roads.forEach((r,i)=>{
+      ctx.strokeStyle='rgba(237,218,162,.15)';ctx.lineWidth=32;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke();
+      ctx.strokeStyle='rgba(68,73,53,.13)';ctx.lineWidth=2;ctx.setLineDash([6,13]);ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke();ctx.setLineDash([]);
+    });
+    drawWorldLandmarks();
+    worldObjects.forEach(o=>{if(o.x>camX-70&&o.x<camX+W+70&&o.y>camY-70&&o.y<camY+H+70)drawObject(o);});
+    caches.forEach(c=>{if(!c.got&&c.phase===phase)drawCache(c);});
+    dungeonDefs.forEach(d=>drawDungeonEntrance(d));
+    npcs.forEach(n=>drawNPC(n));
+    worldEnemies.forEach(e=>{if(e.alive)drawEnemy(e);});
+    drawMount();
+    drawPlayer();
+    ctx.restore();
+    drawWorldLighting();drawHUD();
+  }
+  function drawWorldLandmarks(){
+    // Refugio central: a small original ring of standing stones around a luminous well.
+    ctx.save();ctx.translate(1152,864);
+    ctx.fillStyle='rgba(42,57,51,.18)';ctx.beginPath();ctx.ellipse(0,0,170,112,0,0,TAU);ctx.fill();
+    ctx.strokeStyle='rgba(222,207,156,.65)';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(0,0,94,63,0,0,TAU);ctx.stroke();
+    for(let i=0;i<7;i++){const a=i*TAU/7;const x=Math.cos(a)*105,y=Math.sin(a)*70;ctx.fillStyle='#84928a';ctx.fillRect(x-9,y-22,18,44);ctx.fillStyle='rgba(221,230,202,.4)';ctx.fillRect(x-5,y-17,4,29);}
+    const g=ctx.createRadialGradient(0,0,3,0,0,55);g.addColorStop(0,'rgba(239,221,143,.65)');g.addColorStop(1,'rgba(86,174,157,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,55,0,TAU);ctx.fill();
+    ctx.fillStyle='#d9d59e';ctx.beginPath();ctx.ellipse(0,0,23,14,0,0,TAU);ctx.fill();ctx.fillStyle='#395f5b';ctx.beginPath();ctx.ellipse(0,0,13,7,0,0,TAU);ctx.fill();
+    ctx.restore();
+    // Regional landmarks.
+    const markers=[['grove','forest'],['forge','rock'],['fen','marsh'],['dunes','desert']];
+    markers.forEach(([id,b])=>{const d=dungeonDefs.find(x=>x.id===id);ctx.save();ctx.translate(d.x,d.y-78);ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(0,15,54,18,0,0,TAU);ctx.fill();ctx.fillStyle=b==='forest'?'#6d9a69':b==='rock'?'#bd7959':b==='marsh'?'#6ba9a5':'#c6a45e';ctx.beginPath();ctx.moveTo(-34,18);ctx.lineTo(-26,-13);ctx.lineTo(-10,-32);ctx.lineTo(9,-20);ctx.lineTo(26,-42);ctx.lineTo(39,18);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(250,238,200,.22)';ctx.beginPath();ctx.moveTo(-8,-27);ctx.lineTo(9,-20);ctx.lineTo(26,-42);ctx.lineTo(15,9);ctx.closePath();ctx.fill();ctx.restore();});
+  }
+  function drawObject(o){
+    const x=o.x,y=o.y,s=o.scale;
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+    if(o.kind==='tree'){
+      ctx.fillStyle='rgba(24,43,32,.25)';ctx.beginPath();ctx.ellipse(0,11,26,12,0,0,TAU);ctx.fill();
+      ctx.fillStyle='#684b36';ctx.fillRect(-6,-8,12,31);
+      ctx.fillStyle='#315d45';ctx.beginPath();ctx.arc(-9,-17,20,0,TAU);ctx.arc(10,-22,22,0,TAU);ctx.arc(0,-37,22,0,TAU);ctx.fill();
+      ctx.fillStyle='rgba(145,190,126,.38)';ctx.beginPath();ctx.arc(-8,-29,10,0,TAU);ctx.arc(11,-35,8,0,TAU);ctx.fill();
+    }else if(o.kind==='fern'||o.kind==='reed'||o.kind==='dryBush'){
+      ctx.strokeStyle=o.kind==='reed'?'#a1c8a4':o.kind==='dryBush'?'#9b8754':'#7cb17b';ctx.lineWidth=3;
+      for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(0,8);ctx.quadraticCurveTo(i*7,-3,i*9-3,-19-Math.abs(i)*2);ctx.stroke();}
+    }else if(o.kind==='rock'||o.kind==='duneRock'){
+      ctx.fillStyle=o.kind==='rock'?'#725e55':'#9d885d';ctx.beginPath();ctx.moveTo(-19,12);ctx.lineTo(-15,-7);ctx.lineTo(-3,-19);ctx.lineTo(15,-13);ctx.lineTo(21,10);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(234,218,182,.3)';ctx.beginPath();ctx.moveTo(-3,-19);ctx.lineTo(15,-13);ctx.lineTo(5,1);ctx.closePath();ctx.fill();
+    }else if(o.kind==='crystal'){
+      ctx.fillStyle='#a5d6ca';ctx.beginPath();ctx.moveTo(0,-24);ctx.lineTo(14,-4);ctx.lineTo(7,16);ctx.lineTo(-8,15);ctx.lineTo(-14,-4);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(241,255,235,.5)';ctx.beginPath();ctx.moveTo(0,-24);ctx.lineTo(2,5);ctx.lineTo(-8,15);ctx.lineTo(-14,-4);ctx.closePath();ctx.fill();
+    }else if(o.kind==='mushroom'){
+      ctx.fillStyle='#e7d7a0';ctx.fillRect(-3,-4,6,16);ctx.fillStyle='#bb8d7a';ctx.beginPath();ctx.arc(0,-5,11,Math.PI,0);ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawDungeonEntrance(d){
+    const active=seals[d.id];ctx.save();ctx.translate(d.x,d.y);
+    ctx.fillStyle='rgba(12,21,24,.35)';ctx.beginPath();ctx.ellipse(0,24,51,17,0,0,TAU);ctx.fill();
+    ctx.fillStyle='#5d5c51';ctx.beginPath();ctx.moveTo(-35,25);ctx.lineTo(-32,-23);ctx.lineTo(-17,-43);ctx.lineTo(0,-49);ctx.lineTo(17,-43);ctx.lineTo(32,-23);ctx.lineTo(35,25);ctx.closePath();ctx.fill();
+    ctx.fillStyle=active?'#b9d6a0':'#263d3f';ctx.beginPath();ctx.arc(0,-8,23,Math.PI,0);ctx.lineTo(23,23);ctx.lineTo(-23,23);ctx.closePath();ctx.fill();
+    const glow=ctx.createRadialGradient(0,-7,2,0,-7,43);glow.addColorStop(0,active?'rgba(225,229,165,.38)':'rgba(89,190,171,.32)');glow.addColorStop(1,'rgba(40,100,100,0)');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,-7,43,0,TAU);ctx.fill();
+    ctx.strokeStyle='rgba(233,219,168,.62)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-8,27,Math.PI,0);ctx.stroke();
+    ctx.fillStyle=active?'#e4d59b':'#d7c78c';ctx.font='bold 11px Manrope';ctx.textAlign='center';ctx.fillText(active?'✦':'◈',0,-2);
+    ctx.restore();
+  }
+  function drawNPC(n){
+    ctx.save();ctx.translate(n.x,n.y);
+    ctx.fillStyle='rgba(10,18,18,.25)';ctx.beginPath();ctx.ellipse(0,11,17,7,0,0,TAU);ctx.fill();
+    ctx.fillStyle=n.color;ctx.beginPath();ctx.arc(0,-9,10,0,TAU);ctx.fill();ctx.fillStyle='#423b36';ctx.beginPath();ctx.arc(-2,-12,7,Math.PI,TAU);ctx.fill();
+    ctx.fillStyle='#425f60';ctx.beginPath();ctx.roundRect(-9,0,18,19,6);ctx.fill();
+    ctx.fillStyle='#e9e4c9';ctx.fillRect(-5,-10,2,2);ctx.fillRect(3,-10,2,2);
+    ctx.restore();
+  }
+  function drawCache(c){
+    ctx.save();ctx.translate(c.x,c.y);const pulse=(Math.sin(elapsed*3+c.x)*.5+.5);
+    ctx.fillStyle=`rgba(103,220,207,${.12+pulse*.12})`;ctx.beginPath();ctx.arc(0,-9,23+pulse*8,0,TAU);ctx.fill();
+    ctx.fillStyle='#b9e8d7';ctx.beginPath();ctx.moveTo(0,-25);ctx.lineTo(11,-8);ctx.lineTo(0,7);ctx.lineTo(-11,-8);ctx.closePath();ctx.fill();ctx.fillStyle='#f8f0c4';ctx.beginPath();ctx.arc(0,-10,3,0,TAU);ctx.fill();ctx.restore();
+  }
+  function drawEnemy(e){
+    ctx.save();ctx.translate(e.x,e.y);ctx.globalAlpha=e.hit>0?.5:1;
+    if(e.type==='mote'){
+      const pulse=Math.sin(elapsed*7+e.seed)*3;ctx.fillStyle='rgba(127,221,207,.18)';ctx.beginPath();ctx.arc(0,-4,24+pulse,0,TAU);ctx.fill();ctx.fillStyle='#9ddfd0';ctx.beginPath();ctx.ellipse(0,-5,10,13,Math.sin(elapsed*2)*.2,0,TAU);ctx.fill();ctx.fillStyle='#f5e7b6';ctx.fillRect(-4,-9,3,3);ctx.fillRect(2,-9,3,3);
+    }else{
+      ctx.fillStyle='#473e3b';ctx.beginPath();ctx.ellipse(0,0,17,13,0,0,TAU);ctx.fill();ctx.fillStyle='#866d5f';ctx.beginPath();ctx.arc(-7,-8,8,0,TAU);ctx.arc(7,-8,8,0,TAU);ctx.fill();ctx.fillStyle='#f0bd7d';ctx.fillRect(-5,-3,3,3);ctx.fillRect(3,-3,3,3);
+    }
+    ctx.restore();
+  }
+  function drawMount(){if(!player.riding)return;ctx.save();ctx.translate(player.x-player.facing.x*16,player.y-player.facing.y*8+9);ctx.rotate(Math.atan2(player.facing.y,player.facing.x));ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(0,8,25,9,0,0,TAU);ctx.fill();ctx.fillStyle='#b9d7c9';ctx.beginPath();ctx.moveTo(-24,0);ctx.quadraticCurveTo(-3,-19,23,-3);ctx.quadraticCurveTo(8,14,-24,0);ctx.fill();ctx.strokeStyle='#e6d9a6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-17,-2);ctx.quadraticCurveTo(0,-13,15,-3);ctx.stroke();ctx.restore();}
+  function drawPlayer(){
+    ctx.save();ctx.translate(player.x,player.y);if(player.invuln>0&&Math.floor(elapsed*14)%2===0)ctx.globalAlpha=.5;
+    ctx.fillStyle='rgba(13,25,24,.28)';ctx.beginPath();ctx.ellipse(0,12,15,7,0,0,TAU);ctx.fill();
+    // Original traveller silhouette: short cloak, hood and a tuning staff.
+    ctx.fillStyle='#bf986b';ctx.beginPath();ctx.arc(0,-10,9,0,TAU);ctx.fill();
+    ctx.fillStyle='#385c5b';ctx.beginPath();ctx.moveTo(-11,-1);ctx.lineTo(0,-7);ctx.lineTo(11,-1);ctx.lineTo(10,14);ctx.lineTo(-10,14);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#e3c88a';ctx.beginPath();ctx.moveTo(-8,-15);ctx.lineTo(0,-27);ctx.lineTo(8,-15);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#243b3b';ctx.fillRect(-5,-11,2,2);ctx.fillRect(3,-11,2,2);
+    ctx.strokeStyle='#d8d0a4';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(player.facing.x*8+7,player.facing.y*8-2);ctx.lineTo(player.facing.x*23+10,player.facing.y*23-2);ctx.stroke();
+    if(player.attacking>0){ctx.strokeStyle='rgba(244,227,160,.8)';ctx.lineWidth=5;ctx.beginPath();const a=Math.atan2(player.facing.y,player.facing.x);ctx.arc(0,0,42,a-.8,a+.8);ctx.stroke();}
+    ctx.restore();
+  }
+  function drawWorldLighting(){
+    const night=clamp((Math.sin(clock*TAU-Math.PI/2)+.18)*.5,0,.62);
+    if(night>0){ctx.fillStyle=`rgba(8,18,40,${night*.72})`;ctx.fillRect(0,0,W,H);}
+    if(phase===1){ctx.fillStyle='rgba(45,76,108,.23)';ctx.fillRect(0,0,W,H);for(let i=0;i<30;i++){const x=(i*173+elapsed*17)%W,y=(i*89+Math.sin(elapsed+i)*12)%H;ctx.fillStyle=`rgba(152,226,217,${.12+.1*Math.sin(elapsed*2+i)})`;ctx.beginPath();ctx.arc(x,y,1.4,0,TAU);ctx.fill();}}
+    const vignette=ctx.createRadialGradient(W/2,H/2,170,W/2,H/2,580);vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(5,12,17,.24)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+  }
+  function drawHUD(){
+    ctx.save();
+    // Top-left life and location card.
+    ctx.fillStyle='rgba(8,20,28,.76)';roundRect(ctx,16,14,256,77,10);ctx.fill();ctx.strokeStyle='rgba(223,216,174,.22)';ctx.stroke();
+    ctx.fillStyle='#e9d59d';ctx.font='bold 10px DM Mono, monospace';ctx.fillText(scene==='world'?'VIAJERO DEL VÉRTICE':dungeon.def.name.toUpperCase(),29,33);
+    for(let i=0;i<player.maxHp;i++){drawHeart(31+i*20,51,i<player.hp);}
+    ctx.fillStyle='#a7c3ba';ctx.font='10px DM Mono, monospace';ctx.fillText(`ECOS ${echoes.toString().padStart(2,'0')}`,30,78);
+    // Right region & tide indicator.
+    ctx.fillStyle='rgba(8,20,28,.76)';roundRect(ctx,W-232,14,216,57,10);ctx.fill();ctx.strokeStyle='rgba(223,216,174,.22)';ctx.stroke();
+    ctx.textAlign='right';ctx.fillStyle='#e7d6a5';ctx.font='bold 10px DM Mono, monospace';ctx.fillText(scene==='world'?getCurrentRegionName():`CÁMARA · ${dungeon.def.name}`,W-29,34);
+    ctx.fillStyle=phase===0?'#d8d19b':'#91cfd0';ctx.font='10px DM Mono, monospace';ctx.fillText(phase===0?'◯ MAREA CLARA':'◒ MAREA UMBRÍA',W-29,53);ctx.textAlign='left';
+    // Quest tracker.
+    if(scene==='world'){
+      ctx.fillStyle='rgba(8,20,28,.66)';roundRect(ctx,16,H-76,318,58,8);ctx.fill();ctx.fillStyle='#d9ca98';ctx.font='bold 9px DM Mono, monospace';ctx.fillText('EL PULSO PERDIDO',28,H-56);
+      const count=Object.values(seals).filter(Boolean).length;ctx.fillStyle='#b8c8bc';ctx.font='10px Manrope';ctx.fillText(count===4?'Vuelve al círculo bajo el Refugio':`Despierta los santuarios · ${count}/4 sellos`,28,H-37);
+      for(let i=0;i<4;i++){ctx.fillStyle=Object.values(seals)[i]?'#e2cb87':'#526966';ctx.beginPath();ctx.arc(294+i*11,H-43,4,0,TAU);ctx.fill();}
+    }else if(dungeon){
+      ctx.fillStyle='rgba(8,20,28,.72)';roundRect(ctx,16,H-78,345,60,8);ctx.fill();ctx.fillStyle='#e4d4a0';ctx.font='bold 9px DM Mono, monospace';ctx.fillText(dungeon.bossActive?'GUARDIÁN DESPIERTO':'ACERTIJO DE RESONANCIA',28,H-56);ctx.fillStyle='#b8c9bf';ctx.font='10px Manrope';ctx.fillText(dungeon.bossActive?'Golpea cuando se acerque y esquiva sus pulsos':'R abre el resonador · 1 / 2 / 3 emiten notas',28,H-37);
+    }
+    // Bottom controls.
+    ctx.textAlign='right';ctx.fillStyle='rgba(8,20,28,.68)';roundRect(ctx,W-428,H-48,412,30,7);ctx.fill();ctx.fillStyle='#c3d0c7';ctx.font='9px DM Mono, monospace';ctx.fillText('WASD MOVER  ·  E USAR  ·  ESPACIO GOLPE  ·  Q MAREA  ·  R RESONADOR  ·  TAB MAPA',W-27,H-29);ctx.textAlign='left';
+    if(resonatorOpen){drawResonatorPanel();}
+    // Context prompt.
+    const near=getNearestInteractable();if(near&&!uiPanel&&!resonatorOpen){ctx.fillStyle='rgba(8,19,27,.86)';roundRect(ctx,W/2-110,H-112,220,27,7);ctx.fill();ctx.textAlign='center';ctx.fillStyle='#f0dfab';ctx.font='bold 10px DM Mono, monospace';ctx.fillText('E  ·  '+(near.type==='dungeon'?'ENTRAR':near.type==='npc'?'HABLAR':near.type==='cache'?'RECOGER':near.type==='final'?'DESPERTAR VÉRTICE':'USAR'),W/2,H-94);ctx.textAlign='left';}
+    ctx.restore();
+  }
+  function drawResonatorPanel(){
+    ctx.save();ctx.fillStyle='rgba(9,22,31,.91)';roundRect(ctx,W/2-166,82,332,93,12);ctx.fill();ctx.strokeStyle='rgba(219,201,141,.45)';ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e6d59d';ctx.font='bold 10px DM Mono, monospace';ctx.fillText('RESONADOR DE ECOS',W/2,103);
+    ctx.fillStyle='#acc7bb';ctx.font='10px Manrope';ctx.fillText('Pulsa las notas en el orden de las señales',W/2,122);
+    const symbols=['✧','◒','◉'];for(let i=0;i<3;i++){ctx.fillStyle=noteBuffer[i]?'#e7d08b':'#4e6965';ctx.beginPath();ctx.arc(W/2-58+i*58,148,13,0,TAU);ctx.fill();ctx.fillStyle='#1c3335';ctx.font='bold 13px Manrope';ctx.fillText(symbols[i],W/2-58+i*58,153);if(noteBuffer[i]){ctx.fillStyle='#f8edc3';ctx.font='bold 8px DM Mono';ctx.fillText(String(noteBuffer[i]),W/2-58+i*58,171);}}
+    ctx.restore();
+  }
+  function drawHeart(x,y,full){ctx.save();ctx.translate(x,y);ctx.fillStyle=full?'#e6b18c':'#3b4e4e';ctx.beginPath();ctx.moveTo(0,7);ctx.bezierCurveTo(-17,-4,-9,-13,0,-6);ctx.bezierCurveTo(9,-13,17,-4,0,7);ctx.fill();ctx.restore();}
+  function getCurrentRegionName(){let b=biomeAt(player.x,player.y);return regionData.find(r=>r.biome===b)?.name||'Sendero de las Mareas';}
+  function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
+
+  function drawDungeon(){
+    const d=dungeon;ctx.save();
+    const def=d.def;const bg=def.id==='grove'?'#263f38':def.id==='forge'?'#48372f':def.id==='fen'?'#294449':def.id==='dunes'?'#51452e':'#292e43';
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    // Stone floor checker with worn edges.
+    for(let x=0;x<W;x+=48)for(let y=0;y<H;y+=48){const n=hash(x/48,y/48);ctx.fillStyle=n>.5?'rgba(219,210,177,.075)':'rgba(4,10,14,.08)';ctx.fillRect(x+2,y+2,44,44);ctx.strokeStyle='rgba(230,220,185,.07)';ctx.strokeRect(x+2,y+2,44,44);}
+    // Pillars and wall ribs.
+    ctx.fillStyle='rgba(5,13,16,.48)';ctx.fillRect(0,0,W,35);ctx.fillRect(0,H-35,W,35);ctx.fillRect(0,0,35,H);ctx.fillRect(W-35,0,35,H);
+    for(let x=65;x<W-65;x+=128){ctx.fillStyle='rgba(191,184,150,.25)';ctx.fillRect(x,31,18,22);ctx.fillRect(x,H-53,18,22);}
+    // Central emblem / floor ring.
+    ctx.strokeStyle='rgba(220,205,151,.24)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(480,275,116,0,TAU);ctx.stroke();ctx.beginPath();ctx.arc(480,275,83,0,TAU);ctx.stroke();
+    ctx.fillStyle='rgba(222,201,130,.08)';ctx.beginPath();ctx.arc(480,275,79,0,TAU);ctx.fill();
+    // Shiftable pillars.
+    const pillars=def.id==='grove'?[[330,290],[630,290]]:def.id==='forge'?[[280,210],[680,390]]:[[315,390],[645,210]];
+    pillars.forEach(([x,y],i)=>{const active=(phase===0?i===0:i===1);ctx.fillStyle=active?'#837d68':'#4c625a';ctx.fillRect(x-19,y-22,38,44);ctx.fillStyle=active?'rgba(237,204,120,.5)':'rgba(170,213,196,.23)';ctx.fillRect(x-12,y-17,24,7);});
+    // Three signal monoliths.
+    const sigs=[[286,144,1],[480,108,2],[674,144,3]];const syms=['✧','◒','◉'];
+    sigs.forEach(([x,y,n])=>{ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(x,y+20,26,9,0,0,TAU);ctx.fill();ctx.fillStyle='#65796e';ctx.beginPath();ctx.moveTo(x-17,y+17);ctx.lineTo(x-14,y-19);ctx.lineTo(x,y-34);ctx.lineTo(x+15,y-18);ctx.lineTo(x+18,y+17);ctx.closePath();ctx.fill();ctx.fillStyle='#e3d29c';ctx.font='bold 17px Manrope';ctx.textAlign='center';ctx.fillText(syms[n-1],x,y+3);});ctx.textAlign='left';
+    // Entrance arch and boss gate.
+    ctx.fillStyle='#69796f';ctx.fillRect(435,34,90,20);ctx.fillStyle= d.unlocked?'rgba(227,204,126,.42)':'rgba(36,59,58,.8)';ctx.fillRect(455,35,50,18);
+    if(d.bossActive){
+      drawBoss(d.boss);
+      d.projectiles.forEach(p=>{ctx.fillStyle='#e7c77f';ctx.beginPath();ctx.arc(p.x,p.y,8,0,TAU);ctx.fill();ctx.fillStyle='rgba(230,196,121,.22)';ctx.beginPath();ctx.arc(p.x,p.y,16,0,TAU);ctx.fill();});
+      if(d.boss){ctx.fillStyle='rgba(8,17,24,.78)';roundRect(ctx,W/2-140,18,280,42,8);ctx.fill();ctx.fillStyle='#e9d69f';ctx.font='bold 10px DM Mono, monospace';ctx.textAlign='center';ctx.fillText(d.def.boss.toUpperCase(),W/2,34);ctx.fillStyle='#4b5550';ctx.fillRect(W/2-105,42,210,6);ctx.fillStyle='#d7886a';ctx.fillRect(W/2-105,42,210*d.boss.hp/d.boss.maxHp,6);ctx.textAlign='left';}
+    }else{
+      ctx.fillStyle='rgba(11,21,26,.76)';roundRect(ctx,337,213,286,90,12);ctx.fill();ctx.strokeStyle='rgba(220,204,146,.37)';ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e5d39a';ctx.font='bold 11px DM Mono, monospace';ctx.fillText('TRES SEÑALES, UNA SOLA VOZ',480,235);ctx.fillStyle='#d5e1d6';ctx.font='22px Manrope';ctx.fillText(def.glyphs,480,267);ctx.fillStyle='#9eb5ac';ctx.font='10px Manrope';ctx.fillText('R para abrir · notas 1 / 2 / 3',480,286);ctx.textAlign='left';
+    }
+    d.enemies.forEach(e=>{if(e.alive)drawDungeonEnemy(e);});
+    drawPlayer();
+    ctx.restore();
+    drawDungeonHUD();
+  }
+  function drawBoss(b){
+    if(!b)return;ctx.save();ctx.translate(b.x,b.y);ctx.globalAlpha=b.hit>0?.52:1;
+    const pulse=Math.sin(elapsed*4)*4;
+    if(dungeon.id==='grove'){
+      ctx.fillStyle='rgba(135,213,169,.16)';ctx.beginPath();ctx.arc(0,0,57+pulse,0,TAU);ctx.fill();ctx.fillStyle='#5e8a70';ctx.beginPath();ctx.ellipse(0,0,33,27,0,0,TAU);ctx.fill();ctx.fillStyle='#b6dbc0';for(let i=0;i<5;i++){ctx.beginPath();ctx.ellipse(Math.cos(i*TAU/5)*24,Math.sin(i*TAU/5)*20,9,18,i*.6,0,TAU);ctx.fill();}ctx.fillStyle='#f1d49a';ctx.beginPath();ctx.arc(0,0,8,0,TAU);ctx.fill();
+    }else if(dungeon.id==='forge'){
+      ctx.fillStyle='rgba(230,135,90,.16)';ctx.beginPath();ctx.arc(0,0,65,0,TAU);ctx.fill();ctx.fillStyle='#8c695a';ctx.beginPath();ctx.moveTo(-37,25);ctx.lineTo(-31,-25);ctx.lineTo(-8,-43);ctx.lineTo(30,-29);ctx.lineTo(40,20);ctx.lineTo(0,42);ctx.closePath();ctx.fill();ctx.fillStyle='#f0be80';ctx.fillRect(-14,-8,8,8);ctx.fillRect(8,-8,8,8);
+    }else if(dungeon.id==='fen'){
+      ctx.fillStyle='rgba(102,209,211,.17)';ctx.beginPath();ctx.arc(0,0,63,0,TAU);ctx.fill();ctx.strokeStyle='#a7dcd5';ctx.lineWidth=12;ctx.beginPath();ctx.arc(0,0,27,0,Math.PI*1.8);ctx.stroke();ctx.fillStyle='#d8f0dc';ctx.beginPath();ctx.arc(15,-8,5,0,TAU);ctx.fill();
+    }else if(dungeon.id==='dunes'){
+      ctx.fillStyle='rgba(247,209,122,.18)';ctx.beginPath();ctx.arc(0,0,64,0,TAU);ctx.fill();ctx.fillStyle='#b28a51';ctx.beginPath();ctx.ellipse(0,0,39,29,0,0,TAU);ctx.fill();for(let i=0;i<6;i++){ctx.strokeStyle='#e4c17e';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-30+i*11,-20);ctx.lineTo(-42+i*12,-37);ctx.stroke();}ctx.fillStyle='#5d4b37';ctx.fillRect(-13,-6,7,7);ctx.fillRect(8,-6,7,7);
+    }else{
+      ctx.fillStyle='rgba(220,207,155,.2)';ctx.beginPath();ctx.arc(0,0,70+pulse,0,TAU);ctx.fill();ctx.fillStyle='#3f5260';ctx.beginPath();ctx.moveTo(0,-53);ctx.lineTo(42,-15);ctx.lineTo(32,38);ctx.lineTo(0,52);ctx.lineTo(-32,38);ctx.lineTo(-42,-15);ctx.closePath();ctx.fill();ctx.fillStyle='#ecd190';ctx.beginPath();ctx.arc(0,-9,13,0,TAU);ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawDungeonEnemy(e){ctx.save();ctx.translate(e.x,e.y);ctx.fillStyle='#8dc9bb';ctx.beginPath();ctx.arc(0,0,12,0,TAU);ctx.fill();ctx.fillStyle='#263a3a';ctx.fillRect(-5,-3,3,3);ctx.fillRect(3,-3,3,3);ctx.restore();}
+  function drawDungeonHUD(){
+    // Reuse HUD basics but keep the sanctum-specific clue visible.
+    ctx.save();ctx.fillStyle='rgba(8,20,28,.76)';roundRect(ctx,16,14,240,74,9);ctx.fill();ctx.fillStyle='#e7d49e';ctx.font='bold 10px DM Mono, monospace';ctx.fillText(dungeon.def.name.toUpperCase(),28,33);for(let i=0;i<player.maxHp;i++)drawHeart(31+i*20,51,i<player.hp);ctx.fillStyle='#adc4b9';ctx.font='10px DM Mono, monospace';ctx.fillText('Q · CAMBIAR MAREA',28,76);
+    ctx.fillStyle='rgba(8,20,28,.76)';roundRect(ctx,W-226,14,210,56,9);ctx.fill();ctx.fillStyle=phase===0?'#d7d19b':'#9dd2cf';ctx.font='bold 10px DM Mono, monospace';ctx.textAlign='right';ctx.fillText(phase===0?'◯ MAREA CLARA':'◒ MAREA UMBRÍA',W-28,35);ctx.fillStyle='#a8beb7';ctx.font='9px DM Mono, monospace';ctx.fillText('TAB · MAPA   ESC · PAUSA',W-28,52);ctx.textAlign='left';
+    ctx.fillStyle='rgba(8,20,28,.8)';roundRect(ctx,16,H-55,370,37,8);ctx.fill();ctx.fillStyle='#d5c994';ctx.font='9px DM Mono, monospace';ctx.fillText(dungeon.bossActive?'ESPACIO · GOLPE   MAYÚS · IMPULSO':'R · RESONADOR   1 · ✧   2 · ◒   3 · ◉',28,H-32);
+    if(resonatorOpen)drawResonatorPanel();
+    ctx.restore();
+  }
+
+  function drawOverlayPanel(){
+    ctx.save();ctx.fillStyle='rgba(5,13,21,.78)';ctx.fillRect(0,0,W,H);
+    if(uiPanel==='map'){
+      ctx.fillStyle='#142a34';roundRect(ctx,120,52,720,496,14);ctx.fill();ctx.strokeStyle='rgba(231,210,150,.5)';ctx.stroke();ctx.fillStyle='#e6d39a';ctx.font='bold 17px Playfair Display,serif';ctx.fillText('Mapa de las Dos Mareas',154,91);
+      const mx=480,my=303,sx=.25,sy=.20;
+      // region paths
+      ctx.strokeStyle='rgba(222,211,167,.4)';ctx.lineWidth=9;roads.forEach(r=>{ctx.beginPath();ctx.moveTo(mx+(r[0]-1152)*sx,my+(r[1]-864)*sy);ctx.lineTo(mx+(r[2]-1152)*sx,my+(r[3]-864)*sy);ctx.stroke();});
+      regionData.forEach(r=>{const x=mx+(r.x-1152)*sx,y=my+(r.y-864)*sy;ctx.fillStyle=r.color;ctx.beginPath();ctx.arc(x,y,r.id==='haven'?12:10,0,TAU);ctx.fill();ctx.fillStyle='#f2edd7';ctx.font='10px Manrope';ctx.textAlign='center';ctx.fillText(r.name,x,y+26);});
+      dungeonDefs.forEach(d=>{const x=mx+(d.x-1152)*sx,y=my+(d.y-864)*sy;ctx.fillStyle=seals[d.id]?'#e4d095':'#314b4c';ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fill();});
+      const px=mx+(player.x-1152)*sx,py=my+(player.y-864)*sy;ctx.fillStyle='#fff4c2';ctx.beginPath();ctx.arc(px,py,6,0,TAU);ctx.fill();ctx.strokeStyle='#fff4c2';ctx.beginPath();ctx.arc(px,py,10,0,TAU);ctx.stroke();
+      ctx.textAlign='left';ctx.fillStyle='#a9c1b6';ctx.font='11px Manrope';ctx.fillText('● Tu posición   ◆ Santuario despierto   ● Santuario pendiente',154,506);ctx.fillStyle='#e2d09a';ctx.font='10px DM Mono,monospace';ctx.fillText('TAB / ESC · CERRAR',154,528);
+    }else if(uiPanel==='journal'){
+      ctx.fillStyle='#142a34';roundRect(ctx,150,62,660,476,14);ctx.fill();ctx.strokeStyle='rgba(231,210,150,.5)';ctx.stroke();ctx.fillStyle='#e6d39a';ctx.font='bold 17px Playfair Display,serif';ctx.fillText('Cuaderno de viaje',184,102);
+      ctx.fillStyle='#c8d6ca';ctx.font='12px Manrope';ctx.fillText('MISIÓN PRINCIPAL',184,143);ctx.fillStyle='#e8e2c7';ctx.font='13px Manrope';ctx.fillText('Despierta los cuatro santuarios y devuelve sus notas al Vértice.',184,166);
+      let y=212;dungeonDefs.forEach(d=>{ctx.fillStyle=seals[d.id]?'#e6d397':'#728e88';ctx.font='bold 11px DM Mono,monospace';ctx.fillText((seals[d.id]?'✦':'◇')+'  '+d.name.toUpperCase(),190,y);ctx.fillStyle='#a9c4b8';ctx.font='11px Manrope';ctx.fillText(seals[d.id]?'El guardián descansa.':'Señal: '+d.glyphs,490,y);y+=43;});
+      ctx.fillStyle='#c8d6ca';ctx.font='12px Manrope';ctx.fillText('HERRAMIENTAS',184,414);ctx.fillStyle='#e8e2c7';ctx.font='11px Manrope';ctx.fillText('Resonador: R abre el instrumento; teclas 1, 2 y 3 emiten notas.',184,438);ctx.fillText('Mareas: Q alterna entre lo visible y lo escondido.',184,460);ctx.fillText('Tabla Nácar: F para desplegarla o plegarla tras obtener el primer sello.',184,482);
+      ctx.fillStyle='#e2d09a';ctx.font='10px DM Mono,monospace';ctx.fillText('J / ESC · CERRAR',184,515);
+    }else if(uiPanel==='pause'){
+      ctx.fillStyle='#142a34';roundRect(ctx,300,155,360,290,14);ctx.fill();ctx.strokeStyle='rgba(231,210,150,.5)';ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e6d39a';ctx.font='bold 24px Playfair Display,serif';ctx.fillText('Pausa',480,205);ctx.fillStyle='#c0d0c4';ctx.font='12px Manrope';ctx.fillText('La aventura queda en suspenso.',480,239);ctx.fillText('ESC · continuar',480,289);ctx.fillText('TAB · mapa   J · cuaderno',480,317);ctx.fillText('E · interactuar   Q · cambiar marea',480,345);ctx.fillText('MAYÚS · impulso   F · tabla Nácar',480,373);ctx.fillStyle='#8ea89f';ctx.font='9px DM Mono,monospace';ctx.fillText('PROGRESO GUARDADO AUTOMÁTICAMENTE',480,414);ctx.textAlign='left';
+    }else if(uiPanel==='ending'){
+      ctx.fillStyle='#142a34';roundRect(ctx,205,120,550,360,14);ctx.fill();ctx.strokeStyle='rgba(231,210,150,.5)';ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e6d39a';ctx.font='bold 29px Playfair Display,serif';ctx.fillText('Las mareas vuelven a latir',480,190);ctx.fillStyle='#c0d0c4';ctx.font='13px Manrope';ctx.fillText('Has restaurado el Pulso del Vértice.',480,235);ctx.fillText('El mundo permanece abierto para explorar.',480,262);ctx.fillStyle='#e2d09a';ctx.font='10px DM Mono,monospace';ctx.fillText('E / ESC · CERRAR',480,410);ctx.textAlign='left';
+    }
+    ctx.restore();
+  }
+
+  function update(dt){
+    elapsed+=dt;clock=(clock+dt/260)%1;
+    if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.classList.remove('show');}
+    if(noteFlash>0)noteFlash-=dt;
+    if(mode!=='playing')return;
+    if(!dialogueEl.hidden)return;
+    if(uiPanel)return;
+    if(scene==='world')worldUpdate(dt);else dungeonUpdate(dt);
+  }
+  function render(){
+    ctx.clearRect(0,0,W,H);
+    if(mode==='title'){drawTitleBackdrop();return;}
+    if(scene==='world')drawWorld();else drawDungeon();
+    if(uiPanel)drawOverlayPanel();
+  }
+  function drawTitleBackdrop(){
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d3d42');g.addColorStop(1,'#111f2a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // Original silhouettes of a broken ring and distant mesas.
+    ctx.fillStyle='rgba(8,19,25,.45)';ctx.beginPath();ctx.moveTo(0,420);ctx.lineTo(100,300);ctx.lineTo(205,395);ctx.lineTo(350,245);ctx.lineTo(475,390);ctx.lineTo(615,275);ctx.lineTo(760,390);ctx.lineTo(875,290);ctx.lineTo(960,380);ctx.lineTo(960,600);ctx.lineTo(0,600);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(224,206,151,.22)';ctx.lineWidth=5;ctx.beginPath();ctx.arc(480,310,175+Math.sin(elapsed*1.2)*5,Math.PI*.15,Math.PI*1.85);ctx.stroke();ctx.beginPath();ctx.arc(480,310,145,Math.PI*1.05,Math.PI*1.95);ctx.stroke();
+    const glow=ctx.createRadialGradient(480,310,0,480,310,250);glow.addColorStop(0,'rgba(225,204,137,.16)');glow.addColorStop(1,'rgba(225,204,137,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+    for(let i=0;i<45;i++){const x=(i*139+elapsed*7)%W,y=(i*67+Math.sin(elapsed+i)*20)%H;ctx.fillStyle=`rgba(218,228,190,${.12+.14*Math.sin(elapsed*1.5+i)})`;ctx.fillRect(x,y,2,2);}
+  }
+  let frame=0;
+  function loop(ts){const dt=Math.min(.033,(ts-lastTime)/1000||0);lastTime=ts;update(dt);render();requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+
+  startBtn.addEventListener('click',()=>newGame());
+  continueBtn.addEventListener('click',()=>continueGame());
+  soundBtn.addEventListener('click',toggleSound);
+  fullscreenBtn.addEventListener('click',()=>{const el=document.getElementById('gameFrame');if(!document.fullscreenElement){el.requestFullscreen?.();}else document.exitFullscreen?.();});
+  updateContinueButton();
+  window.addEventListener('beforeunload',()=>{if(mode==='playing')saveGame();});
+
+  // Small accessibility helpers.
+  canvas.tabIndex=0;canvas.addEventListener('pointerdown',()=>canvas.focus());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')saveGame();});
+})();
+
+  </script>
+</body>
+</html>

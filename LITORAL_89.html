@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07131c">
+<title>LITORAL 89 — Ciudad sin pausa</title>
+<style>
+:root{--cyan:#54e2d0;--gold:#ffca72;--red:#ff6677;--glass:rgba(7,17,26,.84);--line:rgba(160,220,226,.2)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07131c;color:#edf6f5;font-family:Inter,Segoe UI,Arial,sans-serif}canvas{display:block;width:100vw;height:100vh;image-rendering:auto;cursor:crosshair}#game{position:fixed;inset:0}
+.panel{background:linear-gradient(145deg,rgba(8,22,32,.92),rgba(8,16,25,.78));border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.24);backdrop-filter:blur(10px);border-radius:13px}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}#topLeft{position:absolute;left:18px;top:18px;width:280px;padding:13px 15px}#brand{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:900}#charName{font-weight:800;font-size:18px;margin:5px 0 2px}#charRole{font-size:9px;color:#76cfc4;letter-spacing:1px;margin-top:1px}#district{font-size:11px;color:#a6bbc4;letter-spacing:1.3px;text-transform:uppercase}.statrow{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:#b5c5ca}.bar{height:7px;flex:1;background:#1a3039;border-radius:20px;overflow:hidden}.bar>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#35d4b8,#8af0c6);border-radius:20px}.bar.red>i{background:linear-gradient(90deg,#ff6472,#ffa27d)}#money{font-weight:800;color:var(--gold);font-size:17px;margin-top:9px}#wanted{font-size:19px;letter-spacing:3px;color:#f8d78e;margin-top:2px;min-height:23px}
+#missionBox{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 340px));padding:12px 16px;text-align:center}#missionKicker{font-size:9px;letter-spacing:2.4px;color:var(--cyan);font-weight:900}#missionTitle{font-size:16px;font-weight:900;margin:4px 0}#missionDesc{font-size:11px;color:#b7c8ce;line-height:1.4}#missionTimer{font-size:12px;color:var(--gold);margin-top:5px;font-weight:800}
+#rightTop{position:absolute;right:18px;top:18px;text-align:right;padding:10px 13px;font-size:11px;color:#b5c7ce}#clock{font-size:20px;font-weight:900;color:#fff;letter-spacing:1px}#weather{color:var(--cyan);margin-top:3px}
+#mapPanel{position:absolute;right:18px;bottom:18px;width:220px;height:165px;padding:5px;overflow:hidden}#mini{width:100%;height:100%;border-radius:8px;display:block}#controls{position:absolute;left:18px;bottom:18px;padding:9px 12px;font-size:10px;color:#b8c8cd;line-height:1.65}kbd{display:inline-block;min-width:19px;text-align:center;padding:1px 5px;border:1px solid #54717c;border-bottom-width:2px;border-radius:4px;color:#fff;background:#142b36;font:700 10px inherit;margin:0 2px}
+#toast{position:absolute;left:50%;bottom:210px;transform:translateX(-50%);padding:10px 16px;font-size:12px;font-weight:700;opacity:0;transition:opacity .2s;white-space:nowrap;max-width:90vw;text-align:center}#toast.show{opacity:1}#interact{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);padding:10px 16px;font-size:12px;display:none;color:#fff}#interact b{color:var(--gold)}
+#overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 68% 42%,rgba(19,81,91,.25),transparent 43%),linear-gradient(115deg,rgba(3,10,16,.91),rgba(4,15,23,.64));z-index:5;padding:20px}#menuCard{width:min(780px,96vw);padding:clamp(22px,4vw,42px);position:relative;overflow:hidden}#menuCard:after{content:"";position:absolute;right:-110px;top:-150px;width:390px;height:390px;border:1px solid rgba(84,226,208,.16);border-radius:50%;box-shadow:0 0 0 35px rgba(84,226,208,.025),0 0 0 75px rgba(84,226,208,.02);pointer-events:none}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--cyan);font-weight:900}.logo{font-size:clamp(48px,10vw,90px);line-height:.88;letter-spacing:-5px;font-weight:1000;margin:13px 0 10px;text-shadow:0 7px 35px rgba(0,0,0,.4)}.logo span{color:var(--cyan)}.tag{font-size:14px;color:#b5c7ce;max-width:560px;line-height:1.55}.menuActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.btn{border:1px solid rgba(84,226,208,.42);background:linear-gradient(135deg,#45cdbb,#238d8a);color:#04191d;font-weight:900;letter-spacing:.5px;padding:13px 20px;border-radius:8px;cursor:pointer;font-size:12px}.btn.secondary{background:rgba(12,31,42,.75);color:#eaf7f5;border-color:rgba(173,220,224,.22)}.btn:hover{filter:brightness(1.13);transform:translateY(-1px)}.smallNote{font-size:10px;color:#7f9aa4;margin-top:18px;line-height:1.5}.featureGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.feature{padding:11px;background:rgba(12,31,42,.54);border:1px solid rgba(160,220,226,.12);border-radius:9px}.feature strong{display:block;font-size:11px;color:#eaf7f5;margin-bottom:4px}.feature span{display:block;font-size:10px;color:#91a9b1;line-height:1.4}
+#helpPanel{display:none;position:absolute;inset:0;background:rgba(3,10,15,.72);align-items:center;justify-content:center;padding:18px;z-index:7}#helpCard{width:min(610px,96vw);padding:25px}.helpTitle{font-size:24px;font-weight:900;margin-bottom:14px}.helpRows{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;color:#c0d0d4}.helpRows div{padding:9px;background:rgba(255,255,255,.035);border-radius:7px}.helpRows b{color:var(--cyan);display:inline-block;min-width:74px}.mapOverlay{display:none;position:absolute;inset:0;background:rgba(2,8,13,.92);z-index:6;align-items:center;justify-content:center;padding:30px}.mapBox{width:min(900px,95vw);padding:14px}.mapBox canvas{width:100%;height:auto;max-height:70vh;object-fit:contain;background:#243f43;border-radius:8px}.mapCaption{display:flex;justify-content:space-between;font-size:12px;color:#c1d2d5;padding:10px 3px}
+@media(max-width:700px){#topLeft{left:8px;top:8px;width:190px;padding:9px}#missionBox{top:8px;width:calc(100vw - 215px);left:auto;right:8px;transform:none;padding:8px}#missionTitle{font-size:12px}#missionDesc{font-size:9px}#rightTop{display:none}#mapPanel{right:8px;bottom:8px;width:150px;height:112px}#controls{left:8px;bottom:8px;font-size:9px}#toast{bottom:135px}#interact{bottom:82px}.featureGrid{grid-template-columns:1fr}.logo{letter-spacing:-3px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+  <div id="topLeft" class="panel"><div id="brand">LITORAL 89 // COSTA ÁMBAR</div><div id="charName">MARA VELA</div><div id="charRole">MECÁNICA Y PILOTO</div><div id="district">PUERTO COBALTO</div><div class="statrow"><span>VIDA</span><div class="bar"><i id="healthBar"></i></div><b id="healthTxt">100</b></div><div class="statrow"><span>RESIST.</span><div class="bar"><i id="staminaBar"></i></div><b id="staminaTxt">100</b></div><div id="money">$ 1.250</div><div id="wanted">☆☆☆☆☆</div></div>
+  <div id="missionBox" class="panel"><div id="missionKicker">TRABAJO DISPONIBLE</div><div id="missionTitle">La ciudad no espera</div><div id="missionDesc">Acércate al marcador turquesa y pulsa E para comenzar.</div><div id="missionTimer"></div></div>
+  <div id="rightTop" class="panel"><div id="clock">08:00</div><div id="weather">CIELO DESPEJADO</div></div>
+  <div id="mapPanel" class="panel"><canvas id="mini" width="440" height="330"></canvas></div>
+  <div id="controls" class="panel"><kbd>WASD</kbd> mover / conducir &nbsp; <kbd>SHIFT</kbd> correr<br><kbd>E</kbd> entrar / interactuar &nbsp; <kbd>Q</kbd> cambiar personaje<br><kbd>CLICK</kbd> acción &nbsp; <kbd>M</kbd> mapa &nbsp; <kbd>ESC</kbd> pausa</div>
+  <div id="toast" class="panel"></div><div id="interact" class="panel"><b>E</b> — interactuar</div>
+</div>
+<div id="overlay">
+  <div id="menuCard" class="panel">
+    <div class="eyebrow">UNA CIUDAD ORIGINAL DE MUNDO ABIERTO</div>
+    <div class="logo">LITORAL <span>89</span></div>
+    <div class="tag"><b>CIUDAD SIN PAUSA.</b> Mara Vela repara coches para sobrevivir. Gael Roca conoce los canales de Costa Ámbar mejor que nadie. Cuando un encargo rutinario les pone en las manos una memoria robada, ambos quedan atrapados entre una empresa portuaria, contrabandistas y una policía con demasiadas preguntas.</div>
+    <div class="featureGrid"><div class="feature"><strong>01 / MUNDO ABIERTO</strong><span>Puerto, barrios, humedales, zona industrial e islas.</span></div><div class="feature"><strong>02 / DOS PROTAGONISTAS</strong><span>Cambia entre Mara, mecánica, y Gael, navegante.</span></div><div class="feature"><strong>03 / VIDA Y CAOS</strong><span>Vehículos, trabajos, policía, clima y exploración.</span></div></div>
+    <div class="menuActions"><button class="btn" id="startBtn">ENTRAR EN LA CIUDAD</button><button class="btn secondary" id="continueBtn">CONTINUAR PARTIDA</button><button class="btn secondary" id="helpBtn">CONTROLES</button></div>
+    <div class="smallNote">PROTOTIPO ORIGINAL 2D · Escenario, personajes, misiones y recursos gráficos propios. Guarda automáticamente tu progreso en este navegador.</div>
+  </div>
+</div>
+<div id="helpPanel"><div id="helpCard" class="panel"><div class="helpTitle">Cómo jugar</div><div class="helpRows"><div><b>W A S D</b> Caminar o conducir</div><div><b>SHIFT</b> Correr a pie</div><div><b>E</b> Entrar/salir de vehículos e interactuar</div><div><b>Q</b> Cambiar de protagonista</div><div><b>CLICK</b> Acción arcade en la dirección del ratón</div><div><b>M</b> Abrir/cerrar mapa</div><div><b>ESC</b> Pausar / volver al menú</div><div><b>T</b> Alternar clima despejado/lluvia</div></div><p style="color:#92aab2;font-size:11px;line-height:1.5">Acércate a los círculos turquesa para iniciar encargos y a los iconos de edificios para usar servicios. Robar un vehículo o atacar puede atraer a la policía. Para perderla, rompe el contacto y aléjate de la zona de búsqueda.</p><div class="menuActions"><button class="btn" id="closeHelp">VOLVER</button></div></div></div>
+<div id="mapOverlay" class="mapOverlay"><div class="mapBox panel"><div class="mapCaption"><b>MAPA DE COSTA ÁMBAR</b><span>WASD para moverte · M para cerrar</span></div><canvas id="fullMap" width="900" height="660"></canvas><div class="mapCaption"><span>● Tú &nbsp; ◆ Encargo &nbsp; ■ Servicio</span><span id="mapCoords">SECTOR CENTRAL</span></div></div></div>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const mini=document.getElementById('mini'),mctx=mini.getContext('2d');
+const fullMap=document.getElementById('fullMap'),fctx=fullMap.getContext('2d');
+const $=id=>document.getElementById(id);
+let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+const WORLD={w:2800,h:2100};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const rand=(a,b)=>a+Math.random()*(b-a);
+const keys={};let mouse={x:W/2,y:H/2,down:false};
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k==='escape')togglePause();if(k==='m')toggleMap();if(k==='q')swapCharacter();if(k==='e')interact();if(k==='t')toggleWeather()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+canvas.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});canvas.addEventListener('mousedown',()=>{mouse.down=true;fire()});addEventListener('mouseup',()=>mouse.down=false);
+let started=false,paused=false,mapOpen=false,weather='SOLEADO',dayTime=8*60,toastTimer=0,toastMessage='';
+let camera={x:0,y:0};
+const buildings=[],trees=[],water=[],roads=[],cars=[],people=[],cops=[],bullets=[],particles=[];
+const player={x:650,y:520,vx:0,vy:0,angle:0,health:100,stamina:100,money:1250,character:0,inCar:null,damageCooldown:0};
+const characters=[{name:'MARA VELA',role:'MECÁNICA Y PILOTO',speed:205,stamina:100,color:'#f1ba83'},{name:'GAEL ROCA',role:'NAVEGANTE Y BUSCAVIDAS',speed:185,stamina:125,color:'#7cc1bb'}];
+let wanted=0,heatTimer=0,missionIndex=0,activeMission=null,missionComplete=0;
+const missions=[
+ {title:'Un recado de confianza',desc:'Lleva el sobre hasta el mirador de la costa. No preguntes qué contiene.',start:{x:650,y:520},target:{x:2070,y:655},targetName:'Mirador del Este',time:180,reward:650,car:false,heat:0},
+ {title:'El coche equivocado',desc:'Lleva un vehículo hasta el muelle industrial. Mejor no llegar andando.',start:{x:2070,y:655},target:{x:1580,y:1480},targetName:'Muelle de carga',time:170,reward:900,car:true,heat:0},
+ {title:'Bajo las luces',desc:'La policía ha reconocido el vehículo. Pierde la búsqueda y llega al taller.',start:{x:1580,y:1480},target:{x:650,y:520},targetName:'Taller La Dársena',time:190,reward:1250,car:false,heat:2},
+ {title:'La última marea',desc:'Entrega la memoria en el faro. Esta vez, el trabajo es cosa de dos.',start:{x:650,y:520},target:{x:2390,y:1050},targetName:'Faro Salitre',time:210,reward:1800,car:false,heat:0}
+];
+const landmarks=[
+ {x:650,y:520,name:'Taller La Dársena',type:'garage',color:'#f5ba66'},
+ {x:2070,y:655,name:'Mirador del Este',type:'fuel',color:'#65d9c8'},
+ {x:1580,y:1480,name:'Muelle de carga',type:'dock',color:'#65d9c8'},
+ {x:2390,y:1050,name:'Faro Salitre',type:'lighthouse',color:'#f5ba66'},
+ {x:840,y:880,name:'Mercado Central',type:'shop',color:'#eaa7ca'},
+ {x:1150,y:650,name:'Club Horizonte',type:'club',color:'#c6a5ff'},
+ {x:520,y:1570,name:'Puesto del Marjal',type:'fish',color:'#8ed4a1'}
+];
+// Generación determinista de la ciudad y sus obstáculos.
+let seed=8917;function seeded(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+function addRoad(x,y,w,h,kind='street'){roads.push({x,y,w,h,kind})}
+function buildWorld(){
+  // Malla de calles y vías principales.
+  for(let x=250;x<WORLD.w;x+=400)addRoad(x-32,0,64,WORLD.h,'avenue');
+  for(let y=250;y<WORLD.h;y+=400)addRoad(0,y-31,WORLD.w,62,'avenue');
+  addRoad(0,1080,WORLD.w,100,'highway');addRoad(1700,0,90,WORLD.h,'avenue');
+  addRoad(0,1840,2300,52,'street');
+  // Canales y lagunas del Marjal.
+  water.push({x:80,y:1260,w:430,h:245,angle:-.22},{x:430,y:1580,w:360,h:280,angle:.28},{x:760,y:1330,w:290,h:180,angle:-.15},{x:960,y:1800,w:420,h:170,angle:.12});
+  // Laguna natural próxima al litoral.
+  water.push({x:2320,y:1280,w:340,h:230,angle:-.3},{x:2450,y:1650,w:430,h:330,angle:.12});
+  // Edificios de Puerto Cobalto.
+  for(let gx=320;gx<1540;gx+=400){for(let gy=320;gy<1030;gy+=400){
+    const bx=gx+55,by=gy+55;const count=2+Math.floor(seeded()*3);
+    for(let n=0;n<count;n++){let bw=65+seeded()*95,bh=55+seeded()*90;let bx2=bx+seeded()*(260-bw),by2=by+seeded()*(250-bh);let b={x:bx2,y:by2,w:bw,h:bh,type:seeded()>.72?'tower':'building',shade:Math.floor(seeded()*3)};buildings.push(b)}
+  }}
+  // Zona industrial: naves largas y patios.
+  for(let gx=1170;gx<2230;gx+=400){for(let gy=1240;gy<1830;gy+=400){for(let n=0;n<2;n++){let b={x:gx+70+seeded()*95,y:gy+65+seeded()*105,w:130+seeded()*75,h:100+seeded()*60,type:'warehouse',shade:Math.floor(seeded()*3)};buildings.push(b)}}}
+  // Edificios aislados y casas en la costa.
+  for(let i=0;i<20;i++){let x=1850+seeded()*500,y=250+seeded()*650;if(x<2440&&Math.abs(x-1850)>85&&Math.abs(x-2250)>85&&Math.abs(y-250)>85&&Math.abs(y-650)>85)buildings.push({x,y,w:55+seeded()*60,h:50+seeded()*55,type:'house',shade:Math.floor(seeded()*3)})}
+  // Árboles de bosque y palmeras.
+  for(let i=0;i<290;i++){let x,y;if(i<115){x=20+seeded()*1050;y=1180+seeded()*850}else if(i<220){x=1780+seeded()*600;y=30+seeded()*570}else{x=1250+seeded()*900;y=1850+seeded()*220}trees.push({x,y,r:9+seeded()*13,type:seeded()>.72?'palm':'tree'})}
+  // Vehículos estacionados en calles.
+  const colors=['#d16b56','#e5bd70','#4e92a1','#b7c0c6','#586c9a','#d7ded6','#9a6f9c','#4f726c','#c7a6a0'];
+  const carSpots=[[250,520],[650,450],[1050,520],[1450,450],[1850,520],[2250,450],[650,850],[1050,850],[1450,850],[1850,850],[2250,850],[1050,1450],[1450,1650],[1850,1450],[2250,1850],[650,1850],[250,1050],[1850,250],[2070,655]];
+  carSpots.forEach((p,i)=>cars.push({x:p[0]+(i%2?18:-18),y:p[1]+(i%3?10:-10),angle:(i%2?Math.PI/2:0),speed:0,color:colors[i%colors.length],w:34,h:17,occupied:false,kind:i%5===0?'van':'car',police:false}));
+  // Tráfico circulando por las avenidas.
+  for(let i=0;i<12;i++){let vertical=i%2===0;cars.push({x:vertical?250+400*Math.floor(i/2):rand(300,2200),y:vertical?rand(200,1800):250+400*Math.floor(i/2),angle:vertical?Math.PI/2:0,speed:45+rand(0,25),color:colors[(i+3)%colors.length],w:35,h:17,occupied:false,kind:'traffic',police:false,auto:true})}
+  // Población civil.
+  for(let i=0;i<54;i++){let x=rand(300,1560),y=rand(300,1030);if(!insideBuilding(x,y,10))people.push({x,y,angle:rand(0,6.28),speed:rand(8,24),change:rand(1,5),color:['#e4b79c','#7db3a9','#d6bd73','#9d9cc8','#d08c91'][i%5],panic:0})}
+}
+function insideBuilding(x,y,r=0){return buildings.some(b=>x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h)}
+function circleRect(x,y,r,b){let cx=clamp(x,b.x,b.x+b.w),cy=clamp(y,b.y,b.y+b.h);return (x-cx)**2+(y-cy)**2<r*r}
+function blocked(x,y,r){if(x<30||y<30||x>WORLD.w-30||y>WORLD.h-30)return true;if(buildings.some(b=>circleRect(x,y,r,b)))return true;return false}
+function pointInWater(x,y){return water.some(a=>{let dx=x-a.x,dy=y-a.y,ang=a.angle||0,c=Math.cos(-ang),s=Math.sin(-ang),rx=dx*c-dy*s,ry=dx*s+dy*c;return (rx/(a.w/2))**2+(ry/(a.h/2))**2<1})}
+function drawWorld(){
+  ctx.fillStyle='#567c59';ctx.fillRect(0,0,WORLD.w,WORLD.h);
+  // Regiones de terreno.
+  ctx.fillStyle='#68865e';ctx.fillRect(0,0,1700,1120);
+  ctx.fillStyle='#657b56';ctx.fillRect(0,1160,1110,940);
+  ctx.fillStyle='#777b64';ctx.fillRect(1120,1190,1160,850);
+  ctx.fillStyle='#75936c';ctx.fillRect(1740,0,600,660);
+  // Costa y mar.
+  ctx.fillStyle='#d2bc88';ctx.beginPath();ctx.moveTo(2380,0);ctx.lineTo(2520,0);ctx.lineTo(2490,420);ctx.lineTo(2580,730);ctx.lineTo(2485,1050);ctx.lineTo(2550,1300);ctx.lineTo(2490,1550);ctx.lineTo(2600,1820);ctx.lineTo(2510,2100);ctx.lineTo(2800,2100);ctx.lineTo(2800,0);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#277b8a';ctx.beginPath();ctx.moveTo(2520,0);ctx.lineTo(2800,0);ctx.lineTo(2800,2100);ctx.lineTo(2510,2100);ctx.lineTo(2600,1820);ctx.lineTo(2490,1550);ctx.lineTo(2550,1300);ctx.lineTo(2485,1050);ctx.lineTo(2580,730);ctx.lineTo(2490,420);ctx.closePath();ctx.fill();
+  // Textura de mar.
+  for(let i=0;i<75;i++){let x=2540+((i*73)%245),y=(i*137)%2050;ctx.strokeStyle='rgba(161,225,222,.15)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+12+(i%5)*5,y-3);ctx.stroke()}
+  // Humedales, agua y orillas.
+  water.forEach(a=>{ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.angle||0);ctx.fillStyle='#c0b27e';ctx.beginPath();ctx.ellipse(0,0,a.w/2+13,a.h/2+13,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#287986';ctx.beginPath();ctx.ellipse(0,0,a.w/2,a.h/2,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(195,230,202,.28)';ctx.lineWidth=3;for(let i=-3;i<4;i++){ctx.beginPath();ctx.ellipse(i*18,0,a.w*.28,a.h*.22,0,0,Math.PI*2);ctx.stroke()}ctx.restore()});
+  // Carreteras y marcas.
+  roads.forEach(r=>{ctx.fillStyle=r.kind==='highway'?'#343e43':r.kind==='avenue'?'#424b4d':'#505958';ctx.fillRect(r.x,r.y,r.w,r.h);ctx.fillStyle='rgba(238,220,151,.55)';if(r.w>r.h){for(let x=r.x+15;x<r.x+r.w-10;x+=62){ctx.fillRect(x,r.y+r.h/2-2,30,4)}}else{for(let y=r.y+15;y<r.y+r.h-10;y+=62){ctx.fillRect(r.x+r.w/2-2,y,4,30)}}if(r.kind==='highway'){ctx.fillStyle='rgba(255,255,255,.35)';if(r.w>r.h){ctx.fillRect(r.x,r.y+12,r.w,2);ctx.fillRect(r.x,r.y+r.h-14,r.w,2)}else{ctx.fillRect(r.x+12,r.y,2,r.h);ctx.fillRect(r.x+r.w-14,r.y,2,r.h)}}});
+  // Edificios.
+  buildings.forEach(b=>{ctx.fillStyle='rgba(20,35,34,.22)';ctx.fillRect(b.x+7,b.y+8,b.w,b.h);let palettes=b.type==='warehouse'?['#88877a','#9a9888','#797e76']:b.type==='tower'?['#8e9b9d','#a0a9a7','#7d8d91']:['#b09d83','#9d9a85','#a98c7f'];ctx.fillStyle=palettes[b.shade];ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(b.x+4,b.y+4,b.w-8,5);ctx.fillStyle='rgba(38,60,67,.48)';if(b.w>80){for(let x=b.x+12;x<b.x+b.w-8;x+=22)ctx.fillRect(x,b.y+15,8,6)}else{for(let y=b.y+14;y<b.y+b.h-8;y+=20)ctx.fillRect(b.x+10,y,6,6)}if(b.type==='warehouse'){ctx.fillStyle='#4b5c5c';ctx.fillRect(b.x+b.w*.35,b.y+b.h-14,b.w*.3,12)}});
+  // Vegetación, con tronco y copa.
+  trees.forEach(t=>{ctx.fillStyle='rgba(20,44,31,.22)';ctx.beginPath();ctx.arc(t.x+3,t.y+5,t.r,0,6.28);ctx.fill();ctx.fillStyle=t.type==='palm'?'#397456':'#32694d';ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,6.28);ctx.fill();ctx.fillStyle='rgba(157,189,111,.32)';ctx.beginPath();ctx.arc(t.x-t.r*.28,t.y-t.r*.25,t.r*.48,0,6.28);ctx.fill();if(t.type==='palm'){ctx.strokeStyle='#b89b69';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(t.x,t.y+5);ctx.lineTo(t.x,t.y+16);ctx.stroke()}});
+  // Labels regionales.
+  const labels=[['PUERTO COBALTO',850,150],['SIERRA DEL VIENTO',2030,90],['COSTA SALITRE',2300,550],['DISTRITO FERRÓN',1650,1260],['EL MARJAL',420,1250],['ISLAS DE SALITRE',2030,1940]];
+  labels.forEach(([s,x,y])=>{ctx.save();ctx.font='900 22px Arial';ctx.textAlign='center';ctx.fillStyle='rgba(18,37,36,.48)';ctx.fillText(s,x+2,y+2);ctx.fillStyle='rgba(245,248,222,.62)';ctx.fillText(s,x,y);ctx.restore()});
+  // Señalización en carretera.
+  [[560,250,'CENTRO'],[1450,1050,'ZONA INDUSTRIAL'],[2250,1050,'COSTA']].forEach(([x,y,s])=>{ctx.fillStyle='#e7e1c4';ctx.fillRect(x-25,y-18,50,21);ctx.fillStyle='#354b4a';ctx.font='bold 8px Arial';ctx.textAlign='center';ctx.fillText(s,x,y-4)});
+}
+buildWorld();
+function spawnToast(msg){toastMessage=msg;toastTimer=2.8;$('toast').textContent=msg;$('toast').classList.add('show')}
+function save(){try{localStorage.setItem('litoral89_save',JSON.stringify({x:player.x,y:player.y,health:player.health,money:player.money,missionIndex,character:player.character,weather,dayTime}))}catch(e){}}
+function load(){try{let s=JSON.parse(localStorage.getItem('litoral89_save')||'null');if(s){player.x=s.x??650;player.y=s.y??520;player.health=s.health||100;player.money=s.money||1250;missionIndex=s.missionIndex||0;player.character=s.character||0;weather=s.weather||'SOLEADO';dayTime=s.dayTime||480;spawnToast('Partida recuperada. La costa sigue en marcha.');return true}}catch(e){}return false}
+function togglePause(){if(!started)return;if(mapOpen){toggleMap();return}paused=!paused;$('overlay').style.display=paused?'flex':'none';if(paused){$('menuCard').querySelector('.eyebrow').textContent='PARTIDA EN PAUSA';$('startBtn').textContent='CONTINUAR';$('continueBtn').style.display='none'}else{restoreMenu()}}
+function restoreMenu(){$('menuCard').querySelector('.eyebrow').textContent='UNA CIUDAD ORIGINAL DE MUNDO ABIERTO';$('startBtn').textContent='ENTRAR EN LA CIUDAD';$('continueBtn').style.display='inline-block'}
+function startGame(continuing=false){if(continuing)load();started=true;paused=false;$('overlay').style.display='none';$('hud').style.display='block';if(!activeMission)updateMissionUI();last=performance.now();requestAnimationFrame(loop);spawnToast('Bienvenido a Costa Ámbar. Aquí cada favor tiene un precio.')}
+$('startBtn').onclick=()=>{if(paused){paused=false;$('overlay').style.display='none';last=performance.now();requestAnimationFrame(loop)}else{player.x=650;player.y=520;player.health=100;player.stamina=100;player.money=1250;player.character=0;player.inCar=null;missionIndex=0;missionComplete=0;activeMission=null;wanted=0;heatTimer=0;cops.length=0;bullets.length=0;cars.forEach(c=>c.occupied=false);startGame(false)}};
+$('continueBtn').onclick=()=>startGame(true);
+$('helpBtn').onclick=()=>{$('helpPanel').style.display='flex'};$('closeHelp').onclick=()=>{$('helpPanel').style.display='none'};
+function toggleWeather(){weather=weather==='SOLEADO'?'LLUVIA':'SOLEADO';spawnToast(weather==='LLUVIA'?'Se acerca lluvia sobre la costa.':'Las nubes se abren.');save()}
+function toggleMap(){if(!started)return;mapOpen=!mapOpen;$('mapOverlay').style.display=mapOpen?'flex':'none';if(mapOpen)drawFullMap()}
+function swapCharacter(){if(!started||paused||mapOpen||player.inCar)return;player.character=1-player.character;spawnToast('Ahora controlas a '+characters[player.character].name+'.');updateHUD()}
+function findNearbyCar(){let best=null,bd=80;cars.forEach(c=>{if(c.occupied||c.auto)return;let d=Math.hypot(c.x-player.x,c.y-player.y);if(d<bd){bd=d;best=c}});return best}
+function nearestLandmark(){let best=null,bd=68;landmarks.forEach(l=>{let d=Math.hypot(l.x-player.x,l.y-player.y);if(d<bd){bd=d;best=l}});return best}
+function interact(){
+  if(!started||paused||mapOpen)return;
+  const m=missions[missionIndex];
+  const nearMission=!activeMission&&m&&Math.hypot(m.start.x-player.x,m.start.y-player.y)<130;
+  // Si el encargo exige coche, se puede aceptar desde el asiento del conductor.
+  if(nearMission&&m.car&&player.inCar){beginMission(m);return}
+  if(player.inCar){let c=player.inCar;let ex=c.x+Math.cos(c.angle+Math.PI/2)*34,ey=c.y+Math.sin(c.angle+Math.PI/2)*34;if(blocked(ex,ey,13)){ex=c.x-Math.cos(c.angle+Math.PI/2)*34;ey=c.y-Math.sin(c.angle+Math.PI/2)*34}player.x=ex;player.y=ey;player.inCar=null;c.occupied=false;c.speed=0;spawnToast('Has salido del vehículo.');return}
+  if(nearMission){
+    if(m.car){let missionCar=findNearbyCar();if(!missionCar){spawnToast('Necesitas un vehículo. Busca uno junto al mirador.');return}missionCar.occupied=true;player.inCar=missionCar;missionCar.speed=0;raiseWanted(1,'Has tomado un vehículo ajeno.');spawnToast('Ya tienes vehículo. Pulsa E otra vez para aceptar el encargo.');return}
+    beginMission(m);return;
+  }
+  let car=findNearbyCar();if(car){car.occupied=true;player.inCar=car;car.speed=0;raiseWanted(1,'Has tomado un vehículo ajeno.');spawnToast('Vehículo en marcha. Usa WASD para conducir.');return}
+  let lm=nearestLandmark();if(lm){if(lm.type==='garage'){player.health=100;player.money=Math.max(0,player.money-100);spawnToast('Taller: vehículo revisado y salud restaurada. Coste: $100.')}else if(lm.type==='fuel'){player.money=Math.max(0,player.money-35);spawnToast('Gasolinera: repostaje rápido. Coste: $35.')}else if(lm.type==='shop'){player.money=Math.max(0,player.money-60);player.health=Math.min(100,player.health+15);spawnToast('Mercado: provisiones compradas. +15 de salud.')}else if(lm.type==='club'){spawnToast('Club Horizonte: música alta, luces y demasiadas promesas.')}else if(lm.type==='fish'){player.money+=90;spawnToast('Has vendido la pesca del día. +$90.')}else if(lm.type==='dock'){spawnToast('Muelle de carga: aquí nadie pregunta de dónde viene la mercancía.')}else if(lm.type==='lighthouse'){spawnToast('El faro vigila toda la costa. Un buen lugar para pensar.')}return}
+  if(activeMission){spawnToast('Encargo activo: dirígete a '+activeMission.targetName+'.');return}
+  spawnToast('No hay nada con lo que interactuar cerca.');
+}
+function beginMission(m){if(m.car&&!player.inCar){spawnToast('Necesitas un vehículo para este encargo. Busca uno cerca.');return}activeMission={...m,timeLeft:m.time,started:true};if(m.heat)raiseWanted(m.heat,'La policía ha recibido un aviso.');spawnToast('ENCARGO INICIADO: '+m.title);updateMissionUI()}
+function completeMission(){if(!activeMission)return;player.money+=activeMission.reward;missionComplete++;spawnToast('ENCARGO COMPLETADO · +$'+activeMission.reward);activeMission=null;missionIndex=Math.min(missionIndex+1,missions.length);updateMissionUI();save()}
+function failMission(){spawnToast('ENCARGO FALLIDO. Puedes volver a intentarlo en el marcador.');activeMission=null;updateMissionUI()}
+function updateMissionUI(){if(activeMission){$('missionKicker').textContent='ENCARGO EN CURSO';$('missionTitle').textContent=activeMission.title;$('missionDesc').textContent='Destino: '+activeMission.targetName+'. '+activeMission.desc;$('missionTimer').textContent='TIEMPO: '+Math.ceil(activeMission.timeLeft)+' s';return}let m=missions[missionIndex];if(!m){$('missionKicker').textContent='HISTORIA PRINCIPAL';$('missionTitle').textContent='La costa es tuya';$('missionDesc').textContent='Has completado los encargos principales. Explora, gana dinero y descubre los rincones de Costa Ámbar.';$('missionTimer').textContent='MODO LIBRE';return}$('missionKicker').textContent='TRABAJO DISPONIBLE';$('missionTitle').textContent=m.title;$('missionDesc').textContent='Acércate al marcador turquesa para comenzar. '+m.desc;$('missionTimer').textContent='RECOMPENSA: $'+m.reward}
+function raiseWanted(n,msg){wanted=clamp(Math.max(wanted,n),0,5);heatTimer=28;if(msg)spawnToast(msg);updateHUD();}
+function fire(){if(!started||paused||mapOpen||player.inCar)return;let sx=player.x,sy=player.y;let wx=mouse.x+camera.x,wy=mouse.y+camera.y;let a=Math.atan2(wy-sy,wx-sx);player.angle=a;bullets.push({x:sx+Math.cos(a)*16,y:sy+Math.sin(a)*16,vx:Math.cos(a)*470,vy:Math.sin(a)*470,life:1.1});raiseWanted(1,'Un ruido seco resuena por la calle.');}
+function updatePlayer(dt){let p=player;let staminaMax=characters[p.character].stamina;if(p.damageCooldown>0)p.damageCooldown-=dt;if(p.inCar){let c=p.inCar;let accel=(keys.w?1:0)-(keys.s?1:0);let steer=(keys.d?1:0)-(keys.a?1:0);c.speed+=accel*245*dt;c.speed*=Math.pow(.985,dt*60);c.speed=clamp(c.speed,-110,300);c.angle+=steer*dt*(1.9+Math.abs(c.speed)*.006)*(c.speed<0?-1:1);let nx=c.x+Math.cos(c.angle)*c.speed*dt,ny=c.y+Math.sin(c.angle)*c.speed*dt;if(!blocked(nx,ny,17)&&!pointInWater(nx,ny)){c.x=nx;c.y=ny}else{c.speed*=-.22;if(Math.abs(c.speed)>100)p.health-=Math.min(12,Math.abs(c.speed)*.025)}p.x=c.x;p.y=c.y;p.angle=c.angle;if(Math.abs(c.speed)>190&&Math.random()<dt*.8)particles.push({x:p.x,y:p.y,life:.5,color:'#c9d6cb'});return}
+  let dx=(keys.d?1:0)-(keys.a?1:0),dy=(keys.s?1:0)-(keys.w?1:0);let mag=Math.hypot(dx,dy);if(mag){dx/=mag;dy/=mag;let running=keys.shift&&p.stamina>0;let speed=characters[p.character].speed*(running?1.55:1);p.x+=dx*speed*dt;if(blocked(p.x,p.y,12)||pointInWater(p.x,p.y))p.x-=dx*speed*dt;p.y+=dy*speed*dt;if(blocked(p.x,p.y,12)||pointInWater(p.x,p.y))p.y-=dy*speed*dt;p.angle=Math.atan2(dy,dx);if(running)p.stamina=Math.max(0,p.stamina-24*dt)}else p.stamina=Math.min(staminaMax,p.stamina+15*dt);
+}
+function updateCars(dt){cars.forEach(c=>{if(c.auto&&!c.occupied){if(c.angle===0||Math.abs(c.angle)<.1){c.x+=c.speed*dt;if(c.x>WORLD.w-100)c.x=90}else{c.y+=c.speed*dt;if(c.y>WORLD.h-100)c.y=90}if(buildings.some(b=>circleRect(c.x,c.y,13,b))){c.speed*=-1}}});}
+function updatePeople(dt){people.forEach(n=>{n.change-=dt;if(n.panic>0)n.panic-=dt;if(n.change<=0){n.angle=rand(0,6.28);n.change=rand(1.5,5)}let s=n.panic>0?n.speed*3:n.speed;let nx=n.x+Math.cos(n.angle)*s*dt,ny=n.y+Math.sin(n.angle)*s*dt;if(blocked(nx,ny,8)||pointInWater(nx,ny)){n.angle+=Math.PI+rand(-1,1)}else{n.x=nx;n.y=ny}})}
+function updateCops(dt){if(wanted>0){let active=cops.length;let target=Math.min(5,wanted+1);while(cops.length<target){let a=rand(0,Math.PI*2),r=rand(300,470);cops.push({x:clamp(player.x+Math.cos(a)*r,40,WORLD.w-40),y:clamp(player.y+Math.sin(a)*r,40,WORLD.h-40),angle:0,speed:0,flash:0,health:3})}}
+  cops.forEach((c,i)=>{let a=Math.atan2(player.y-c.y,player.x-c.x),d=Math.hypot(player.x-c.x,player.y-c.y);c.angle=a;let speed=105+wanted*24;if(d>28){let nx=c.x+Math.cos(a)*speed*dt,ny=c.y+Math.sin(a)*speed*dt;if(!blocked(nx,ny,15)&&!pointInWater(nx,ny)){c.x=nx;c.y=ny}else{c.x+=Math.cos(a+1.4)*speed*.5*dt;c.y+=Math.sin(a+1.4)*speed*.5*dt}}if(d<29&&player.damageCooldown<=0){player.health-=7;player.damageCooldown=1.1;spawnToast('La policía te ha alcanzado.');} });
+  if(wanted>0){let nearest=cops.reduce((m,c)=>Math.min(m,Math.hypot(player.x-c.x,player.y-c.y)),9999);if(nearest>340){heatTimer-=dt;if(heatTimer<=0){wanted=Math.max(0,wanted-1);heatTimer=17;if(wanted===0)cops.length=0;updateHUD()}}else heatTimer=8}else cops.length=0;
+}
+function updateBullets(dt){
+  particles.forEach(p=>p.life-=dt);for(let i=particles.length-1;i>=0;i--)if(particles[i].life<=0)particles.splice(i,1);
+  bullets.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(buildings.some(o=>b.x>o.x&&b.x<o.x+o.w&&b.y>o.y&&b.y<o.y+o.h))b.life=0;
+    for(let i=cops.length-1;i>=0;i--){let c=cops[i];if(Math.hypot(c.x-b.x,c.y-b.y)<18){b.life=0;c.health-=1;c.x+=rand(-12,12);c.y+=rand(-12,12);raiseWanted(3,'La persecución se intensifica.');if(c.health<=0)cops.splice(i,1);break}}
+    for(let i=0;i<people.length&&b.life>0;i++){let n=people[i];if(Math.hypot(n.x-b.x,n.y-b.y)<11){b.life=0;n.panic=6;n.angle=Math.atan2(n.y-b.y,n.x-b.x);raiseWanted(2,'Los peatones huyen y alguien llama a la policía.')}}
+  });for(let i=bullets.length-1;i>=0;i--)if(bullets[i].life<=0)bullets.splice(i,1)
+}
+function updateMission(dt){if(!activeMission)return;activeMission.timeLeft-=dt;if(activeMission.timeLeft<=0){failMission();return}let d=Math.hypot(player.x-activeMission.target.x,player.y-activeMission.target.y);let conditions=(!activeMission.car||!!player.inCar)&&(!activeMission.heat||wanted===0);if(d<58&&conditions)completeMission();updateMissionUI()}
+function updateHUD(){let c=characters[player.character];$('charName').textContent=c.name;$('charRole').textContent=c.role;$('healthBar').style.width=clamp(player.health,0,100)+'%';$('healthTxt').textContent=Math.ceil(player.health);$('staminaBar').style.width=clamp(player.stamina/characters[player.character].stamina*100,0,100)+'%';$('staminaTxt').textContent=Math.ceil(player.stamina);$('money').textContent='$ '+Math.floor(player.money).toLocaleString('es-ES');$('wanted').textContent='★'.repeat(wanted)+'☆'.repeat(5-wanted);let r=regionAt(player.x,player.y);$('district').textContent=r;$('clock').textContent=String(Math.floor(dayTime/60)%24).padStart(2,'0')+':'+String(Math.floor(dayTime%60)).padStart(2,'0');$('weather').textContent=weather==='LLUVIA'?'LLUVIA COSTERA':'CIELO DESPEJADO'}
+function regionAt(x,y){if(x>1850&&y>1800)return'ISLAS DE SALITRE';if(x<1100&&y>1150)return'EL MARJAL';if(x>1100&&y>1150)return'DISTRITO FERRÓN';if(x>1750&&y<650)return'SIERRA DEL VIENTO';if(x>2200)return'COSTA SALITRE';return'PUERTO COBALTO'}
+let last=0;
+function loop(now){if(!started||paused)return;if(mapOpen){requestAnimationFrame(loop);return}let dt=Math.min(.033,(now-last)/1000||.016);last=now;updatePlayer(dt);updateCars(dt);updatePeople(dt);updateCops(dt);updateBullets(dt);updateMission(dt);dayTime=(dayTime+dt*1.5)%(24*60);if(player.health<=0){player.health=100;player.money=Math.max(0,player.money-250);wanted=0;cops.length=0;if(player.inCar){player.inCar.occupied=false;player.inCar=null}player.x=650;player.y=520;spawnToast('Te han llevado al taller. Pierdes $250 y vuelves a empezar.')}if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show')}
+  let tx=clamp(player.x-W/2,0,WORLD.w-W),ty=clamp(player.y-H/2,0,WORLD.h-H);camera.x+=(tx-camera.x)*Math.min(1,dt*7);camera.y+=(ty-camera.y)*Math.min(1,dt*7);render();updateHUD();if(Math.random()<dt*.15)save();requestAnimationFrame(loop)}
+function drawPerson(x,y,a,color,isPlayer=false){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,5,9,5,0,0,6.28);ctx.fill();ctx.fillStyle=color;ctx.beginPath();ctx.arc(0,0,isPlayer?9:7,0,6.28);ctx.fill();ctx.fillStyle='#26343b';ctx.fillRect(3,-3,9,6);if(isPlayer){ctx.strokeStyle='#e9ffff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(4,0);ctx.lineTo(17,0);ctx.stroke()}ctx.restore()}
+function drawCar(c){ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);ctx.fillStyle='rgba(0,0,0,.32)';ctx.fillRect(-c.w/2+2,-c.h/2+4,c.w,c.h);ctx.fillStyle=c.police?'#e7e9e9':c.color;ctx.fillRect(-c.w/2,-c.h/2,c.w,c.h);ctx.fillStyle='#20343b';ctx.fillRect(-c.w*.12,-c.h*.42,c.w*.34,c.h*.84);ctx.fillStyle='#a8dce2';ctx.fillRect(-c.w*.07,-c.h*.36,c.w*.15,c.h*.72);ctx.fillStyle='#fff0c8';ctx.fillRect(c.w/2-4,-c.h/2+2,3,4);ctx.fillRect(c.w/2-4,c.h/2-6,3,4);ctx.fillStyle='#202326';ctx.fillRect(-c.w*.31,-c.h/2-2,8,3);ctx.fillRect(c.w*.18,-c.h/2-2,8,3);ctx.fillRect(-c.w*.31,c.h/2-1,8,3);ctx.fillRect(c.w*.18,c.h/2-1,8,3);if(c.police){ctx.fillStyle='#df5961';ctx.fillRect(-4,-c.h/2-3,5,4);ctx.fillStyle='#4c9fdb';ctx.fillRect(1,-c.h/2-3,5,4)}ctx.restore()}
+function render(){ctx.clearRect(0,0,W,H);ctx.save();ctx.translate(-camera.x,-camera.y);drawWorld();
+  // Landmarks.
+  landmarks.forEach(l=>{ctx.fillStyle=l.color;ctx.globalAlpha=.16;ctx.beginPath();ctx.arc(l.x,l.y,28,0,6.28);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle=l.color;ctx.fillRect(l.x-7,l.y-7,14,14);ctx.strokeStyle='#11252b';ctx.lineWidth=2;ctx.strokeRect(l.x-7,l.y-7,14,14);ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillStyle='#eff6e7';ctx.fillText(l.name,l.x,l.y-17)});
+  // Marker encargo disponible/activo.
+  if(activeMission){let t=activeMission.target;drawMarker(t.x,t.y,'OBJETIVO','#ffcf75')}else if(missionIndex<missions.length){let s=missions[missionIndex].start;drawMarker(s.x,s.y,'ENCARGO','#57e2cf')}
+  cars.forEach(c=>{if(c!==player.inCar)drawCar(c)});people.forEach(n=>drawPerson(n.x,n.y,n.angle,n.color));cops.forEach(c=>{drawCar({x:c.x,y:c.y,angle:c.angle,w:38,h:19,color:'#e9e9e9',police:true})});
+  bullets.forEach(b=>{ctx.fillStyle='#ffe18a';ctx.beginPath();ctx.arc(b.x,b.y,3,0,6.28);ctx.fill()});particles.forEach(p=>{ctx.globalAlpha=p.life*2;ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,3,3);ctx.globalAlpha=1});
+  if(player.inCar)drawCar(player.inCar);else drawPerson(player.x,player.y,player.angle,characters[player.character].color,true);
+  // Sombras y clima.
+  const night=dayTime<360||dayTime>1170;ctx.fillStyle=night?'rgba(5,14,35,.42)':dayTime>1000?'rgba(241,130,67,.08)':'rgba(255,255,255,.015)';ctx.fillRect(camera.x,camera.y,W,H);
+  if(weather==='LLUVIA'){ctx.strokeStyle='rgba(190,224,235,.22)';ctx.lineWidth=1;for(let i=0;i<85;i++){let x=camera.x+((i*97+performance.now()*.16)%(W+80)),y=camera.y+((i*53+performance.now()*.42)%(H+60));ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-7,y+16);ctx.stroke()}}
+  ctx.restore();drawMini();const cm=missions[missionIndex];const atMissionStart=!activeMission&&cm&&Math.hypot(cm.start.x-player.x,cm.start.y-player.y)<130;let near=player.inCar?null:(findNearbyCar()||nearestLandmark());$('interact').style.display=(atMissionStart||near||player.inCar)?'block':'none';if(atMissionStart){$('interact').innerHTML='<b>E</b> — '+(cm.car&&!player.inCar?'entrar en vehículo':'aceptar encargo')}else if(player.inCar){$('interact').innerHTML='<b>E</b> — salir del vehículo'}else if(near){$('interact').innerHTML='<b>E</b> — '+(near.name||'entrar en vehículo')}}
+function drawMarker(x,y,label,color){let pulse=9+Math.sin(performance.now()*.005)*4;ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,pulse+12,0,6.28);ctx.stroke();ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,8,0,6.28);ctx.fill();ctx.font='900 11px Arial';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(label,x,y-30)}
+function drawMini(){mctx.clearRect(0,0,mini.width,mini.height);mctx.save();mctx.scale(mini.width/WORLD.w,mini.height/WORLD.h);mctx.fillStyle='#5e805c';mctx.fillRect(0,0,WORLD.w,WORLD.h);mctx.fillStyle='#287b89';mctx.fillRect(2540,0,260,2100);water.forEach(a=>{mctx.fillStyle='#287b89';mctx.beginPath();mctx.ellipse(a.x,a.y,a.w/2,a.h/2,a.angle||0,0,6.28);mctx.fill()});mctx.fillStyle='#424d4d';roads.forEach(r=>mctx.fillRect(r.x,r.y,r.w,r.h));mctx.fillStyle='#a9a08c';buildings.forEach(b=>mctx.fillRect(b.x,b.y,b.w,b.h));landmarks.forEach(l=>{mctx.fillStyle=l.color;mctx.fillRect(l.x-13,l.y-13,26,26)});if(activeMission){mctx.fillStyle='#ffcf75';mctx.beginPath();mctx.arc(activeMission.target.x,activeMission.target.y,32,0,6.28);mctx.fill()}else if(missionIndex<missions.length){mctx.fillStyle='#58e2d1';mctx.beginPath();mctx.arc(missions[missionIndex].start.x,missions[missionIndex].start.y,30,0,6.28);mctx.fill()}mctx.fillStyle='#fff';mctx.beginPath();mctx.arc(player.x,player.y,32,0,6.28);mctx.fill();mctx.strokeStyle='#07131c';mctx.lineWidth=12;mctx.stroke();mctx.restore()}
+function drawFullMap(){fctx.clearRect(0,0,900,660);fctx.save();fctx.scale(900/WORLD.w,660/WORLD.h);fctx.fillStyle='#63865e';fctx.fillRect(0,0,WORLD.w,WORLD.h);fctx.fillStyle='#287b89';fctx.fillRect(2540,0,260,2100);water.forEach(a=>{fctx.fillStyle='#287b89';fctx.beginPath();fctx.ellipse(a.x,a.y,a.w/2,a.h/2,a.angle||0,0,6.28);fctx.fill()});fctx.fillStyle='#3c4849';roads.forEach(r=>fctx.fillRect(r.x,r.y,r.w,r.h));fctx.fillStyle='#9e9a87';buildings.forEach(b=>fctx.fillRect(b.x,b.y,b.w,b.h));landmarks.forEach(l=>{fctx.fillStyle=l.color;fctx.fillRect(l.x-20,l.y-20,40,40);fctx.fillStyle='#fff';fctx.font='bold 24px Arial';fctx.fillText(l.name,l.x+23,l.y+5)});if(activeMission){fctx.fillStyle='#ffcf75';fctx.beginPath();fctx.arc(activeMission.target.x,activeMission.target.y,32,0,6.28);fctx.fill()}fctx.fillStyle='#fff';fctx.beginPath();fctx.arc(player.x,player.y,36,0,6.28);fctx.fill();fctx.strokeStyle='#11262c';fctx.lineWidth=12;fctx.stroke();fctx.restore();$('mapCoords').textContent=regionAt(player.x,player.y).toUpperCase()}
+// Autoguardado al cerrar o cambiar de pestaña.
+addEventListener('beforeunload',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+// Pequeña misión/tutorial inicial y arranque limpio.
+updateMissionUI();updateHUD();
+})();
+</script>
+</body>
+</html>
