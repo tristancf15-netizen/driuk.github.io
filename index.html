@@ -197,6 +197,52 @@
         .tag-badge { background: var(--primary-red); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold; }
         
         .game-canvas { width: 100%; height: 260px; background: #050505; border: 2px solid #333; border-radius: 8px; cursor: crosshair; display: block; }
+    
+        /* Driuk Gaming Hub: visual showcase and local tools */
+        .driuk-showcase{max-width:1160px;margin:12px auto 10px;padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;background:linear-gradient(115deg,#14080b,#111822 70%);border:1px solid #42303a;border-radius:16px;box-shadow:0 12px 35px #0008;box-sizing:border-box}
+        .showcase-kicker{color:#00e5ff;font:700 .78rem Orbitron,sans-serif;letter-spacing:2px;text-transform:uppercase}
+        .driuk-showcase h2{color:#fff;border:0;margin:7px 0;font:900 clamp(1.7rem,4vw,2.7rem) Orbitron,sans-serif}
+        .driuk-showcase p{color:#c3cbd5;line-height:1.55}
+        .showcase-actions{display:flex;gap:8px;flex-wrap:wrap}
+        .showcase-actions a{background:#ff1e38;color:#fff;text-decoration:none;padding:9px 12px;border-radius:7px;font-size:.82rem;font-weight:800}
+        .showcase-actions a:nth-child(2){background:#12313b;border:1px solid #00e5ff}
+        .showcase-actions a:nth-child(3){background:#242a33;border:1px solid #536173}
+        .showcase-figure{margin:0;min-width:0}
+        .showcase-figure img{width:100%;height:220px;object-fit:cover;border-radius:10px;border:1px solid #45505e;display:block}
+        .showcase-figure figcaption{font-size:.72rem;color:#8794a4;margin-top:6px;text-align:right}
+        .driuk-quick-nav{max-width:1160px;margin:12px auto 20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 12px;box-sizing:border-box}
+        .driuk-quick-nav a{background:#111821;border:1px solid #2d3b49;color:#d9faff;text-decoration:none;border-radius:20px;padding:8px 11px;font-size:.78rem}
+        .driuk-quick-nav a:hover{border-color:#00e5ff;color:#00e5ff}
+        .driuk-progress-section{border-color:#00a9c2!important}
+        .hub-lead{color:#b8c5d3;font-size:.9rem;line-height:1.55}
+        .progress-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+        .progress-tab{background:#171d26;color:#b9c5d1;border:1px solid #343e4b;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:800}
+        .progress-tab.active{background:#073847;color:#bffaff;border-color:#00e5ff}
+        .progress-panel{display:none}.progress-panel.active{display:block}
+        .progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px}
+        .progress-card{background:#0b1017;border:1px solid #273543;padding:15px;border-radius:11px;min-width:0}
+        .progress-card h3{margin:0 0 10px;color:#00e5ff;font-size:1.02rem}
+        .progress-card label{display:block;color:#aab8c7;font-size:.78rem;margin:9px 0 4px}
+        .progress-card input:not([type=checkbox]),.progress-card select,.progress-card textarea{width:100%;box-sizing:border-box;background:#080b10;border:1px solid #374556;border-radius:7px;padding:9px;color:#fff}
+        .progress-card textarea{resize:vertical}
+        .progress-action,.progress-secondary,.progress-danger{border:0;border-radius:7px;padding:9px 12px;cursor:pointer;font-weight:800;margin:10px 6px 0 0}
+        .progress-action{background:#ff1e38;color:white;width:100%}
+        .progress-secondary{background:#12313b;color:#baf7ff;border:1px solid #1c7184}
+        .progress-danger{background:#32141a;color:#ff9eaa;border:1px solid #792b37}
+        .progress-history{max-height:300px;overflow:auto}
+        .progress-entry{background:#141c26;border:1px solid #2d3b49;border-radius:8px;padding:10px;margin:8px 0}
+        .progress-entry strong{color:#fff}.progress-entry p{margin:6px 0;color:#aebccc;font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere}
+        .progress-entry button{background:transparent;color:#ff7f8e;border:0;cursor:pointer}
+        .muted{color:#8593a4;font-size:.82rem;line-height:1.5}
+        .progress-warning{background:#1b180d;border-left:3px solid #ffcc00;padding:10px 12px;color:#d5cda9;font-size:.8rem;line-height:1.5}
+        .fps-stat{font:800 1.35rem Orbitron,sans-serif;color:#ffcc00}
+        .progress-check{display:flex!important;gap:9px;align-items:flex-start;padding:10px;border-bottom:1px solid #202936;color:#d6dde7!important;font-size:.86rem!important}
+        .progress-check input{accent-color:#00e5ff;margin-top:2px}
+        .progress-meter{height:9px;background:#242d38;border-radius:20px;overflow:hidden;margin-top:12px}
+        .progress-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#00e5ff,#42f58d);transition:width .2s}
+        @media(max-width:760px){.driuk-showcase{grid-template-columns:1fr;margin:10px 12px;padding:15px}.showcase-figure img{height:180px}.driuk-quick-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:7px}.driuk-quick-nav a{white-space:nowrap}.progress-grid{grid-template-columns:1fr}}
+        @media(prefers-reduced-motion:reduce){.progress-meter span{transition:none}}
+
     </style>
 </head>
 <body>
@@ -230,8 +276,8 @@
     <!-- Menú Lateral -->
     <div class="sidebar" id="sidebar">
         <div class="sidebar-tabs">
-            <button class="tab-btn active" onclick="switchTab('tab-amigos')">👥 Amigos</button>
-            <button class="tab-btn" onclick="switchTab('tab-ajustes')">⚙️ Ajustes</button>
+            <button class="tab-btn active" onclick="switchTab('tab-amigos', event)">👥 Amigos</button>
+            <button class="tab-btn" onclick="switchTab('tab-ajustes', event)">⚙️ Ajustes</button>
         </div>
 
         <div class="tab-content active" id="tab-amigos">
@@ -276,6 +322,34 @@
         </div>
     </header>
 
+    <section class="driuk-showcase" aria-label="Presentación Driuk">
+        <div class="driuk-showcase-copy">
+            <span class="showcase-kicker">Driuk Gaming Hub</span>
+            <h2>Juega. Mejora. Compite.</h2>
+            <p>Un punto de encuentro para mis juegos, clips, configuraciones, herramientas y retos de la comunidad.</p>
+            <div class="showcase-actions">
+                <a href="#gaming-setup">Ver mi setup</a>
+                <a href="#gaming-minigames">Entrenar ahora</a>
+                <a href="https://medal.tv/es/u/driuk" target="_blank" rel="noopener noreferrer">Mis clips en Medal</a>
+            </div>
+        </div>
+        <figure class="showcase-figure">
+            <img src="./assets/camara.jpg" alt="Captura de una partida de Rocket League en una arena futurista" loading="lazy">
+            <figcaption>Rocket League · Captura de partida</figcaption>
+        </figure>
+    </section>
+    <nav class="driuk-quick-nav" aria-label="Navegación rápida">
+        <a href="#driuk-fortnite-config">Ajustes</a>
+        <a href="#gaming-minigames">Minijuegos</a>
+        <a href="#sensitivity-converter">Sensibilidad</a>
+        <a href="#missions">Misiones</a>
+        <a href="#fortnite-tournaments">Torneos FN</a>
+        <a href="#rocket-league-tournaments">Torneos RL</a>
+        <a href="#community-feed-section">Comunidad</a>
+        <a href="#driuk-progress-hub">Mi progreso</a>
+    </nav>
+
+
     <!-- Layout Principal Con Feed y Chat Lateral -->
     <div class="layout-container">
         <!-- Feed Principal a la Izquierda -->
@@ -298,8 +372,103 @@
                 <p style="font-size:0.82em; color:#999; margin:14px 0 0;">Instalador para Windows · Versión 3.0.3 · Descarga directa desde esta web.</p>
             </section>
 
+            <!-- DRIUK PROGRESS HUB: datos guardados localmente en este navegador -->
+            <section id="driuk-progress-hub" class="driuk-progress-section">
+                <h2>📈 DRIUK PROGRESS HUB</h2>
+                <p class="hub-lead">Registra tus sesiones, compara tus pruebas de FPS y lleva una lista de tareas. Estos datos se guardan en este navegador; no se publican en Firebase ni son visibles para otros usuarios.</p>
+                <div class="progress-tabs" role="tablist" aria-label="Herramientas de progreso">
+                    <button class="progress-tab active" type="button" data-tab="progress-log">🗒️ Registro</button>
+                    <button class="progress-tab" type="button" data-tab="progress-fps">📊 Comparador FPS</button>
+                    <button class="progress-tab" type="button" data-tab="progress-checklist">✅ Checklist</button>
+                </div>
+
+                <div class="progress-panel active" id="progress-log" role="tabpanel">
+                    <div class="progress-grid">
+                        <div class="progress-card">
+                            <h3>Añadir sesión</h3>
+                            <form id="progress-form">
+                                <label for="progress-game">Juego</label>
+                                <select id="progress-game" required>
+                                    <option value="CS2">Counter-Strike 2</option>
+                                    <option value="Fortnite">Fortnite</option>
+                                    <option value="Valorant">Valorant</option>
+                                    <option value="Rocket League">Rocket League</option>
+                                </select>
+                                <label for="progress-date">Fecha</label>
+                                <input id="progress-date" type="date" required>
+                                <label for="progress-result">Resultado / rango / objetivo</label>
+                                <input id="progress-result" maxlength="80" placeholder="Ej. 3 victorias, Diamante, 8/10..." required>
+                                <label for="progress-note">Qué mejorar en la próxima sesión</label>
+                                <textarea id="progress-note" rows="3" maxlength="300" placeholder="Ej. controlar mejor los 50/50, evitar repeek..."></textarea>
+                                <button class="progress-action" type="submit">Guardar sesión</button>
+                            </form>
+                        </div>
+                        <div class="progress-card">
+                            <h3>Historial local</h3>
+                            <div id="progress-history" class="progress-history" aria-live="polite">
+                                <p class="muted">Todavía no has guardado ninguna sesión en este navegador.</p>
+                            </div>
+                            <div class="progress-buttons">
+                                <button type="button" class="progress-secondary" id="progress-export">Exportar JSON</button>
+                                <button type="button" class="progress-danger" id="progress-clear">Borrar historial local</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-panel" id="progress-fps" role="tabpanel">
+                    <div class="progress-grid">
+                        <div class="progress-card">
+                            <h3>Guardar medición manual</h3>
+                            <p class="muted">Introduce resultados de una prueba real. La web no puede leer los FPS del juego: no inventa ni mide datos automáticamente.</p>
+                            <form id="fps-form">
+                                <label for="fps-game">Juego</label>
+                                <select id="fps-game">
+                                    <option>CS2</option><option>Fortnite</option><option>Valorant</option><option>Rocket League</option>
+                                </select>
+                                <label for="fps-average">FPS medios</label>
+                                <input id="fps-average" type="number" min="1" max="2000" step="1" required placeholder="Ej. 420">
+                                <label for="fps-low">1% low (opcional)</label>
+                                <input id="fps-low" type="number" min="1" max="2000" step="1" placeholder="Ej. 180">
+                                <label for="fps-test">Mapa / modo / condiciones de prueba</label>
+                                <input id="fps-test" maxlength="100" placeholder="Ej. Aim Botz, mismos ajustes, sin OBS">
+                                <button class="progress-action" type="submit">Guardar medición</button>
+                            </form>
+                        </div>
+                        <div class="progress-card">
+                            <h3>Comparar última medición</h3>
+                            <div id="fps-comparison" class="fps-comparison" aria-live="polite">
+                                <p class="muted">Guarda al menos dos mediciones del mismo juego para comparar.</p>
+                            </div>
+                            <div id="fps-history" class="progress-history"></div>
+                        </div>
+                    </div>
+                    <p class="progress-warning">Compara únicamente pruebas hechas con condiciones parecidas: misma resolución, mapa, ajustes, versión del juego y programas abiertos. Un resultado aislado no demuestra que una optimización sea mejor.</p>
+                </div>
+
+                <div class="progress-panel" id="progress-checklist" role="tabpanel">
+                    <div class="progress-card">
+                        <h3>Antes de una sesión competitiva</h3>
+                        <p class="muted">Checklist editable y guardado localmente.</p>
+                        <div id="pre-session-list">
+                            <label class="progress-check"><input type="checkbox" data-check="monitor"> Monitor configurado a su frecuencia correcta</label>
+                            <label class="progress-check"><input type="checkbox" data-check="mouse"> DPI y polling rate comprobados</label>
+                            <label class="progress-check"><input type="checkbox" data-check="game"> Ajustes del juego sin cambios inesperados</label>
+                            <label class="progress-check"><input type="checkbox" data-check="network"> Conexión estable y sin descargas grandes</label>
+                            <label class="progress-check"><input type="checkbox" data-check="warmup"> Calentamiento corto completado</label>
+                            <label class="progress-check"><input type="checkbox" data-check="goal"> Objetivo concreto de la sesión definido</label>
+                            <label class="progress-check"><input type="checkbox" data-check="capture"> OBS / Medal comprobados si se va a grabar</label>
+                        </div>
+                        <div class="progress-meter"><span id="check-progress-fill"></span></div>
+                        <p id="check-progress-text" class="muted" aria-live="polite">0 de 7 completadas</p>
+                        <button type="button" class="progress-secondary" id="check-reset">Reiniciar checklist</button>
+                    </div>
+                </div>
+            </section>
+
+
             <!-- ⚽🏀🏓 JUEGOS DEPORTIVOS ARCADE HTML5 (LIBRES DE COPYRIGHT) -->
-            <section style="border-color:#00ff66;">
+            <section style="border-color:#00ff66;" id="arcade-sports">
                 <h2 style="color:#00ff66;">⚽ ARCADE SPORTS (PING PONG, BALONCESTO Y FÚTBOL)</h2>
                 <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Juegos 100% seguros y jugables directamente desde el navegador sin descargas.</p>
 
@@ -316,7 +485,7 @@
             </section>
 
             <!-- 🎮 MINIJUEGOS & SIMULADORES GAMING (VALORANT, FORTNITE, ROBLOX RIVALS) -->
-            <section style="border-color:var(--gold-color);">
+            <section style="border-color:var(--gold-color);" id="gaming-minigames">
                 <h2 style="color:var(--gold-color);">🎮 SIMULADORES & MINIJUEGOS GAMING</h2>
                 <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Practica tu puntería con sensibilidad, resolución, miras y optimización de FPS ajustables.</p>
                 
@@ -366,7 +535,7 @@
             </section>
 
             <!-- ⚙️ CONVERSOR DE SENSIBILIDAD -->
-            <section style="border-color:var(--gold-color);">
+            <section style="border-color:var(--gold-color);" id="sensitivity-converter">
                 <h2 style="color:var(--gold-color);">⚙️ CONVERSOR DE SENSIBILIDAD (eDPI)</h2>
                 <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Calcula tu sensibilidad exacta al cambiar de DPI manteniendo el mismo eDPI en cualquier juego.</p>
                 <div class="grid-info" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
@@ -386,7 +555,7 @@
                 <button onclick="calcularSensibilidad()" class="btn-claim-mission" style="margin-top:15px; width:100%; padding:10px; font-size:0.95em;">
                     Calcular Sensibilidad Objetivo 🎯
                 </button>
-                <div id="conv-result-box" style="margin-top:12px; display:none; background:#0a0a0a; padding:12px; border-radius:8px; border:1px solid var(--gold-color); display:flex; justify-content:space-between; align-items:center;">
+                <div id="conv-result-box" style="margin-top:12px; display:none; background:#0a0a0a; padding:12px; border-radius:8px; border:1px solid var(--gold-color); justify-content:space-between; align-items:center;">
                     <div>
                         <span style="font-size:0.85em; color:#aaa;">Sensibilidad recomendada:</span>
                         <div id="conv-result-text" style="color:var(--gold-color); font-weight:bold; font-size:1.2em;">0.0</div>
@@ -396,7 +565,7 @@
             </section>
 
             <!-- 📁 MIS AJUSTES PERSONALES -->
-            <section style="border-color:#00ffff;">
+            <section style="border-color:#00ffff;" id="my-configs">
                 <h2 style="color:#00ffff;">📁 MIS AJUSTES PERSONALES POR CUENTA</h2>
                 <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Guarda tu configuración privada para cada juego. Al entrar con tu cuenta principal o secundaria (smurf), se cargan automáticamente.</p>
                 <div style="display:flex; flex-direction:column; gap:10px;">
@@ -416,7 +585,7 @@
             </section>
 
             <!-- 📢 CONFIGURACIONES DE LA COMUNIDAD -->
-            <section style="border-color:var(--primary-red);">
+            <section style="border-color:var(--primary-red);" id="community-configs">
                 <h2 style="color:var(--primary-red);">📢 CONFIGURACIONES DE LA COMUNIDAD (SIN FOTOS)</h2>
                 <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Publica tus ajustes mediante un cuestionario detallado para que otros puedan copiarlos al instante.</p>
                 <button onclick="abrirModalPublicarConfig()" class="btn-auth" style="width:100%; padding:10px; font-size:0.95em; margin-bottom:15px;">
@@ -428,7 +597,7 @@
             </section>
 
             <!-- 🏆 TORNEO FORTNITE -->
-            <section style="border-color:var(--gold-color);">
+            <section style="border-color:var(--gold-color);" id="fortnite-tournaments">
                 <h2 style="color:var(--gold-color);">🏆 TORNEOS TRYHARDS — FORTNITE</h2>
                 <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Partidas competitivas divididas por tu Rango Máximo. Introduce tu ID de juego para inscribirte.</p>
                 
@@ -458,7 +627,7 @@
             </section>
 
             <!-- 🚗 TORNEO ROCKET LEAGUE -->
-            <section style="border-color:#0088ff;">
+            <section style="border-color:#0088ff;" id="rocket-league-tournaments">
                 <h2 style="color:#0088ff;">🚗 TORNEOS TRYHARDS — ROCKET LEAGUE</h2>
                 <p style="font-size:0.85em; color:#aaa; margin-bottom:15px;">Torneos de 1v1 y 2v2 organizados por rangos competitivos. Introduce tu ID.</p>
                 
@@ -488,7 +657,7 @@
             </section>
 
             <!-- 💡 PROPUESTAS DE LA COMUNIDAD -->
-            <section>
+            <section id="community-suggestions">
                 <h2>💡 PROPUESTAS & IDEAS DE LA COMUNIDAD</h2>
                 <p style="font-size:0.85em; color:#aaa;">¡Escribe tu propuesta para mejorar la web o el canal! Ganarás <strong style="color:var(--gold-color);">+15 PTS</strong> por propuesta (Límite: 1 propuesta cada 5 minutos).</p>
                 
@@ -503,14 +672,14 @@
             </section>
 
             <!-- Misiones -->
-            <section>
+            <section id="missions">
                 <h2>🎯 MISIONES Y DESAFÍOS DE LA WEB</h2>
                 <div class="missions-filter">
-                    <button class="mission-tab-btn active" onclick="filtrarMisiones('diarias')">Diarias</button>
-                    <button class="mission-tab-btn" onclick="filtrarMisiones('semanales')">Semanales</button>
-                    <button class="mission-tab-btn" onclick="filtrarMisiones('mensuales')">Mensuales</button>
-                    <button class="mission-tab-btn" onclick="filtrarMisiones('cuatrimestrales')">Cada 4 Meses</button>
-                    <button class="mission-tab-btn" onclick="filtrarMisiones('anuales')">Anuales</button>
+                    <button class="mission-tab-btn active" onclick="filtrarMisiones('diarias', event)">Diarias</button>
+                    <button class="mission-tab-btn" onclick="filtrarMisiones('semanales', event)">Semanales</button>
+                    <button class="mission-tab-btn" onclick="filtrarMisiones('mensuales', event)">Mensuales</button>
+                    <button class="mission-tab-btn" onclick="filtrarMisiones('cuatrimestrales', event)">Cada 4 Meses</button>
+                    <button class="mission-tab-btn" onclick="filtrarMisiones('anuales', event)">Anuales</button>
                 </div>
                 <div id="mission-timer" style="font-size:0.85em; color:var(--gold-color); margin-bottom:12px; font-weight:bold;">Se reinician en: --:--:--</div>
                 <div id="missions-list">
@@ -519,7 +688,7 @@
             </section>
 
             <!-- 🖥️ MI SETUP GAMING -->
-            <section>
+            <section id="gaming-setup">
                 <h2>🖥️ MI SETUP GAMING COMPLETO</h2>
                 <div class="grid-info">
                     <div class="info-card">
@@ -528,7 +697,7 @@
                             • <strong>CPU:</strong> AMD Ryzen 7 5700X3D<br>
                             • <strong>GPU:</strong> AMD Radeon RX 7800 XT<br>
                             • <strong>RAM:</strong> 32 GB DDR4 3200 MHz<br>
-                            • <strong>Placa:</strong> B450 Plus<br>
+                            • <strong>Placa:</strong> B550<br>
                             • <strong>SSD:</strong> 1 TB Kingston NVMe
                         </p>
                     </div>
@@ -553,7 +722,7 @@
             </section>
 
             <!-- 🎮 GUÍAS, BINDS Y TRUCOS FORTNITE -->
-            <section>
+            <section id="fortnite-guides">
                 <h2>🎮 GUÍAS, OPTIMIZACIÓN & SETTINGS FORTNITE</h2>
                 <div class="grid-info">
                     <div class="info-card">
@@ -589,7 +758,7 @@
             </section>
 
             <!-- Feed Infinito de Publicaciones -->
-            <section>
+            <section id="community-feed-section">
                 <h2>🌐 FEED DE LA COMUNIDAD</h2>
                 <input type="text" id="feed-search-input" placeholder="🔍 Buscar publicaciones..." class="sidebar-input" style="margin-bottom:15px;" onkeyup="filtrarFeedComunidad()">
                 <div id="community-feed">
@@ -1813,19 +1982,204 @@
         function closeModal(id) { const m = document.getElementById(id); if(m) m.style.display = 'none'; }
         function toggleSidebar() { const s = document.getElementById('sidebar'); if(s) s.classList.toggle('active'); }
         function toggleProfileDropdown(e) { if(e) e.stopPropagation(); const d = document.getElementById('profile-dropdown'); if(d) d.style.display = d.style.display === 'flex' ? 'none' : 'flex'; }
-        function switchTab(id) { 
+        function switchTab(id, ev) { 
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); 
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active')); 
-            if(event && event.target) event.target.classList.add('active'); 
+            if(ev && ev.currentTarget) ev.currentTarget.classList.add('active'); 
             const t = document.getElementById(id); 
             if(t) t.classList.add('active'); 
         }
-        function filtrarMisiones(cat) { 
+        function filtrarMisiones(cat, ev) { 
             categoriaMisionActual = cat; 
-            document.querySelectorAll('.mission-tab-btn').forEach(b => b.classList.remove('active')); 
-            if(event && event.target) event.target.classList.add('active'); 
+            document.querySelectorAll('#missions-list').forEach(c => c.dataset.category = cat); 
+            const missionButtons = document.querySelectorAll('.missions-filter .mission-tab-btn');
+            missionButtons.forEach(b => b.classList.remove('active')); 
+            if(ev && ev.currentTarget) ev.currentTarget.classList.add('active'); 
             renderMisiones(); 
         }
     </script>
+
+<script>
+(() => {
+    'use strict';
+    const STORE = {
+        sessions: 'driuk_progress_sessions_v1',
+        fps: 'driuk_fps_measurements_v1',
+        checks: 'driuk_pre_session_checks_v1'
+    };
+    const byId = id => document.getElementById(id);
+    const safeRead = (key, fallback) => {
+        try {
+            const value = JSON.parse(localStorage.getItem(key));
+            return value === null ? fallback : value;
+        } catch (_) { return fallback; }
+    };
+    const safeWrite = (key, value) => {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+        catch (_) { alert('No se pudo guardar: el almacenamiento local está lleno o bloqueado.'); return false; }
+    };
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[ch]));
+    const downloadJSON = (filename, data) => {
+        const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    function renderSessions() {
+        const host = byId('progress-history');
+        if (!host) return;
+        const sessions = safeRead(STORE.sessions, []);
+        if (!sessions.length) {
+            host.innerHTML = '<p class="muted">Todavía no has guardado ninguna sesión en este navegador.</p>';
+            return;
+        }
+        host.innerHTML = sessions.slice().reverse().map(item => `
+            <article class="progress-entry">
+                <strong>${escapeHTML(item.game)} · ${escapeHTML(item.date)}</strong>
+                <p><b>Resultado:</b> ${escapeHTML(item.result)}</p>
+                ${item.note ? `<p><b>Próximo objetivo:</b> ${escapeHTML(item.note)}</p>` : ''}
+                <button type="button" data-delete-session="${escapeHTML(item.id)}">Eliminar esta sesión</button>
+            </article>
+        `).join('');
+    }
+
+    function renderFPS() {
+        const measurements = safeRead(STORE.fps, []);
+        const host = byId('fps-history');
+        const comparison = byId('fps-comparison');
+        if (!host || !comparison) return;
+        host.innerHTML = measurements.slice().reverse().slice(0,8).map(item => `
+            <div class="progress-entry">
+                <strong>${escapeHTML(item.game)} · ${escapeHTML(item.date)}</strong>
+                <p><span class="fps-stat">${escapeHTML(item.average)} FPS</span>${item.low ? ` · 1% low: ${escapeHTML(item.low)}` : ''}</p>
+                <p>${escapeHTML(item.test || 'Condiciones no especificadas')}</p>
+            </div>
+        `).join('') || '<p class="muted">No hay mediciones guardadas.</p>';
+
+        const games = [...new Set(measurements.map(m => m.game))];
+        let best = null;
+        for (const game of games) {
+            const same = measurements.filter(m => m.game === game);
+            if (same.length >= 2) { best = {game, previous:same[same.length-2], latest:same[same.length-1]}; break; }
+        }
+        if (!best) {
+            comparison.innerHTML = '<p class="muted">Guarda al menos dos mediciones del mismo juego para comparar.</p>';
+            return;
+        }
+        const before = Number(best.previous.average), after = Number(best.latest.average);
+        const pct = before > 0 ? ((after-before)/before)*100 : 0;
+        const sign = pct > 0 ? '+' : '';
+        comparison.innerHTML = `
+            <p><b>${escapeHTML(best.game)}</b></p>
+            <p>Anterior: <span class="fps-stat">${before} FPS</span></p>
+            <p>Última: <span class="fps-stat">${after} FPS</span></p>
+            <p>Variación matemática: <b>${sign}${pct.toFixed(1)}%</b></p>
+            <p class="muted">La variación solo es comparable si las pruebas fueron equivalentes.</p>
+        `;
+    }
+
+    function renderChecks() {
+        const saved = safeRead(STORE.checks, {});
+        const checks = [...document.querySelectorAll('#pre-session-list [data-check]')];
+        checks.forEach(input => input.checked = !!saved[input.dataset.check]);
+        const done = checks.filter(input => input.checked).length;
+        const fill = byId('check-progress-fill');
+        const text = byId('check-progress-text');
+        if (fill) fill.style.width = `${checks.length ? done/checks.length*100 : 0}%`;
+        if (text) text.textContent = `${done} de ${checks.length} completadas`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const date = byId('progress-date');
+        if (date && !date.value) date.value = new Date().toISOString().slice(0,10);
+
+        document.querySelectorAll('.progress-tab').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.progress-tab').forEach(b => b.classList.toggle('active', b === button));
+                document.querySelectorAll('.progress-panel').forEach(panel => panel.classList.toggle('active', panel.id === button.dataset.tab));
+            });
+        });
+
+        const sessionForm = byId('progress-form');
+        if (sessionForm) sessionForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const sessions = safeRead(STORE.sessions, []);
+            sessions.push({
+                id: `${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
+                game: byId('progress-game').value,
+                date: byId('progress-date').value,
+                result: byId('progress-result').value.trim(),
+                note: byId('progress-note').value.trim()
+            });
+            if (safeWrite(STORE.sessions, sessions)) {
+                sessionForm.reset();
+                if (date) date.value = new Date().toISOString().slice(0,10);
+                renderSessions();
+            }
+        });
+
+        const history = byId('progress-history');
+        if (history) history.addEventListener('click', event => {
+            const button = event.target.closest('[data-delete-session]');
+            if (!button) return;
+            const updated = safeRead(STORE.sessions, []).filter(item => item.id !== button.dataset.deleteSession);
+            if (safeWrite(STORE.sessions, updated)) renderSessions();
+        });
+
+        const exportButton = byId('progress-export');
+        if (exportButton) exportButton.addEventListener('click', () => {
+            downloadJSON('driuk-progreso-local.json', safeRead(STORE.sessions, []));
+        });
+
+        const clearButton = byId('progress-clear');
+        if (clearButton) clearButton.addEventListener('click', () => {
+            if (confirm('¿Borrar todo el historial local de sesiones? Esta acción no se puede deshacer.')) {
+                safeWrite(STORE.sessions, []);
+                renderSessions();
+            }
+        });
+
+        const fpsForm = byId('fps-form');
+        if (fpsForm) fpsForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const measurements = safeRead(STORE.fps, []);
+            measurements.push({
+                game: byId('fps-game').value,
+                average: Number(byId('fps-average').value),
+                low: byId('fps-low').value ? Number(byId('fps-low').value) : null,
+                test: byId('fps-test').value.trim(),
+                date: new Date().toLocaleDateString('es-ES')
+            });
+            if (safeWrite(STORE.fps, measurements)) {
+                fpsForm.reset();
+                renderFPS();
+            }
+        });
+
+        const checkHost = byId('pre-session-list');
+        if (checkHost) checkHost.addEventListener('change', () => {
+            const state = {};
+            checkHost.querySelectorAll('[data-check]').forEach(input => state[input.dataset.check] = input.checked);
+            safeWrite(STORE.checks, state);
+            renderChecks();
+        });
+
+        const resetChecks = byId('check-reset');
+        if (resetChecks) resetChecks.addEventListener('click', () => {
+            safeWrite(STORE.checks, {});
+            renderChecks();
+        });
+
+        renderSessions();
+        renderFPS();
+        renderChecks();
+    });
+})();
+</script>
+
 </body>
 </html>
