@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Driuk (DriukYT), creador de contenido y jugador competitivo asturiano de Fortnite en PC a 240 Hz. Fortnite Ranked con construcción, retos de alto nivel y herramientas gratuitas para optimizar FPS en Windows y Fortnite.">
-    <title>Driuk | Youtuber & Gaming Creator</title>
+    <title>Driuk | Gaming Hub, Juegos y Herramientas</title>
 
     <!-- Firebase SDK v9 Compatibility -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -248,34 +248,36 @@
         .inventory-actions button{background:#202b36;color:#eafaff;border:1px solid #3b5366;padding:6px 9px;border-radius:5px;cursor:pointer;margin:2px}
         button:disabled{opacity:.55;cursor:not-allowed!important}
     
-/* Driuk Games Hub: dos juegos HTML5 ejecutados dentro de un modal aislado */
+/* Driuk Download Center: juegos y aplicaciones que se descargan, no se ejecutan dentro de la web */
 .driuk-games-section{border-color:#347e83!important;background:linear-gradient(145deg,#0d151c,#111820)}
 .driuk-games-intro{color:#b9c7d2;line-height:1.55;font-size:.9rem}
-.driuk-games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}
+.driuk-download-group{margin-top:18px}
+.driuk-download-group h3{margin:0 0 10px;color:#00e5ff;font:800 1rem Orbitron,sans-serif;letter-spacing:.03em}
+.driuk-games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px;margin-top:12px}
 .driuk-game-card{background:#090f16;border:1px solid #2c3c4a;border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.driuk-game-art{height:112px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 75% 30%,#285d64,#0b1821 70%)}
+.driuk-game-art{height:92px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 75% 30%,#285d64,#0b1821 70%)}
 .driuk-game-card:nth-child(2) .driuk-game-art{background:radial-gradient(circle at 50% 25%,#66563a,#1a2931 68%)}
-.driuk-game-symbol{font-size:2.8rem;filter:drop-shadow(0 5px 16px #0009)}
+.driuk-game-card:nth-child(3) .driuk-game-art{background:radial-gradient(circle at 50% 25%,#425a2e,#101c19 72%)}
+.driuk-game-symbol{font-size:2.55rem;filter:drop-shadow(0 5px 16px #0009)}
 .driuk-game-number{position:absolute;left:13px;top:11px;color:#c5f6ef;font:800 .7rem Orbitron,sans-serif;letter-spacing:2px}
 .driuk-game-content{padding:15px;display:flex;flex-direction:column;flex:1}
-.driuk-game-content h3{margin:0 0 7px;color:#fff;font:800 1.15rem Orbitron,sans-serif}
+.driuk-game-content h3{margin:0 0 7px;color:#fff;font:800 1.05rem Orbitron,sans-serif}
 .driuk-game-content p{margin:0 0 12px;color:#aab8c5;font-size:.83rem;line-height:1.55;flex:1}
 .driuk-game-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .driuk-game-tag{font-size:.68rem;color:#c5f6ef;border:1px solid #29505a;background:#10242b;border-radius:20px;padding:5px 8px}
 .driuk-game-actions{display:flex;gap:8px;flex-wrap:wrap}
-.driuk-play-btn,.driuk-open-tab{border:0;border-radius:7px;padding:10px 13px;font-weight:900;font-size:.8rem;text-decoration:none;cursor:pointer}
-.driuk-play-btn{background:linear-gradient(135deg,#52dfce,#278a8b);color:#06181b;flex:1}
-.driuk-open-tab{background:#1b2732;border:1px solid #3b4e60;color:#e5f4f2}
-.driuk-play-btn:hover,.driuk-open-tab:hover{filter:brightness(1.13)}
-#driuk-game-modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(1,5,9,.94);padding:clamp(5px,1.3vw,18px);box-sizing:border-box}
-#driuk-game-modal.open{display:flex;flex-direction:column}
-.driuk-game-modal-bar{height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;color:#e7f2ef}
-.driuk-game-modal-title{font-weight:900;letter-spacing:.04em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.driuk-game-modal-actions{display:flex;gap:7px;flex-shrink:0}
-.driuk-game-modal-actions button{background:#182631;color:#e9f4f1;border:1px solid #405463;border-radius:7px;padding:7px 10px;cursor:pointer;font-weight:800;font-size:.75rem}
-.driuk-game-modal-actions button.close{background:#401c24;border-color:#873d4a;color:#ffd9df}
-#driuk-game-frame{width:100%;height:calc(100% - 42px);border:1px solid #304451;border-radius:9px;background:#07131c;flex:1;min-height:0}
-@media(max-width:600px){.driuk-game-modal-bar{height:46px}.driuk-game-modal-title{font-size:.78rem}.driuk-game-modal-actions button{padding:7px 8px;font-size:.68rem}#driuk-game-frame{height:calc(100% - 46px)}}
+.driuk-download-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:7px;padding:10px 13px;font-weight:900;font-size:.8rem;text-decoration:none;background:linear-gradient(135deg,#52dfce,#278a8b);color:#06181b;flex:1;text-align:center}
+.driuk-download-btn.secondary{background:#1b2732;border:1px solid #3b4e60;color:#e5f4f2}
+.driuk-download-btn:hover{filter:brightness(1.13)}
+.driuk-download-meta{font-size:.72rem;color:#8395a3;margin-top:8px}
+.driuk-download-note{padding:10px 12px;border-left:3px solid #ffcc00;background:#1a180f;color:#cfc7a7;border-radius:0 7px 7px 0;font-size:.78rem;line-height:1.5;margin-top:14px}
+.driuk-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.driuk-tool-card{background:#090f16;border:1px solid #354354;border-radius:12px;padding:15px;display:flex;flex-direction:column;min-width:0}
+.driuk-tool-card h4{margin:0 0 7px;color:#fff;font-size:1rem}
+.driuk-tool-card p{color:#aab8c5;font-size:.82rem;line-height:1.5;flex:1}
+.driuk-tool-card .driuk-game-actions{margin-top:8px}
+@media(max-width:600px){.driuk-games-grid,.driuk-tools-grid{grid-template-columns:1fr}.driuk-download-btn{min-height:42px}}
+
 
     </style>
 </head>
@@ -403,43 +405,71 @@
                 </div>
                 <div class="fortnite-links">
                     <a class="medal-link" href="https://medal.tv/es/u/driuk" target="_blank" rel="noopener noreferrer">🎬 Ver clips de Driuk en Medal.tv</a>
-                    <a href="./Driuk_Optimizer_3.0.4.exe" download>⬇️ Descargar Driuk Optimizer 3.0.4 (Windows)</a>
+                    <a href="#driuk-games-arcade-hub">📥 Ver descargas de juegos y Optimizer</a>
                 </div>
-                <p style="font-size:0.82em; color:#999; margin:14px 0 0;">Instalador para Windows · Versión 3.0.4 · Descarga directa desde esta web.</p>
+                <p style="font-size:0.82em; color:#999; margin:14px 0 0;">Instalador para Windows · Versión 3.0.4 · Descarga disponible en el Centro de Descargas de esta web.</p>
             </section>
 
 
-            <!-- DRIUK GAMES HUB: juegos HTML5 locales, sin descargas adicionales -->
+            <!-- DRIUK DOWNLOAD CENTER: juegos y aplicaciones externas se descargan al dispositivo -->
             <section id="driuk-games-arcade-hub" class="driuk-games-section">
-                <h2>🕹️ DRIUK ARCADE — JUEGA DESDE LA WEB</h2>
-                <p class="driuk-games-intro">Dos aventuras jugables directamente aquí. Pulsa «JUGAR AHORA» para abrir el juego dentro de la web; también puedes abrirlo en una pestaña independiente. El progreso de cada juego se guarda en el almacenamiento local de tu navegador cuando el propio juego lo permite.</p>
-                <div class="driuk-games-grid">
-                    <article class="driuk-game-card">
-                        <div class="driuk-game-art"><span class="driuk-game-number">GAME 01 / OPEN WORLD</span><span class="driuk-game-symbol" aria-hidden="true">🌊</span></div>
-                        <div class="driuk-game-content">
-                            <h3>LITORAL 89</h3>
-                            <p>Explora Costa Ámbar con Mara Vela y Gael Roca. Conduce, acepta encargos, descubre distritos y escapa de las persecuciones en una aventura de mundo abierto 2D.</p>
-                            <div class="driuk-game-tags"><span class="driuk-game-tag">Mundo abierto</span><span class="driuk-game-tag">Conducción</span><span class="driuk-game-tag">Misiones</span><span class="driuk-game-tag">WASD</span></div>
-                            <div class="driuk-game-actions">
-                                <button type="button" class="driuk-play-btn" data-driuk-play="litoral">▶ JUGAR AHORA</button>
-                                <a class="driuk-open-tab" href="./juegos/LITORAL_89.html" target="_blank" rel="noopener noreferrer">Nueva pestaña ↗</a>
+                <h2>📥 DRIUK DOWNLOAD CENTER — JUEGOS Y HERRAMIENTAS</h2>
+                <p class="driuk-games-intro">Aquí encontrarás los juegos HTML descargables y las aplicaciones externas de Driuk. Los juegos no se ejecutan dentro de esta página: descarga el archivo y ábrelo desde tu dispositivo.</p>
+
+                <div class="driuk-download-group">
+                    <h3>🎮 JUEGOS HTML DESCARGABLES</h3>
+                    <div class="driuk-games-grid">
+                        <article class="driuk-game-card">
+                            <div class="driuk-game-art"><span class="driuk-game-number">GAME 01 / OPEN WORLD</span><span class="driuk-game-symbol" aria-hidden="true">🌊</span></div>
+                            <div class="driuk-game-content">
+                                <h3>LITORAL 89</h3>
+                                <p>Explora Costa Ámbar con Mara Vela y Gael Roca. Conduce, acepta encargos, descubre distritos y escapa de las persecuciones en una aventura de mundo abierto 2D.</p>
+                                <div class="driuk-game-tags"><span class="driuk-game-tag">Mundo abierto</span><span class="driuk-game-tag">Conducción</span><span class="driuk-game-tag">Misiones</span><span class="driuk-game-tag">WASD</span></div>
+                                <div class="driuk-game-actions"><a class="driuk-download-btn" href="./juegos/LITORAL_89.html" download="LITORAL_89.html">⬇ DESCARGAR JUEGO</a></div>
+                                <div class="driuk-download-meta">Archivo HTML · No requiere instalador</div>
                             </div>
-                        </div>
-                    </article>
-                    <article class="driuk-game-card">
-                        <div class="driuk-game-art"><span class="driuk-game-number">GAME 02 / ADVENTURE</span><span class="driuk-game-symbol" aria-hidden="true">✧</span></div>
-                        <div class="driuk-game-content">
-                            <h3>VÉRTICE</h3>
-                            <p>El Pulso de las Dos Mareas. Una aventura de exploración y misterio con santuarios, acertijos, combate, resonancia y secretos que cambian según la marea.</p>
-                            <div class="driuk-game-tags"><span class="driuk-game-tag">Exploración</span><span class="driuk-game-tag">Acertijos</span><span class="driuk-game-tag">Combate</span><span class="driuk-game-tag">Teclado</span></div>
-                            <div class="driuk-game-actions">
-                                <button type="button" class="driuk-play-btn" data-driuk-play="vertice">▶ JUGAR AHORA</button>
-                                <a class="driuk-open-tab" href="./juegos/VERTICE_El_Pulso_de_las_Dos_Mareas.html" target="_blank" rel="noopener noreferrer">Nueva pestaña ↗</a>
+                        </article>
+                        <article class="driuk-game-card">
+                            <div class="driuk-game-art"><span class="driuk-game-number">GAME 02 / ADVENTURE</span><span class="driuk-game-symbol" aria-hidden="true">✧</span></div>
+                            <div class="driuk-game-content">
+                                <h3>VÉRTICE</h3>
+                                <p>El Pulso de las Dos Mareas. Una aventura de exploración y misterio con santuarios, acertijos, combate, resonancia y secretos que cambian según la marea.</p>
+                                <div class="driuk-game-tags"><span class="driuk-game-tag">Exploración</span><span class="driuk-game-tag">Acertijos</span><span class="driuk-game-tag">Combate</span><span class="driuk-game-tag">Teclado</span></div>
+                                <div class="driuk-game-actions"><a class="driuk-download-btn" href="./juegos/VERTICE_El_Pulso_de_las_Dos_Mareas.html" download="VERTICE_El_Pulso_de_las_Dos_Mareas.html">⬇ DESCARGAR JUEGO</a></div>
+                                <div class="driuk-download-meta">Archivo HTML · No requiere instalador</div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
+                        <article class="driuk-game-card">
+                            <div class="driuk-game-art"><span class="driuk-game-number">GAME 03 / FOOTBALL STORY</span><span class="driuk-game-symbol" aria-hidden="true">⚽</span></div>
+                            <div class="driuk-game-content">
+                                <h3>ÚLTIMO MINUTO: EL NUEVE IMPROBABLE</h3>
+                                <p>Gestiona Puerto Norte FC, negocia una cesión de última hora, administra la plantilla y guía a Ivar Soler durante una temporada de fútbol narrativa.</p>
+                                <div class="driuk-game-tags"><span class="driuk-game-tag">Gestión de club</span><span class="driuk-game-tag">Mercado</span><span class="driuk-game-tag">Temporada</span><span class="driuk-game-tag">Fútbol</span></div>
+                                <div class="driuk-game-actions"><a class="driuk-download-btn" href="./juegos/Ultimo_Minuto_El_Nueve_Improbable.html" download="Ultimo_Minuto_El_Nueve_Improbable.html">⬇ DESCARGAR JUEGO</a></div>
+                                <div class="driuk-download-meta">Archivo HTML · No requiere instalador</div>
+                            </div>
+                        </article>
+                    </div>
                 </div>
-                <p class="hub-small" style="margin-top:12px">Los juegos se cargan desde archivos HTML del propio repositorio. No se envían a servicios externos ni requieren instalar nada.</p>
+
+                <div class="driuk-download-group">
+                    <h3>⚙️ APLICACIONES Y HERRAMIENTAS</h3>
+                    <div class="driuk-tools-grid">
+                        <article class="driuk-tool-card">
+                            <h4>🚀 Driuk Optimizer 3.0.4 — Instalador</h4>
+                            <p>Versión instalable para Windows x64. Usa esta opción para instalar la aplicación en el equipo.</p>
+                            <div class="driuk-game-actions"><a class="driuk-download-btn" href="./Driuk_Optimizer_3.0.4.exe" download="Driuk_Optimizer_3.0.4.exe">⬇ DESCARGAR INSTALADOR</a></div>
+                            <div class="driuk-download-meta">Windows · EXE · Instalador</div>
+                        </article>
+                        <article class="driuk-tool-card">
+                            <h4>🧰 Driuk Optimizer 3.0.4 — Portable</h4>
+                            <p>Versión portable para ejecutar sin usar el instalador. Conserva el archivo en una carpeta propia.</p>
+                            <div class="driuk-game-actions"><a class="driuk-download-btn secondary" href="./optimizer/Driuk_Optimizer_Portable_3.0.4.exe" download="Driuk_Optimizer_Portable_3.0.4.exe">⬇ DESCARGAR PORTABLE</a></div>
+                            <div class="driuk-download-meta">Windows x64 · EXE · Portable</div>
+                        </article>
+                    </div>
+                </div>
+                <div class="driuk-download-note"><strong>Cómo abrir los juegos:</strong> descarga el archivo `.html` y ábrelo con Chrome, Edge o Firefox. Si el navegador lo guarda como archivo, búscalo en Descargas y haz doble clic. El progreso se guarda localmente en ese navegador/dispositivo cuando el propio juego lo admite. Los ejecutables son para Windows; descarga únicamente desde esta página oficial y revisa los avisos de seguridad de Windows.</div>
             </section>
 
             <!-- DRIUK PROGRESS HUB: datos guardados localmente en este navegador -->
@@ -2364,84 +2394,6 @@
 })();
 </script>
 
-
-    <!-- Lanzador integrado de juegos: iframe aislado para evitar conflictos con los scripts de la web -->
-    <div id="driuk-game-modal" role="dialog" aria-modal="true" aria-label="Juego de Driuk" aria-hidden="true">
-        <div class="driuk-game-modal-bar">
-            <div class="driuk-game-modal-title" id="driuk-game-modal-title">DRIUK ARCADE</div>
-            <div class="driuk-game-modal-actions">
-                <button type="button" id="driuk-game-fullscreen">⛶ Pantalla completa</button>
-                <button type="button" class="close" id="driuk-game-close">✕ Cerrar juego</button>
-            </div>
-        </div>
-        <iframe id="driuk-game-frame" title="Juego de Driuk" allow="fullscreen" loading="lazy" referrerpolicy="no-referrer"></iframe>
-    </div>
-
-
-<script>
-(() => {
-    'use strict';
-    const modal = document.getElementById('driuk-game-modal');
-    const frame = document.getElementById('driuk-game-frame');
-    const title = document.getElementById('driuk-game-modal-title');
-    const closeButton = document.getElementById('driuk-game-close');
-    const fullscreenButton = document.getElementById('driuk-game-fullscreen');
-    if (!modal || !frame || !closeButton || !fullscreenButton) return;
-
-    const games = {
-        litoral: { title: 'LITORAL 89 — CIUDAD SIN PAUSA', src: './juegos/LITORAL_89.html' },
-        vertice: { title: 'VÉRTICE — EL PULSO DE LAS DOS MAREAS', src: './juegos/VERTICE_El_Pulso_de_las_Dos_Mareas.html' }
-    };
-    let lastFocus = null;
-
-    function closeGame() {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        // Stop the game's animation loop/audio when it is closed.
-        frame.src = 'about:blank';
-        document.body.style.overflow = '';
-        if (document.fullscreenElement && document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
-        }
-        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
-    }
-
-    function openGame(id, trigger) {
-        const game = games[id];
-        if (!game) return;
-        lastFocus = trigger || document.activeElement;
-        title.textContent = game.title;
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        frame.src = game.src;
-        closeButton.focus();
-    }
-
-    document.querySelectorAll('[data-driuk-play]').forEach(button => {
-        button.addEventListener('click', () => openGame(button.dataset.driukPlay, button));
-    });
-    closeButton.addEventListener('click', closeGame);
-    fullscreenButton.addEventListener('click', async () => {
-        try {
-            const target = frame;
-            if (!document.fullscreenElement) await target.requestFullscreen();
-            else await document.exitFullscreen();
-        } catch (_) {
-            title.textContent = title.textContent + ' · Pantalla completa no disponible';
-        }
-    });
-    modal.addEventListener('click', event => { if (event.target === modal) closeGame(); });
-    document.addEventListener('keydown', event => {
-        if (modal.classList.contains('open') && event.key === 'Escape') {
-            // Escape inside a game is handled inside its iframe; Escape on the page closes the launcher.
-            if (event.target === frame) return;
-            closeGame();
-        }
-    });
-    window.addEventListener('pagehide', closeGame);
-})();
-</script>
 
 </body>
 </html>

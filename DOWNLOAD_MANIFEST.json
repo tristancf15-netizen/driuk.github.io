@@ -1,0 +1,28 @@
+{
+  "site": "Driuk Gaming Hub",
+  "mode": "download-only for standalone games and applications",
+  "games": [
+    {
+      "name": "LITORAL 89",
+      "path": "juegos/LITORAL_89.html"
+    },
+    {
+      "name": "VÉRTICE: El Pulso de las Dos Mareas",
+      "path": "juegos/VERTICE_El_Pulso_de_las_Dos_Mareas.html"
+    },
+    {
+      "name": "Último Minuto: El Nueve Improbable",
+      "path": "juegos/Ultimo_Minuto_El_Nueve_Improbable.html"
+    }
+  ],
+  "applications": [
+    {
+      "name": "Driuk Optimizer 3.0.4 installer",
+      "path": "Driuk_Optimizer_3.0.4.exe"
+    },
+    {
+      "name": "Driuk Optimizer 3.0.4 portable",
+      "path": "optimizer/Driuk_Optimizer_Portable_3.0.4.exe"
+    }
+  ]
+}
