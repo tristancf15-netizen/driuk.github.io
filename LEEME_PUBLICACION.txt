@@ -1,0 +1,11 @@
+DRIUK WEB — PUBLICACIÓN CON 2 JUEGOS
+
+Para publicar en GitHub Pages:
+1. Haz una copia de seguridad de tu repositorio actual.
+2. Extrae este ZIP.
+3. Sube index.html, Driuk_Optimizer_3.0.4.exe y las carpetas assets/ y juegos/ a la raíz del repositorio.
+4. Conserva exactamente los nombres y rutas de los archivos.
+5. Haz commit y espera a que GitHub Pages publique la nueva versión.
+
+La sección DRIUK ARCADE de la portada permite lanzar los dos juegos dentro de un modal (iframe) o abrirlos en una pestaña aparte.
+No subas solo index.html: los dos archivos de juegos dentro de juegos/ son necesarios para que el botón JUGAR AHORA funcione.
