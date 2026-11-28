@@ -1,6 +1,6 @@
 {
   "site": "Driuk Gaming Hub",
-  "mode": "download-only for standalone games and applications",
+  "mode": "HTML games can be played online and downloaded; standalone applications are download-only",
   "games": [
     {
       "name": "LITORAL 89",
@@ -13,6 +13,12 @@
     {
       "name": "Último Minuto: El Nueve Improbable",
       "path": "juegos/Ultimo_Minuto_El_Nueve_Improbable.html"
+    },
+    {
+      "name": "NEXUS: FRONTIER — Arena de supervivencia",
+      "path": "juegos/NEXUS_FRONTIER.html",
+      "size_bytes": 63126,
+      "web_version": "1.0"
     }
   ],
   "applications": [
@@ -22,7 +28,8 @@
     },
     {
       "name": "Driuk Optimizer 3.0.4 portable",
-      "path": "optimizer/Driuk_Optimizer_Portable_3.0.4.exe"
+      "path": "optimizer/Driuk_Optimizer_Portable_3.0.4.exe",
+      "note": "Preservar el archivo original del repositorio; no fue adjuntado en esta conversación."
     }
   ]
 }

@@ -1,0 +1,3 @@
+Actualización mínima: reemplaza index.html, añade juegos/NEXUS_FRONTIER.html y actualiza DOWNLOAD_MANIFEST.json. Fusiona con el repositorio, no borres los demás archivos existentes (especialmente assets/, juegos/ y optimizer/).
+
+El contador necesita reglas Firebase de lectura/escritura en publicCounters/downloads/nexus_frontier; si no existen, aparecerá No disponible.

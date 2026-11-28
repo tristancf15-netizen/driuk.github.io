@@ -258,6 +258,7 @@
 .driuk-game-art{height:92px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 75% 30%,#285d64,#0b1821 70%)}
 .driuk-game-card:nth-child(2) .driuk-game-art{background:radial-gradient(circle at 50% 25%,#66563a,#1a2931 68%)}
 .driuk-game-card:nth-child(3) .driuk-game-art{background:radial-gradient(circle at 50% 25%,#425a2e,#101c19 72%)}
+.driuk-game-card:nth-child(4) .driuk-game-art{background:radial-gradient(circle at 55% 25%,#456b9a,#111b2b 72%)}
 .driuk-game-symbol{font-size:2.55rem;filter:drop-shadow(0 5px 16px #0009)}
 .driuk-game-number{position:absolute;left:13px;top:11px;color:#c5f6ef;font:800 .7rem Orbitron,sans-serif;letter-spacing:2px}
 .driuk-game-content{padding:15px;display:flex;flex-direction:column;flex:1}
@@ -414,7 +415,7 @@
             <!-- DRIUK DOWNLOAD CENTER: juegos y aplicaciones externas se descargan al dispositivo -->
             <section id="driuk-games-arcade-hub" class="driuk-games-section">
                 <h2>📥 DRIUK DOWNLOAD CENTER — JUEGOS Y HERRAMIENTAS</h2>
-                <p class="driuk-games-intro">Aquí encontrarás los juegos HTML descargables y las aplicaciones externas de Driuk. Los juegos no se ejecutan dentro de esta página: descarga el archivo y ábrelo desde tu dispositivo.</p>
+                <p class="driuk-games-intro">Aquí encontrarás juegos HTML gratuitos y herramientas de Driuk. En los juegos compatibles puedes entrar directamente desde la web o descargar el archivo HTML para jugar también sin conexión.</p>
 
                 <div class="driuk-download-group">
                     <h3>🎮 JUEGOS HTML DESCARGABLES</h3>
@@ -449,6 +450,20 @@
                                 <div class="driuk-download-meta">Archivo HTML · No requiere instalador</div>
                             </div>
                         </article>
+                        <article class="driuk-game-card">
+                            <div class="driuk-game-art"><span class="driuk-game-number">GAME 04 / ARENA SURVIVAL</span><span class="driuk-game-symbol" aria-hidden="true">⚔️</span></div>
+                            <div class="driuk-game-content">
+                                <h3>NEXUS: FRONTIER</h3>
+                                <p>Entra en una arena de supervivencia con bots, modos de combate, construcción, desafíos de ritmo y carreras arcade. Incluye progreso y ajustes guardados en el navegador.</p>
+                                <div class="driuk-game-tags"><span class="driuk-game-tag">Supervivencia</span><span class="driuk-game-tag">Arena</span><span class="driuk-game-tag">Construcción</span><span class="driuk-game-tag">Carreras</span></div>
+                                <div class="driuk-game-actions">
+                                    <a class="driuk-download-btn secondary" href="./juegos/NEXUS_FRONTIER.html">▶ JUGAR JUEGO</a>
+                                    <a class="driuk-download-btn" href="./juegos/NEXUS_FRONTIER.html" download="NEXUS_FRONTIER.html" onclick="registrarDescargaNexus()">⬇ DESCARGAR JUEGO</a>
+                                </div>
+                                <div class="driuk-download-meta">Versión web 1.0 · 63 KB aprox. · HTML · Gratis · PC, tablet y móvil · Navegador moderno con JavaScript</div>
+                                <div class="driuk-download-meta">Descargas solicitadas: <strong id="nexus-download-count">Cargando…</strong></div>
+                            </div>
+                        </article>
                     </div>
                 </div>
 
@@ -469,7 +484,7 @@
                         </article>
                     </div>
                 </div>
-                <div class="driuk-download-note"><strong>Cómo abrir los juegos:</strong> descarga el archivo `.html` y ábrelo con Chrome, Edge o Firefox. Si el navegador lo guarda como archivo, búscalo en Descargas y haz doble clic. El progreso se guarda localmente en ese navegador/dispositivo cuando el propio juego lo admite. Los ejecutables son para Windows; descarga únicamente desde esta página oficial y revisa los avisos de seguridad de Windows.</div>
+                <div class="driuk-download-note"><strong>Cómo jugar y descargar:</strong> pulsa JUGAR JUEGO para abrir el juego en esta web. Pulsa DESCARGAR JUEGO para guardar el HTML y abrirlo más tarde con un navegador moderno. El progreso de NEXUS: FRONTIER se guarda localmente en el navegador/dispositivo. El contador muestra solicitudes de descarga (clics), no confirma que el archivo terminara de guardarse. Los ejecutables son para Windows; descarga únicamente desde esta página oficial y revisa los avisos de seguridad de Windows.</div>
             </section>
 
             <!-- DRIUK PROGRESS HUB: datos guardados localmente en este navegador -->
@@ -1065,6 +1080,30 @@
         const auth = firebase.auth();
         const db = firebase.database();
         const storage = firebase.storage();
+
+        // Contador global de solicitudes de descarga de NEXUS: FRONTIER.
+        // La lectura/escritura depende de las reglas actuales de Firebase Realtime Database.
+        const nexusDownloadCounterRef = db.ref('publicCounters/downloads/nexus_frontier');
+        const nexusDownloadCounterEl = document.getElementById('nexus-download-count');
+        if (nexusDownloadCounterEl) {
+            nexusDownloadCounterRef.on('value', snapshot => {
+                const value = Number(snapshot.val());
+                nexusDownloadCounterEl.textContent = Number.isFinite(value) && value >= 0
+                    ? Math.floor(value).toLocaleString('es-ES')
+                    : '0';
+            }, error => {
+                console.warn('No se pudo leer el contador de NEXUS: FRONTIER:', error);
+                nexusDownloadCounterEl.textContent = 'No disponible';
+            });
+        }
+        function registrarDescargaNexus() {
+            nexusDownloadCounterRef.transaction(current => {
+                const value = Number(current);
+                return (Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0) + 1;
+            }).catch(error => {
+                console.warn('No se pudo registrar la solicitud de descarga de NEXUS: FRONTIER:', error);
+            });
+        }
 
         // Todo dato recibido de Firebase se trata como contenido no confiable.
         function escapeHTML(value) {
