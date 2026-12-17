@@ -1,0 +1,62 @@
+{
+  "userHandles": {
+    ".read": "auth != null",
+    "$handle": {
+      ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.val() === auth.uid && (!newData.exists() || newData.val() === auth.uid)))"
+    }
+  },
+  "publicProfiles": {
+    ".read": "auth != null",
+    "$uid": {
+      ".write": "auth != null && auth.uid === $uid",
+      ".validate": "newData.child('uid').val() === $uid"
+    }
+  },
+  "friendRequests": {
+    "$recipientUid": {
+      ".read": "auth != null && auth.uid === $recipientUid",
+      "$senderUid": {
+        ".write": "auth != null && ((auth.uid === $senderUid && newData.child('fromUid').val() === auth.uid && newData.child('status').val() === 'pending' && (!data.exists() || data.child('status').val() === 'declined')) || (auth.uid === $recipientUid && data.exists() && data.child('fromUid').val() === $senderUid && data.child('status').val() === 'pending' && (newData.child('status').val() === 'accepted' || newData.child('status').val() === 'declined')))"
+      }
+    }
+  },
+  "friends": {
+    "$uid": {
+      ".read": "auth != null && auth.uid === $uid",
+      "$friendUid": {
+        ".write": "auth != null && ((auth.uid === $uid && root.child('friendRequests').child($uid).child($friendUid).child('status').val() === 'accepted') || (auth.uid === $friendUid && root.child('friendRequests').child($friendUid).child($uid).child('status').val() === 'accepted'))"
+      }
+    }
+  },
+  "friendChats": {
+    "$uidA": {
+      "$uidB": {
+        ".read": "auth != null && (auth.uid === $uidA || auth.uid === $uidB) && root.child('friends').child($uidA).child($uidB).exists() && root.child('friends').child($uidB).child($uidA).exists()",
+        "members": {
+          ".write": "auth != null && (auth.uid === $uidA || auth.uid === $uidB) && root.child('friends').child($uidA).child($uidB).exists() && root.child('friends').child($uidB).child($uidA).exists()"
+        },
+        "messages": {
+          "$messageId": {
+            ".write": "auth != null && (auth.uid === $uidA || auth.uid === $uidB) && root.child('friends').child($uidA).child($uidB).exists() && root.child('friends').child($uidB).child($uidA).exists() && newData.child('uid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length <= 600",
+            ".validate": "newData.hasChildren(['uid','authorName','text','timestamp']) && newData.child('timestamp').isNumber()"
+          }
+        }
+      }
+    }
+  },
+  "calls": {
+    "$callId": {
+      ".read": "auth != null && (data.child('callerUid').val() === auth.uid || data.child('calleeUid').val() === auth.uid)",
+      ".write": "auth != null && ((!data.exists() && newData.child('callerUid').val() === auth.uid && root.child('friends').child(auth.uid).child(newData.child('calleeUid').val()).exists()) || data.child('callerUid').val() === auth.uid || data.child('calleeUid').val() === auth.uid)",
+      ".validate": "newData.hasChildren(['callerUid','calleeUid','status','createdAt']) && (!data.exists() || (newData.child('callerUid').val() === data.child('callerUid').val() && newData.child('calleeUid').val() === data.child('calleeUid').val()))"
+    }
+  },
+  "callInvites": {
+    "$calleeUid": {
+      "$callId": {
+        ".read": "auth != null && auth.uid === $calleeUid",
+        ".write": "auth != null && (auth.uid === $calleeUid || data.child('callerUid').val() === auth.uid || (newData.child('callerUid').val() === auth.uid && root.child('friends').child(auth.uid).child($calleeUid).exists()))"
+      }
+    }
+  }
+}
