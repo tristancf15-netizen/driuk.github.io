@@ -1,0 +1,23 @@
+DRIUK GAMING HUB 5.5 — INFINITY EVOLUTION
+
+NOVEDADES
+- Driuk OS: ventanas ajustables, Workspaces, Focus y Command Palette (Ctrl+K).
+- Launcher 3.0: Driuk Backlog con estados y exportación.
+- Shared Play: sesiones locales con códigos e invitaciones copiables.
+- Infinity City: distritos 2D visitables.
+- Game Studio 3.0: escenas 12x8 y exportación de proyecto JSON.
+- Replay Studio 2.0: marcar segmentos, capturar fotogramas PNG y exportar EDL.
+- Arcade Network 2.0: seis prototipos adicionales.
+- Diez prototipos nuevos: Station, Park, Colony, Motorsport, Relics, Academy Game, Rescue, Creatures, Logistics y Dance.
+- Party 2.0, Pet, Career Lab, Music Studio, Smart Discovery, Tools 4.0, Optimizer Companion, Time Capsule, Showcase y Security Center.
+- Copias V5.5 con importación compatible de backup V5.
+- Service Worker y caché PWA versionados para 5.5.
+
+LIMITACIONES DECLARADAS
+- Las salas no sincronizan partidas entre navegadores; requieren backend.
+- Cloud es exportación/importación local, no sincronización remota.
+- Replay Studio exporta EDL y fotogramas; no produce vídeo final recortado.
+- Game Studio crea escenas JSON, no juegos compilados.
+- Music Studio es un secuenciador de tonos de prueba, no una DAW.
+- Driuk AI local usa plantillas; no es IA generativa conectada.
+- Torneos y rankings locales no son resultados oficiales verificados.

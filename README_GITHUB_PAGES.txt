@@ -1,45 +1,61 @@
-DRIUK GAMING HUB 5.0 — INFINITY OS
+DRIUK GAMING HUB 5.5 — INFINITY EVOLUTION
 PUBLICACIÓN EN GITHUB PAGES
 
-1. Descomprime Driuk_Gaming_Hub_5.0_GitHub_Pages.zip.
-2. Sube TODO el contenido directamente a la raíz del repositorio de GitHub Pages.
-3. Comprueba que index.html está en la raíz y conserva assets/, optimizer/, manifest.webmanifest y service-worker.js.
-4. Publica GitHub Pages y abre la web mediante HTTPS.
-5. Para el escritorio web, pulsa “Driuk OS 5.0” en la barra superior.
+1. Haz una copia de tu repositorio V5 antes de actualizar.
+2. Descomprime Driuk_Gaming_Hub_5.5_GitHub_Pages.zip.
+3. Sube TODO el contenido directamente a la raíz del repositorio de GitHub Pages.
+4. Comprueba que index.html está en la raíz y conserva assets/, optimizer/, manifest.webmanifest y service-worker.js.
+5. Publica GitHub Pages y abre la web mediante HTTPS.
+6. Pulsa “Driuk OS 5.5” para abrir el escritorio. Ctrl+K abre la Command Palette.
 
-CONTENIDO
-- Se conserva el contenido de V4, con los juegos originales y los ocho prototipos V4 codificados dentro de index.html.
-- Driuk OS 5.0: escritorio web con ventanas, Inicio, barra de tareas, accesos y más de 40 aplicaciones.
-- Launcher y Nexus: biblioteca, búsqueda, colecciones, favoritos y progreso consultado desde el puente local V4.
-- Arcade Network: 30 títulos catalogados; algunos tienen prototipos jugables pequeños, el resto son fichas en diseño.
-- Diez prototipos de juegos nuevos: Ocean, Rail, Flight, Court, Restaurant, Farm, Robots, Summit, Cards y Deep.
-- Multiplayer Room Planner, Driuk Replay (organización local de clips), Game Studio 2.0 (mapas 10x8), Workshop, World, NPC y AI mediante plantillas locales.
-- Arena, Career Journal, Creator Hub 3.0, Tools 3.0, Optimizer Center, Academy 2.0, News/Radar, Marketplace, Clubs, Music, Live, Quests, Timeline, Smart Match, Data Lab, Cloud backup, Labs, API docs, Status, Privacy, Admin diagnostics, Wrapped, Automations, Calendar, Notes, Search, Festival, Accessibility y Soundboard.
+NOVEDADES 5.5
+- Driuk OS Evolution: ajuste de ventanas a izquierda/derecha y cuadrantes, comando Ctrl+K, Focus y Workspaces guardables.
+- Launcher 3.0 / Backlog: lista Por jugar, Jugando, Pausado, Completado y Abandonado, con exportación CSV.
+- Shared Play: crea sesiones e invitaciones/códigos compartibles; es un organizador, no una partida sincronizada en tiempo real.
+- Infinity City: mapa 2D por distritos con visitas e hitos locales.
+- Game Studio 3.0: escenas 12x8, capas sencillas y exportación JSON.
+- Replay Studio 2.0: vídeo local, marcas de entrada/salida, captura PNG de fotogramas y exportación EDL JSON; no renderiza todavía un vídeo recortado.
+- Arcade Network 2.0: nuevos prototipos jugables de Cuatro en línea, Piedra-papel-tijera, Simon, Click Challenge, Número secreto y Balance.
+- 10 prototipos adicionales: Station, Park, Colony, Motorsport, Relics, Academy Game, Rescue, Creatures, Logistics y Dance.
+- Driuk Party 2.0: noches de juegos y marcador local.
+- Driuk Pet: mascota virtual cosmética con cuidados locales.
+- Career Lab: temporadas y generaciones de futbolistas ficticios generadas localmente.
+- Music Studio: secuencias de tonos originales con Web Audio.
+- Smart Discovery: recomendaciones locales explicables.
+- Tools 4.0: cálculos de bitrate/almacenamiento, display y análisis básico de CSV importados.
+- Optimizer Companion: importar informes JSON exportados por el Optimizer.
+- Time Capsule, Showcase y Security Center.
+- Copias Cloud V5.5 compatibles con importación de copias V5 anteriores.
+
+JUEGOS
+- Se conservan los juegos integrados en index.html de V5 y los prototipos anteriores.
+- Los diez prototipos adicionales se incluyen dentro de index.html, no necesitan HTML externos.
+- Los minijuegos de Arcade marcados como prototipo jugable tienen controles funcionales pequeños; las fichas en diseño siguen identificadas como no jugables.
 - Driuk Optimizer instalador y portable siguen como descargas Windows separadas.
 
 QUÉ FUNCIONA LOCALMENTE
-- Driuk OS, gestión de ventanas, Launcher, colecciones, favoritos, prototipos, Arcade jugable marcado, mapas JSON, fichas Workshop, salas de organización, torneos/equipos locales, clips como marcas de tiempo, agenda, notas, cursos, clubs, misiones, cronología, Smart Match local, generadores, métricas calculadas y exportaciones.
-- Datos V5 en localStorage del navegador; exporta desde Driuk Cloud para hacer una copia.
-- Los juegos V4 conservan su guardado según el funcionamiento de cada juego.
+- OS, ventanas, snap, command palette, Focus y Workspaces.
+- Backlog, escenas de mapas, Replay EDL/captura local, mascota, carrera simulada, secuencias de audio y minijuegos.
+- Preferencias y progreso V5.5 en localStorage. Exporta una copia desde Driuk Cloud.
+- Las partidas V4/V5 conservan sus propios sistemas de guardado.
 
 QUÉ NECESITA BACKEND / INTEGRACIÓN
-- Multiplayer real entre navegadores y salas/voz grupales: señalización, servidor de sesiones, TURN/SFU y reglas seguras. Las salas V5 son un organizador local, no una partida en red.
-- Cloud multi-dispositivo: almacenamiento remoto autenticado y gestión de conflictos. Driuk Cloud V5 exporta/importa archivos, no es nube remota.
-- Social compartido, clubes públicos, Workshop público, Marketplace multiusuario, torneos oficiales y rankings verificables: backend, reglas, moderación, auditoría y validación de resultados.
-- Driuk AI real: backend/Cloud Function con clave API privada. El módulo AI 5.0 genera plantillas localmente.
-- News automática: feed editorial o API autorizada; Radar V5 es manual/local.
-- Administración real: roles comprobados en backend; Admin V5 solo diagnostica el navegador.
-- Live: enlaces a plataformas externas, no retransmisión propia.
-- Replay: previsualiza vídeo local y guarda marcas temporales, no exporta vídeo recortado.
-- Game Studio: editor 2D de mapas por casillas; no compila un videojuego completo todavía.
+- Multiplayer real, Shared Play, salas y voz grupales: señalización/backend, TURN/SFU y reglas estrictas. Los códigos de invitación 5.5 solo comparten los detalles locales de sesión.
+- Cloud multi-dispositivo: almacenamiento remoto autenticado y gestión de conflictos. Driuk Cloud exporta/importa copias, no es nube remota.
+- Social compartido, clubes públicos, Workshop público, Marketplace multiusuario, torneos oficiales y rankings verificables: backend, moderación, auditoría y validación de resultados.
+- IA generativa: backend/Cloud Function con clave privada; los generadores locales no llaman a un modelo.
+- News automática: feed editorial o API autorizada; Radar es local/manual.
+- Admin real: permisos comprobados en backend; Admin/ Security Center son diagnósticos locales.
+- Replay: el PNG de fotograma y el EDL funcionan localmente; no hay render MP4 final.
+- Game Studio: editor de escenas por casillas; no compila un juego completo.
+- Driuk Music Studio genera tonos originales; no es una DAW completa.
 
-PRIVACIDAD Y SEGURIDAD
+SEGURIDAD Y PRIVACIDAD
 - No introduzcas claves privadas en index.html.
-- No reemplaces las reglas Firebase actuales con reglas abiertas. Fusiona solo reglas revisadas y necesarias.
-- Los estados locales no son visibles para otros usuarios.
-- El panel Admin no otorga permisos ni accede a otros perfiles.
-- El audio/video que eliges en Replay y Music se procesa localmente en el navegador; no se sube a Driuk.
+- No reemplaces las reglas Firebase actuales con reglas abiertas. Fusiona solo reglas revisadas.
+- Los datos de V5.5 viven en el navegador y no son visibles para otros usuarios.
+- No uses puntuaciones locales como rankings oficiales.
+- El administrador local no tiene privilegios remotos.
 
 PWA Y OFFLINE
-- La PWA cachea el shell de la web y los recursos propios same-origin. Firebase, vídeo remoto, YouTube, llamadas y otras integraciones necesitan internet.
-- Al actualizar versión, el nuevo Service Worker reemplazará la caché anterior.
+- El Service Worker V5.5 invalida la caché V5 anterior y cachea el shell same-origin. Firebase, YouTube, llamadas y servicios remotos requieren conexión.

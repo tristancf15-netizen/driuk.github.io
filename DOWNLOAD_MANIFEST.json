@@ -1,46 +1,13 @@
 {
-  "site": "Driuk Gaming Hub 5.0 — Infinity OS",
-  "version": "5.0",
-  "deployment": "GitHub Pages static site",
-  "games_embedded_in_index_html": true,
-  "game_html_files_required": false,
-  "games": [
-    "LITORAL 89",
-    "VÉRTICE: El Pulso de las Dos Mareas",
-    "Último Minuto: El Nueve Improbable",
-    "Driuk Racing",
-    "Driuk Aim Challenge",
-    "Driuk Football",
-    "Driuk Survival",
-    "Driuk Tactics",
-    "Driuk Galaxy",
-    "Driuk City",
-    "Driuk Kingdoms",
-    "Driuk Mystery",
-    "Driuk Runner",
-    "Driuk Basketball",
-    "Driuk Detective",
-    "Driuk Party Games",
-    "Driuk Ocean",
-    "Driuk Rail",
-    "Driuk Flight",
-    "Driuk Court",
-    "Driuk Restaurant",
-    "Driuk Farm",
-    "Driuk Robots",
-    "Driuk Summit",
-    "Driuk Cards",
-    "Driuk Deep"
-  ],
-  "applications": [
-    {
-      "name": "Driuk Optimizer 3.0.4 installer",
-      "path": "Driuk_Optimizer_3.0.4.exe"
-    },
-    {
-      "name": "Driuk Optimizer 3.0.4 portable",
-      "path": "optimizer/Driuk_Optimizer_Portable_3.0.4.exe"
-    }
-  ],
-  "notes": "16 games base V4 + 10 new prototypes. Arcade Network adds a catalog of 30 mini-game concepts; only those marked playable in the app have local playable prototypes. V5 app state is localStorage."
+  "product": "Driuk Gaming Hub",
+  "version": "5.5",
+  "codename": "Infinity Evolution",
+  "entry": "index.html",
+  "hosting": "GitHub Pages",
+  "games_embedded_in": "index.html",
+  "optimizer": {
+    "installer": "Driuk_Optimizer_3.0.4.exe",
+    "portable": "optimizer/Driuk_Optimizer_Portable_3.0.4.exe"
+  },
+  "notes": "Juegos integrados; algunas funciones sociales, nube y salas requieren backend. Consulta README_GITHUB_PAGES.txt."
 }

@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 5.0 — Infinity OS",
-  "short_name": "Driuk Infinity",
-  "description": "Plataforma gaming Driuk: juegos, OS web, comunidad, herramientas y creación.",
+  "name": "Driuk Gaming Hub 5.5 — Infinity Evolution",
+  "short_name": "Driuk Infinity 5.5",
+  "description": "Driuk Gaming Hub 5.5: escritorio OS, juegos, creación, comunidad y herramientas.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
