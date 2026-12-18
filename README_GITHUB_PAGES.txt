@@ -1,34 +1,42 @@
-# Driuk Gaming Hub 3.0 — GitHub Pages
+# Driuk Gaming Hub 4.0 — GitHub Pages
 
 ## Publicación
 1. Descomprime este ZIP.
-2. Sube el contenido de esta carpeta a la raíz del repositorio de GitHub Pages; `index.html` debe quedar en la raíz.
-3. Mantén `assets/`, `optimizer/`, `manifest.webmanifest` y `service-worker.js`.
-4. Activa GitHub Pages y abre la dirección HTTPS.
+2. Sube todo el contenido a la raíz del repositorio de GitHub Pages. `index.html` debe quedar en la raíz.
+3. Conserva `assets/`, `optimizer/`, `manifest.webmanifest` y `service-worker.js`.
+4. Activa GitHub Pages y abre la web mediante HTTPS.
 
-## Incluido
-- `index.html`: portal completo y los tres juegos originales incrustados más cinco minijuegos nuevos (Racing, Aim Challenge, Football, Survival y Tactics) definidos dentro del propio código. No se suben archivos HTML de juegos por separado.
-- `assets/camara.webp` e iconos PWA SVG/PNG.
-- PWA instalable y caché offline de la interfaz y recursos estáticos.
-- Driuk Universe: XP, monedas, niveles, misiones, logros, cosméticos, favoritos, notificaciones y copias de seguridad locales.
-- Competitive: creación local de torneos/equipos y estadísticas personales. Los datos no son rankings globales.
-- Creator Hub: lista local de clips destacados y acceso al Creator Studio/feed existente.
-- Tools Lab: latencia HTTP del propio sitio, Crosshair Lab, PC Setup y accesos al FPS Tracker, conversor de sensibilidad y checklist.
-- Driuk Optimizer instalador y portable como descargas independientes de Windows. No están incrustados ni modificados.
+## Qué incluye
+- La web previa V3 se conserva, con sus secciones, herramientas, minijuegos y los tres juegos originales integrados en `index.html`.
+- Driuk Infinity V4 incorpora pantallas para Launcher, Social 2.0, Voice/Party, Universe, Competitive, Game Studio, Workshop, Creator Hub, AI, Tools, Events/Festival, News/Radar, Marketplace, Clubs, Academy, TV/Replay, Plaza/World Map, Museum, Hall of Fame, Wrapped y diagnóstico Admin.
+- Ocho prototipos nuevos jugables están definidos dentro del propio `index.html`: Driuk Galaxy, City, Kingdoms, Mystery, Runner, Basketball, Detective y Party Games. No hay HTML de juegos externo.
+- El editor de mapas guarda proyectos JSON localmente y permite exportarlos. Workshop guarda fichas locales de proyectos.
+- Herramientas locales: eDPI, relación de aspecto, prueba de reacción, registro manual de latencia, notas de configuración y comparación descriptiva de hardware.
+- Tienda cosmética utiliza las monedas del Universe V3 y mantiene las compras en el navegador.
+- PWA, iconos, manifest, service worker y recursos del sitio.
+- Driuk Optimizer instalador y portable siguen como descargas Windows independientes; no están incrustados en la web.
 
-## Qué necesita Firebase
-- El registro/inicio de sesión, solicitudes, lista de amigos, chat privado y llamadas de audio individuales dependen de la configuración de Firebase ya existente.
-- Fusiona `FIREBASE_RULES_FRAGMENT.json` (amigos/chat/llamadas de la versión anterior) y `FIREBASE_RULES_FRAGMENT_V3.json` (presencia de amigos) dentro de las reglas actuales. No reemplaces todas las reglas: conserva las ramas que use el resto de la web.
-- Autoriza el dominio exacto de GitHub Pages en Firebase Authentication.
-- Para llamadas entre redes restrictivas puede hacer falta TURN; credenciales permanentes no deben publicarse en GitHub.
+## Qué funciona localmente
+Biblioteca/favoritos de Launcher, perfil extendido local, muro local, salas de organización (sin audio grupal), Party planner, proyectos de mapas, fichas narrativas, Workshop local, clips, plantillas de asistente/creador, herramientas, torneos/equipos locales, eventos, notas de noticias, clubes locales, progreso de Academy, biblioteca de vídeos YouTube, resumen Wrapped y exportación/importación V4.
 
-## Límites deliberados de esta edición
-- XP, monedas, logros, favoritos, eventos, encuestas, equipos y torneos se guardan localmente en este navegador. No se anuncian como sincronizados ni globales.
-- La presencia usa la rama `presence` solo si fusionas las reglas y la conexión Firebase funciona. El estado Invisible se publica como desconectado para amigos que consulten esa rama, pero no oculta otras actividades de la cuenta.
-- Esta edición mantiene llamadas individuales de audio. Las salas de voz grupales, llamadas multiusuario, mensajes grupales, archivos adjuntos, moderación/denuncias centralizadas y rankings/torneos globales requieren una capa backend y reglas específicas adicionales; no se simulan como si ya fueran servicios online.
-- El test de latencia de Tools Lab mide la respuesta HTTP del propio dominio. No mide ping ICMP ni ping del servidor de un videojuego.
-- El navegador no puede modificar Windows, drivers, FPS reales ni ajustes del sistema. Para ello se mantiene Driuk Optimizer como aplicación independiente.
-- La caché offline no permite usar Firebase, llamadas ni contenidos remotos sin conexión.
+## Qué necesita backend o integración adicional
+- Datos compartidos entre cuentas (perfil extendido, seguidores, muro, grupos, clubs, workshop, cursos y eventos globales).
+- Llamadas grupales y salas de voz persistentes: SFU/señalización de grupo, TURN, permisos y reglas específicas. La llamada individual V3 sigue usando Firebase/WebRTC.
+- Rankings globales, torneos oficiales, resultados verificables y recompensas compartidas.
+- Driuk AI real: backend/Cloud Function que proteja la clave API. El generador V4 actual funciona localmente con plantillas y no llama a un modelo.
+- Noticias automáticas: fuente editorial/API o feed controlado; Driuk News actual permite organizar entradas manuales locales.
+- Moderación centralizada, bloqueo/denuncia entre usuarios, consola Admin, roles, analítica global y estadísticas compartidas: backend con autorización, por ejemplo Firebase custom claims + Cloud Functions. El panel Admin incluido es solo diagnóstico del navegador y no concede privilegios.
+- Marketplace de intercambios/regalos multiusuario: backend transaccional y prevención de duplicaciones. La tienda presente solo desbloquea cosméticos locales.
+- Directos y vídeo: se muestran mediante enlaces o reproductores oficiales compatibles; no se aloja ni retransmite vídeo.
 
-## Datos y privacidad
-Los módulos personales se guardan en `localStorage`. Usa el botón Exportar datos para crear una copia de seguridad antes de borrar los datos del navegador o cambiar de dispositivo. El chat privado existente se almacena en Firebase y no es cifrado de extremo a extremo.
+## Firebase
+La versión conserva la configuración y los flujos existentes V3 para autenticación, amigos, chat privado, llamada individual y presencia, siempre que hayas aplicado las reglas indicadas en `FIREBASE_SETUP.md`. No sustituyas todas tus reglas actuales por fragmentos. Para los módulos nuevos no se añaden permisos amplios a RTDB.
+
+## Datos y limitaciones
+- Los datos de Infinity V4 se guardan en `localStorage` del navegador actual. No se sincronizan con otros dispositivos. Usa Exportar V4 para guardar una copia.
+- La puntuación y los logros locales no son clasificaciones verificadas.
+- Los ocho títulos nuevos son prototipos jugables pequeños, no juegos comerciales completos.
+- El editor Studio crea mapas de casillas y fichas narrativas; no exporta todavía juegos completos.
+- El test de reacción mide el navegador y puede variar por hardware, pantalla y navegador.
+- La latencia manual no es un ping de servidor. El navegador no puede medir FPS de otros juegos ni cambiar drivers o ajustes de Windows.
+- El modo offline depende de la caché PWA; Firebase, llamadas, YouTube y contenidos remotos necesitan conexión.

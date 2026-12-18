@@ -1,5 +1,5 @@
 {
-  "site": "Driuk Gaming Hub 3.0",
+  "site": "Driuk Gaming Hub 4.0 — Driuk Infinity",
   "platform": "GitHub Pages static site",
   "entrypoint": "index.html",
   "embedded_games": [
@@ -34,7 +34,61 @@
     {
       "name": "Driuk Tactics",
       "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Galaxy prototype",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk City prototype",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Kingdoms prototype",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Mystery prototype",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Runner prototype",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Basketball prototype",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Detective prototype",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Party Games prototype",
+      "embedded_in": "index.html"
     }
+  ],
+  "modules": [
+    "Launcher 2.0",
+    "Social 2.0 local extensions",
+    "Voice / Party planning",
+    "Universe 2.0 store + inventory bridge",
+    "Competitive local tournaments and teams",
+    "Game Studio tilemap editor",
+    "Workshop local project cards",
+    "Creator Hub local highlights",
+    "AI local templates",
+    "Tools Lab",
+    "Events and Festival local planner",
+    "News and Radar local editorial entries",
+    "Marketplace local cosmetics",
+    "Clubs local communities",
+    "Academy local progress",
+    "TV YouTube library",
+    "Plaza and World Map",
+    "Museum and Hall of Fame",
+    "Wrapped",
+    "Admin local health diagnostics"
   ],
   "applications": [
     {
@@ -50,34 +104,17 @@
     "manifest": "manifest.webmanifest",
     "service_worker": "service-worker.js"
   },
-  "local_modules": [
-    "Driuk Universe progression",
-    "XP / coins / levels / achievements",
-    "daily missions",
-    "favorites / notifications",
-    "local teams and tournaments",
-    "Creator highlights",
-    "FPS record and PC setup",
-    "Crosshair Lab",
-    "events and local polls",
-    "local backup export/import"
-  ],
-  "firebase_modules": [
-    "existing authentication",
-    "friend requests",
-    "one-to-one friend chat",
-    "one-to-one audio calls",
-    "optional presence after rule merge"
-  ],
-  "external_configuration": [
-    "merge Firebase friend/chat/call and presence rules fragments into existing RTDB rules",
-    "authorize GitHub Pages domain in Firebase Authentication",
-    "optional TURN provider for restrictive networks"
-  ],
-  "not_available_as_global_online_services": [
-    "group voice rooms",
-    "global leaderboards and tournament sync",
-    "group chat",
-    "centralized report/moderation backend"
+  "persistence": {
+    "v3": "localStorage + existing Firebase modules",
+    "v4": "localStorage; no cross-device sync"
+  },
+  "requires_backend": [
+    "group voice / persistent voice rooms",
+    "global leaderboards and trusted tournament results",
+    "shared clubs/posts/workshop/events",
+    "real AI API proxy",
+    "admin moderation and custom claims",
+    "global marketplace transactions",
+    "news provider / CMS"
   ]
 }

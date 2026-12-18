@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub",
+  "name": "Driuk Gaming Hub 4.0",
   "short_name": "Driuk Hub",
-  "description": "Juegos, comunidad, competición, contenido y herramientas gaming.",
+  "description": "Juegos, comunidad, creación y herramientas gaming.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

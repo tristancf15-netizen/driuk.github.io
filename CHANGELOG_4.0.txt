@@ -1,0 +1,10 @@
+DRIUK GAMING HUB 4.0 — DRIUK INFINITY
+
+- Conserva las secciones y juegos integrados de V3.
+- Añade ocho prototipos originales jugables dentro de index.html.
+- Añade pantallas Launcher, Social, Voice/Party, Universe, Competitive, Studio, Workshop, Creator, AI, Tools, Events, News, Marketplace, Clubs, Academy, TV, Plaza, Wrapped y diagnóstico Admin.
+- Añade editor de mapas 12x8 y exportación JSON.
+- Añade utilidades eDPI, relación de aspecto, reacción y registros manuales.
+- Añade tienda cosmética que usa el saldo local de Universe V3.
+- Actualiza PWA y documentación de publicación/backend.
+- Los servicios globales que requieren backend están señalados como pendientes.
