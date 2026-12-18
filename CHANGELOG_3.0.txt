@@ -1,0 +1,19 @@
+DRIUK GAMING HUB 3.0
+
+- Nuevo dashboard personalizado con buscador del catálogo y acceso a continuar jugando.
+- PLAY: tres juegos originales siguen integrados dentro de index.html y se añaden cinco minijuegos propios: Racing, Aim Challenge, Football, Survival y Tactics.
+- SOCIAL: panel de acceso a amigos, chat global, mensajes privados y llamadas de audio individuales. Presencia opcional mediante Firebase.
+- UNIVERSE: XP, monedas, niveles, misiones diarias, logros, cosméticos, favoritos y notificaciones.
+- COMPETITIVE: torneos, equipos y métricas personales almacenadas localmente.
+- CREATOR: destacados guardados localmente y accesos al canal / Creator Studio ya existente.
+- TOOLS: medición HTTP del dominio, Crosshair Lab, PC Setup y accesos a herramientas previas.
+- EVENTS: eventos personales, encuesta local y desafío de progreso local.
+- Settings: temas, preferencias, exportación/importación y restablecimiento de datos.
+- PWA: manifest, iconos, service worker y caché de interfaz para modo offline parcial.
+- Los instaladores del Driuk Optimizer permanecen como descargas independientes de Windows.
+
+LÍMITES CONOCIDOS
+- Progreso, torneos, equipos, eventos, encuestas y clips destacados son locales a este navegador.
+- Las llamadas de grupo, salas de voz persistentes, chat grupal, moderación global y rankings sincronizados requieren backend adicional.
+- Web Latency Check mide una petición HTTP al dominio del sitio, no el ping de un servidor de juego.
+- La PWA puede abrir la interfaz en caché, pero Firebase y las llamadas necesitan conexión.

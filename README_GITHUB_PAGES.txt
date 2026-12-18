@@ -1,43 +1,34 @@
-# Driuk Gaming Hub — edición preparada para GitHub Pages
+# Driuk Gaming Hub 3.0 — GitHub Pages
 
-## Qué incluye
-
-- `index.html`: página principal completa. Los tres juegos están incrustados dentro del propio código HTML como datos integrados y se abren en paneles internos:
-  - LITORAL 89
-  - VÉRTICE: El Pulso de las Dos Mareas
-  - Último Minuto: El Nueve Improbable
-- `assets/camara.webp`: imagen usada por la página.
-- `Driuk_Optimizer_3.0.4.exe`: descarga del instalador de Driuk Optimizer.
-- `optimizer/Driuk_Optimizer_Portable_3.0.4.exe`: descarga de la versión portable.
-- `FIREBASE_SETUP.md` y `FIREBASE_RULES_FRAGMENT.json`: instrucciones y fragmento de reglas para habilitar amigos, chat privado y llamadas.
-
-## Juegos integrados
-
-Los tres juegos se ejecutan dentro de la web. No hay carpeta `juegos/`, archivos HTML de juego separados ni botones para descargar esos juegos. Cerrar el panel del juego vacía el `iframe` y detiene su ejecución; los guardados locales del juego se mantienen en el navegador cuando el propio juego los utiliza.
-
-**Último Minuto** es el único de los tres juegos al que se le ha añadido la historia aleatoria y la carrera infinita: cada temporada genera un arco narrativo diferente, aparecen acontecimientos aleatorios y la carrera puede continuar con nuevas temporadas conservando la plantilla, estadísticas e historial de carrera.
-
-El minijuego de **Baloncesto Triples** ahora muestra un lanzamiento con trayectoria hasta el aro. Solo suma tres puntos cuando el balón llega a la zona de enceste; los lanzamientos que no entran se registran como fallo.
-
-## Publicación en GitHub Pages
-
+## Publicación
 1. Descomprime este ZIP.
-2. Sube **el contenido de esta carpeta** a la raíz del repositorio de GitHub Pages. `index.html` debe quedar en la raíz, no dentro de una carpeta adicional.
-3. Conserva la carpeta `assets/`, la carpeta `optimizer/` y los dos ejecutables en sus rutas y nombres.
-4. En GitHub, abre **Settings → Pages** y selecciona la rama y la carpeta raíz que utilices para publicar.
-5. Abre el sitio HTTPS publicado y prueba las tarjetas de los tres juegos.
+2. Sube el contenido de esta carpeta a la raíz del repositorio de GitHub Pages; `index.html` debe quedar en la raíz.
+3. Mantén `assets/`, `optimizer/`, `manifest.webmanifest` y `service-worker.js`.
+4. Activa GitHub Pages y abre la dirección HTTPS.
 
-No subas los juegos como archivos adicionales: ya están dentro de `index.html`. El Optimizer no está incrustado ni modificado; mantiene sus dos descargas independientes.
+## Incluido
+- `index.html`: portal completo y los tres juegos originales incrustados más cinco minijuegos nuevos (Racing, Aim Challenge, Football, Survival y Tactics) definidos dentro del propio código. No se suben archivos HTML de juegos por separado.
+- `assets/camara.webp` e iconos PWA SVG/PNG.
+- PWA instalable y caché offline de la interfaz y recursos estáticos.
+- Driuk Universe: XP, monedas, niveles, misiones, logros, cosméticos, favoritos, notificaciones y copias de seguridad locales.
+- Competitive: creación local de torneos/equipos y estadísticas personales. Los datos no son rankings globales.
+- Creator Hub: lista local de clips destacados y acceso al Creator Studio/feed existente.
+- Tools Lab: latencia HTTP del propio sitio, Crosshair Lab, PC Setup y accesos al FPS Tracker, conversor de sensibilidad y checklist.
+- Driuk Optimizer instalador y portable como descargas independientes de Windows. No están incrustados ni modificados.
 
-## Amigos, mensajes y llamadas
+## Qué necesita Firebase
+- El registro/inicio de sesión, solicitudes, lista de amigos, chat privado y llamadas de audio individuales dependen de la configuración de Firebase ya existente.
+- Fusiona `FIREBASE_RULES_FRAGMENT.json` (amigos/chat/llamadas de la versión anterior) y `FIREBASE_RULES_FRAGMENT_V3.json` (presencia de amigos) dentro de las reglas actuales. No reemplaces todas las reglas: conserva las ramas que use el resto de la web.
+- Autoriza el dominio exacto de GitHub Pages en Firebase Authentication.
+- Para llamadas entre redes restrictivas puede hacer falta TURN; credenciales permanentes no deben publicarse en GitHub.
 
-La interfaz y el código cliente están incluidos. Para que las funciones funcionen entre cuentas, debes fusionar el fragmento de reglas de Firebase con las reglas actuales y autorizar el dominio de GitHub Pages en Firebase Authentication. Sigue `FIREBASE_SETUP.md` antes de probarlas.
+## Límites deliberados de esta edición
+- XP, monedas, logros, favoritos, eventos, encuestas, equipos y torneos se guardan localmente en este navegador. No se anuncian como sincronizados ni globales.
+- La presencia usa la rama `presence` solo si fusionas las reglas y la conexión Firebase funciona. El estado Invisible se publica como desconectado para amigos que consulten esa rama, pero no oculta otras actividades de la cuenta.
+- Esta edición mantiene llamadas individuales de audio. Las salas de voz grupales, llamadas multiusuario, mensajes grupales, archivos adjuntos, moderación/denuncias centralizadas y rankings/torneos globales requieren una capa backend y reglas específicas adicionales; no se simulan como si ya fueran servicios online.
+- El test de latencia de Tools Lab mide la respuesta HTTP del propio dominio. No mide ping ICMP ni ping del servidor de un videojuego.
+- El navegador no puede modificar Windows, drivers, FPS reales ni ajustes del sistema. Para ello se mantiene Driuk Optimizer como aplicación independiente.
+- La caché offline no permite usar Firebase, llamadas ni contenidos remotos sin conexión.
 
-Las llamadas son de audio, con micrófono seleccionable, silencio/desilencio y opción de colgar. El navegador pedirá permiso para usar el micrófono. La web no graba ni guarda el audio. Los mensajes privados se guardan en Firebase; las reglas limitan su lectura a los dos participantes, pero no es cifrado de extremo a extremo y el administrador del proyecto puede acceder a la base de datos. Algunas redes necesitan un servicio TURN para establecer la conexión; la web incluye STUN como primera opción.
-
-## Importante
-
-- No se ha modificado el contenido de los ejecutables del Optimizer.
-- No se han incluido archivos de juego externos.
-- No se han sustituido tus reglas existentes de Firebase: el fragmento se entrega separado para fusionarlo de forma segura.
-- Los datos de mensajes y solicitudes pasan por tu Firebase. Comprueba las reglas y la configuración antes de anunciar la función como disponible para todos.
+## Datos y privacidad
+Los módulos personales se guardan en `localStorage`. Usa el botón Exportar datos para crear una copia de seguridad antes de borrar los datos del navegador o cambiar de dispositivo. El chat privado existente se almacena en Firebase y no es cifrado de extremo a extremo.

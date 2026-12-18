@@ -1,26 +1,39 @@
 {
-  "site": "Driuk Gaming Hub",
-  "entry": "index.html",
-  "mode": "embedded-games; optimizer-downloads",
+  "site": "Driuk Gaming Hub 3.0",
+  "platform": "GitHub Pages static site",
+  "entrypoint": "index.html",
   "embedded_games": [
     {
       "name": "LITORAL 89",
-      "embedded_in": "index.html",
-      "launch": "internal iframe srcdoc"
+      "embedded_in": "index.html"
     },
     {
       "name": "VÉRTICE: El Pulso de las Dos Mareas",
-      "embedded_in": "index.html",
-      "launch": "internal iframe srcdoc"
+      "embedded_in": "index.html"
     },
     {
       "name": "Último Minuto: El Nueve Improbable",
-      "embedded_in": "index.html",
-      "launch": "internal iframe srcdoc",
-      "features": [
-        "random story per season",
-        "infinite career"
-      ]
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Racing",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Aim Challenge",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Football",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Survival",
+      "embedded_in": "index.html"
+    },
+    {
+      "name": "Driuk Tactics",
+      "embedded_in": "index.html"
     }
   ],
   "applications": [
@@ -33,12 +46,38 @@
       "path": "optimizer/Driuk_Optimizer_Portable_3.0.4.exe"
     }
   ],
-  "assets": [
-    "assets/camara.webp"
+  "pwa": {
+    "manifest": "manifest.webmanifest",
+    "service_worker": "service-worker.js"
+  },
+  "local_modules": [
+    "Driuk Universe progression",
+    "XP / coins / levels / achievements",
+    "daily missions",
+    "favorites / notifications",
+    "local teams and tournaments",
+    "Creator highlights",
+    "FPS record and PC setup",
+    "Crosshair Lab",
+    "events and local polls",
+    "local backup export/import"
   ],
-  "firebase_setup": [
-    "FIREBASE_SETUP.md",
-    "FIREBASE_RULES_FRAGMENT.json"
+  "firebase_modules": [
+    "existing authentication",
+    "friend requests",
+    "one-to-one friend chat",
+    "one-to-one audio calls",
+    "optional presence after rule merge"
   ],
-  "external_game_files_required": false
+  "external_configuration": [
+    "merge Firebase friend/chat/call and presence rules fragments into existing RTDB rules",
+    "authorize GitHub Pages domain in Firebase Authentication",
+    "optional TURN provider for restrictive networks"
+  ],
+  "not_available_as_global_online_services": [
+    "group voice rooms",
+    "global leaderboards and tournament sync",
+    "group chat",
+    "centralized report/moderation backend"
+  ]
 }

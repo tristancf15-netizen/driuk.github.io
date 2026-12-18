@@ -2,9 +2,13 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Driuk Gaming Hub: juegos integrados, comunidad, competición, herramientas gaming y contenido de Driuk.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/driuk-icon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Driuk (DriukYT), creador de contenido y jugador competitivo asturiano de Fortnite en PC a 240 Hz. Fortnite Ranked con construcción, retos de alto nivel y herramientas gratuitas para optimizar FPS en Windows y Fortnite.">
-    <title>Driuk | Gaming Hub, Juegos y Herramientas</title>
+    <title>Driuk Gaming Hub 3.0 | Play · Social · Competitive · Creator · Tools</title>
 
     <!-- Firebase SDK v9 Compatibility -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -306,7 +310,133 @@
 @media(max-width:600px){.driuk-games-grid,.driuk-tools-grid{grid-template-columns:1fr}.driuk-play-btn{min-height:42px}#embedded-game-frame{min-height:540px;height:76vh}.friend-card{align-items:flex-start;flex-direction:column}.friend-card-actions{width:100%}.friend-card-actions button{flex:1}}
 
 
-    </style>
+    
+/* DRIUK HUB 3.0 — dashboard, progreso, competición, creator tools y PWA */
+:root{--hub-accent:#ff1e38;--hub-accent2:#00e5ff;--hub-panel:#101820;--hub-panel2:#17232d;--hub-border:#2b3b49}
+.hubv2-section{margin:18px 0;background:linear-gradient(145deg,#101820,#0b1118);border:1px solid var(--hub-border);border-radius:16px;padding:20px;box-shadow:0 12px 35px #0006;scroll-margin-top:85px}
+.hubv2-section h2{color:var(--hub-accent2);font:800 1.25rem Orbitron,sans-serif;letter-spacing:.02em}
+.hubv2-lead{color:#a9bac7;font-size:.88rem;line-height:1.55}
+.hubv2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.hubv2-card{min-width:0;background:#0b121a;border:1px solid #293a49;border-radius:12px;padding:14px}
+.hubv2-card h3{margin:0 0 8px;color:#effaff;font-size:1rem}
+.hubv2-card p{color:#9eafbc;font-size:.8rem;line-height:1.5}
+.hubv2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.hubv2-stat{background:#080e14;border:1px solid #293a49;border-radius:12px;padding:13px}
+.hubv2-stat small{display:block;color:#90a5b4;text-transform:uppercase;letter-spacing:.08em;font-size:.65rem}
+.hubv2-stat strong{display:block;color:#fff;font:800 1.35rem Orbitron,sans-serif;margin-top:6px;overflow-wrap:anywhere}
+.hubv2-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hubv2-btn{background:linear-gradient(135deg,var(--hub-accent),var(--hub-accent2));color:#fff;border:0;border-radius:8px;padding:9px 13px;font-weight:800;cursor:pointer;font-size:.78rem}
+.hubv2-btn.alt{background:#1b3440;border:1px solid #366071;color:#d9faff}
+.hubv2-btn.gold{background:#d5a63e;color:#171207}
+.hubv2-btn.ghost{background:transparent;border:1px solid #3b4a57;color:#c5d2dc}
+.hubv2-btn:disabled{opacity:.5;cursor:not-allowed}
+.hubv2-input,.hubv2-select,.hubv2-textarea{width:100%;box-sizing:border-box;background:#070d13;border:1px solid #344655;border-radius:8px;color:#f4f8fa;padding:10px;margin:5px 0 10px;min-width:0}
+.hubv2-textarea{min-height:78px;resize:vertical}
+.hubv2-label{display:block;color:#aab9c5;font-size:.76rem;margin-top:8px}
+.hubv2-progress{height:9px;border-radius:20px;background:#26333e;overflow:hidden;margin:9px 0}
+.hubv2-progress i{height:100%;display:block;width:0;background:linear-gradient(90deg,#00d5e8,#8cf3ab);transition:width .2s}
+.hubv2-chip{display:inline-flex;align-items:center;border:1px solid #39515c;background:#14252d;color:#bcecf0;padding:4px 8px;border-radius:99px;font-size:.68rem;margin:2px}
+.hubv2-list{display:flex;flex-direction:column;gap:8px}
+.hubv2-list-item{padding:10px;border:1px solid #273846;background:#0b131b;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.82rem}
+.hubv2-list-item small{display:block;color:#8da1af;margin-top:3px}
+.hubv2-banner{padding:17px;border-radius:13px;background:radial-gradient(circle at 85% 20%,#51302c 0,transparent 45%),linear-gradient(110deg,#1d2b37,#111820);border:1px solid #63404a}
+.hubv2-banner h3{font:900 clamp(1.2rem,3vw,2rem) Orbitron,sans-serif;color:#fff;margin:6px 0}
+.hubv2-search-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hubv2-search-row input{flex:1;min-width:180px}
+.hubv2-search-results{color:#9cb0bf;font-size:.74rem;min-height:18px}
+.hubv2-game-card{position:relative;display:flex;flex-direction:column;gap:8px}
+.hubv2-game-card .hubv2-btn{margin-top:auto}
+.hubv2-game-card .fav{position:absolute;right:10px;top:10px;width:32px;height:32px;padding:0;border-radius:50%;font-size:1rem}
+.hubv2-game-card .game-icon{font-size:2rem}
+.hubv2-badge{display:inline-flex;padding:4px 7px;border-radius:6px;background:#263328;border:1px solid #506e43;color:#c9f39d;font-size:.65rem;font-weight:800}
+.hubv2-muted{color:#91a4b2;font-size:.74rem;line-height:1.5}
+.hubv2-inline-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;align-items:end}
+.hubv2-inline-form label{color:#9eb0bd;font-size:.72rem}
+.hubv2-inline-form input,.hubv2-inline-form select{display:block;width:100%;box-sizing:border-box;background:#070d13;border:1px solid #344655;color:#fff;padding:9px;border-radius:7px;margin-top:4px}
+.hubv2-notice{border-left:3px solid #d6aa46;background:#211c10;color:#d9d0ad;border-radius:0 8px 8px 0;padding:10px 12px;font-size:.76rem;line-height:1.5}
+.hubv2-online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#48d597;margin-right:6px;box-shadow:0 0 10px #48d597}
+.hubv2-theme-preview{height:60px;border-radius:8px;border:1px solid #53616b;margin:8px 0}
+#hubv2-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:9999;background:#d9f59b;color:#17220d;padding:11px 16px;border-radius:10px;font-weight:900;font-size:.8rem;box-shadow:0 10px 30px #0009;transition:.2s;max-width:min(90vw,540px);text-align:center}
+#hubv2-toast.show{opacity:1;transform:translate(-50%,0)}
+.hubv2-modal{position:fixed;inset:0;background:#000c;z-index:350;display:none;place-items:center;padding:18px}
+.hubv2-modal.open{display:grid}
+.hubv2-modal-card{width:min(650px,100%);max-height:85vh;overflow:auto;background:#111b24;border:1px solid #46616f;border-radius:16px;padding:20px;box-shadow:0 30px 90px #000c}
+.hubv2-modal-card h3{margin:0 0 12px;color:#7ce6ec}
+.hubv2-trophy{font-size:1.4rem;margin-right:7px}
+.hubv2-footer-note{border-top:1px solid #263542;padding-top:10px;margin-top:14px;color:#8296a5;font-size:.7rem;line-height:1.5}
+#hubv2-crosshair{width:130px;height:130px;border-radius:10px;background:repeating-linear-gradient(0deg,#17232d 0 19px,#1c2a35 20px 21px),repeating-linear-gradient(90deg,transparent 0 19px,#1c2a35 20px 21px);display:grid;place-items:center;border:1px solid #526778}
+#hubv2-crosshair i{display:block;position:relative;width:28px;height:28px}
+#hubv2-crosshair i:before,#hubv2-crosshair i:after{content:'';position:absolute;background:var(--cross-color,#00ff88)}
+#hubv2-crosshair i:before{width:var(--cross-length,8px);height:var(--cross-thickness,2px);left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:calc(var(--cross-gap,5px) * -1 - var(--cross-length,8px)/2) 0 0 var(--cross-thickness,2px) var(--cross-color,#00ff88),calc(var(--cross-gap,5px) + var(--cross-length,8px)/2) 0 0 var(--cross-thickness,2px) var(--cross-color,#00ff88)}
+#hubv2-crosshair i:after{width:var(--cross-thickness,2px);height:var(--cross-length,8px);left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 calc(var(--cross-gap,5px) * -1 - var(--cross-length,8px)/2) 0 var(--cross-thickness,2px) var(--cross-color,#00ff88),0 calc(var(--cross-gap,5px) + var(--cross-length,8px)/2) 0 var(--cross-thickness,2px) var(--cross-color,#00ff88)}
+@media(max-width:720px){.hubv2-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hubv2-section{padding:14px}.hubv2-list-item{align-items:flex-start;flex-direction:column}.hubv2-list-item .hubv2-actions{width:100%}.hubv2-list-item .hubv2-btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.hubv2-btn,#hubv2-toast,.hubv2-progress i{transition:none!important}}
+.hubv2-reduced-motion *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+
+/* DRIUK HUB 3.0 — dashboard, progreso, competición, creator tools y PWA */
+:root{--hub-accent:#ff1e38;--hub-accent2:#00e5ff;--hub-panel:#101820;--hub-panel2:#17232d;--hub-border:#2b3b49}
+.hubv2-section{margin:18px 0;background:linear-gradient(145deg,#101820,#0b1118);border:1px solid var(--hub-border);border-radius:16px;padding:20px;box-shadow:0 12px 35px #0006;scroll-margin-top:85px}
+.hubv2-section h2{color:var(--hub-accent2);font:800 1.25rem Orbitron,sans-serif;letter-spacing:.02em}
+.hubv2-lead{color:#a9bac7;font-size:.88rem;line-height:1.55}
+.hubv2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.hubv2-card{min-width:0;background:#0b121a;border:1px solid #293a49;border-radius:12px;padding:14px}
+.hubv2-card h3{margin:0 0 8px;color:#effaff;font-size:1rem}
+.hubv2-card p{color:#9eafbc;font-size:.8rem;line-height:1.5}
+.hubv2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.hubv2-stat{background:#080e14;border:1px solid #293a49;border-radius:12px;padding:13px}
+.hubv2-stat small{display:block;color:#90a5b4;text-transform:uppercase;letter-spacing:.08em;font-size:.65rem}
+.hubv2-stat strong{display:block;color:#fff;font:800 1.35rem Orbitron,sans-serif;margin-top:6px;overflow-wrap:anywhere}
+.hubv2-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hubv2-btn{background:linear-gradient(135deg,var(--hub-accent),var(--hub-accent2));color:#fff;border:0;border-radius:8px;padding:9px 13px;font-weight:800;cursor:pointer;font-size:.78rem}
+.hubv2-btn.alt{background:#1b3440;border:1px solid #366071;color:#d9faff}
+.hubv2-btn.gold{background:#d5a63e;color:#171207}
+.hubv2-btn.ghost{background:transparent;border:1px solid #3b4a57;color:#c5d2dc}
+.hubv2-btn:disabled{opacity:.5;cursor:not-allowed}
+.hubv2-input,.hubv2-select,.hubv2-textarea{width:100%;box-sizing:border-box;background:#070d13;border:1px solid #344655;border-radius:8px;color:#f4f8fa;padding:10px;margin:5px 0 10px;min-width:0}
+.hubv2-textarea{min-height:78px;resize:vertical}
+.hubv2-label{display:block;color:#aab9c5;font-size:.76rem;margin-top:8px}
+.hubv2-progress{height:9px;border-radius:20px;background:#26333e;overflow:hidden;margin:9px 0}
+.hubv2-progress i{height:100%;display:block;width:0;background:linear-gradient(90deg,#00d5e8,#8cf3ab);transition:width .2s}
+.hubv2-chip{display:inline-flex;align-items:center;border:1px solid #39515c;background:#14252d;color:#bcecf0;padding:4px 8px;border-radius:99px;font-size:.68rem;margin:2px}
+.hubv2-list{display:flex;flex-direction:column;gap:8px}
+.hubv2-list-item{padding:10px;border:1px solid #273846;background:#0b131b;border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.82rem}
+.hubv2-list-item small{display:block;color:#8da1af;margin-top:3px}
+.hubv2-banner{padding:17px;border-radius:13px;background:radial-gradient(circle at 85% 20%,#51302c 0,transparent 45%),linear-gradient(110deg,#1d2b37,#111820);border:1px solid #63404a}
+.hubv2-banner h3{font:900 clamp(1.2rem,3vw,2rem) Orbitron,sans-serif;color:#fff;margin:6px 0}
+.hubv2-search-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hubv2-search-row input{flex:1;min-width:180px}
+.hubv2-search-results{color:#9cb0bf;font-size:.74rem;min-height:18px}
+.hubv2-game-card{position:relative;display:flex;flex-direction:column;gap:8px}
+.hubv2-game-card .hubv2-btn{margin-top:auto}
+.hubv2-game-card .fav{position:absolute;right:10px;top:10px;width:32px;height:32px;padding:0;border-radius:50%;font-size:1rem}
+.hubv2-game-card .game-icon{font-size:2rem}
+.hubv2-badge{display:inline-flex;padding:4px 7px;border-radius:6px;background:#263328;border:1px solid #506e43;color:#c9f39d;font-size:.65rem;font-weight:800}
+.hubv2-muted{color:#91a4b2;font-size:.74rem;line-height:1.5}
+.hubv2-inline-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;align-items:end}
+.hubv2-inline-form label{color:#9eb0bd;font-size:.72rem}
+.hubv2-inline-form input,.hubv2-inline-form select{display:block;width:100%;box-sizing:border-box;background:#070d13;border:1px solid #344655;color:#fff;padding:9px;border-radius:7px;margin-top:4px}
+.hubv2-notice{border-left:3px solid #d6aa46;background:#211c10;color:#d9d0ad;border-radius:0 8px 8px 0;padding:10px 12px;font-size:.76rem;line-height:1.5}
+.hubv2-online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#48d597;margin-right:6px;box-shadow:0 0 10px #48d597}
+.hubv2-theme-preview{height:60px;border-radius:8px;border:1px solid #53616b;margin:8px 0}
+#hubv2-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:9999;background:#d9f59b;color:#17220d;padding:11px 16px;border-radius:10px;font-weight:900;font-size:.8rem;box-shadow:0 10px 30px #0009;transition:.2s;max-width:min(90vw,540px);text-align:center}
+#hubv2-toast.show{opacity:1;transform:translate(-50%,0)}
+.hubv2-modal{position:fixed;inset:0;background:#000c;z-index:350;display:none;place-items:center;padding:18px}
+.hubv2-modal.open{display:grid}
+.hubv2-modal-card{width:min(650px,100%);max-height:85vh;overflow:auto;background:#111b24;border:1px solid #46616f;border-radius:16px;padding:20px;box-shadow:0 30px 90px #000c}
+.hubv2-modal-card h3{margin:0 0 12px;color:#7ce6ec}
+.hubv2-trophy{font-size:1.4rem;margin-right:7px}
+.hubv2-footer-note{border-top:1px solid #263542;padding-top:10px;margin-top:14px;color:#8296a5;font-size:.7rem;line-height:1.5}
+#hubv2-crosshair{width:130px;height:130px;border-radius:10px;background:repeating-linear-gradient(0deg,#17232d 0 19px,#1c2a35 20px 21px),repeating-linear-gradient(90deg,transparent 0 19px,#1c2a35 20px 21px);display:grid;place-items:center;border:1px solid #526778}
+#hubv2-crosshair i{display:block;position:relative;width:28px;height:28px}
+#hubv2-crosshair i:before,#hubv2-crosshair i:after{content:'';position:absolute;background:var(--cross-color,#00ff88)}
+#hubv2-crosshair i:before{width:var(--cross-length,8px);height:var(--cross-thickness,2px);left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:calc(var(--cross-gap,5px) * -1 - var(--cross-length,8px)/2) 0 0 var(--cross-thickness,2px) var(--cross-color,#00ff88),calc(var(--cross-gap,5px) + var(--cross-length,8px)/2) 0 0 var(--cross-thickness,2px) var(--cross-color,#00ff88)}
+#hubv2-crosshair i:after{width:var(--cross-thickness,2px);height:var(--cross-length,8px);left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 calc(var(--cross-gap,5px) * -1 - var(--cross-length,8px)/2) 0 var(--cross-thickness,2px) var(--cross-color,#00ff88),0 calc(var(--cross-gap,5px) + var(--cross-length,8px)/2) 0 var(--cross-thickness,2px) var(--cross-color,#00ff88)}
+@media(max-width:720px){.hubv2-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hubv2-section{padding:14px}.hubv2-list-item{align-items:flex-start;flex-direction:column}.hubv2-list-item .hubv2-actions{width:100%}.hubv2-list-item .hubv2-btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.hubv2-btn,#hubv2-toast,.hubv2-progress i{transition:none!important}}
+.hubv2-reduced-motion *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+</style>
 </head>
 <body>
 
@@ -418,6 +548,43 @@
     </nav>
 
 
+
+    <!-- DRIUK HUB 3.0: dashboard personalizado -->
+    <section id="hubv2-dashboard" class="hubv2-section" style="margin:20px auto;max-width:1200px;">
+        <div class="hubv2-banner">
+            <span class="hubv2-badge">DRIUK GAMING HUB 3.0 · PLAY / SOCIAL / COMPETE / CREATE / TOOLS</span>
+            <h3 id="hubv2-greeting">TU CENTRO GAMING</h3>
+            <p class="hubv2-lead">Tu punto de partida para jugar, mejorar, competir y compartir. Tus favoritos, progreso y preferencias se guardan en este navegador; algunas funciones sociales usan Firebase.</p>
+            <div class="hubv2-search-row">
+                <input id="hubv2-global-search" class="hubv2-input" type="search" placeholder="Buscar juegos y herramientas del catálogo…" aria-label="Buscar en Driuk Gaming Hub">
+                <button class="hubv2-btn alt" type="button" onclick="hubv2ClearSearch()">Limpiar</button>
+                <button class="hubv2-btn gold" type="button" onclick="hubv2ShowNotifications()">🔔 Avisos <span id="hubv2-notification-count">0</span></button>
+            </div>
+            <div id="hubv2-search-results" class="hubv2-search-results" aria-live="polite"></div>
+            <div class="hubv2-actions">
+                <button class="hubv2-btn" type="button" onclick="hubv2ContinuePlaying()">▶ Continuar jugando</button>
+                <button class="hubv2-btn alt" type="button" onclick="document.getElementById('driuk-extra-games').scrollIntoView({behavior:'smooth'})">🎮 Explorar juegos</button>
+                <button class="hubv2-btn ghost" type="button" onclick="document.getElementById('hubv2-tools').scrollIntoView({behavior:'smooth'})">🛠️ Abrir herramientas</button>
+            </div>
+        </div>
+        <div class="hubv2-stats">
+            <div class="hubv2-stat"><small>Nivel Driuk</small><strong id="hubv2-level">1</strong></div>
+            <div class="hubv2-stat"><small>Experiencia XP</small><strong id="hubv2-xp">0</strong></div>
+            <div class="hubv2-stat"><small>Monedas</small><strong id="hubv2-coins">0</strong></div>
+            <div class="hubv2-stat"><small>Juegos iniciados</small><strong id="hubv2-games-played">0</strong></div>
+        </div>
+        <div class="hubv2-grid">
+            <article class="hubv2-card"><h3>🎯 Tu progreso</h3><div class="hubv2-progress"><i id="hubv2-level-progress"></i></div><p id="hubv2-level-caption" class="hubv2-muted">0 / 100 XP para el siguiente nivel</p><div id="hubv2-daily-mission" class="hubv2-muted"></div></article>
+            <article class="hubv2-card"><h3>🕹️ Última partida</h3><p id="hubv2-last-game" class="hubv2-muted">Todavía no has iniciado ningún juego en este navegador.</p><div class="hubv2-actions"><button class="hubv2-btn alt" type="button" onclick="hubv2ContinuePlaying()">Reanudar</button></div></article>
+            <article class="hubv2-card"><h3>⭐ Tus favoritos</h3><div id="hubv2-favorites" class="hubv2-muted">Aún no has guardado favoritos.</div></article>
+            <article class="hubv2-card"><h3>📡 Estado de la plataforma</h3><p><span class="hubv2-online-dot"></span><span id="hubv2-platform-status">Portal cargado</span></p><p class="hubv2-muted" id="hubv2-account-status">Los módulos personales funcionan sin iniciar sesión.</p><button class="hubv2-btn ghost" type="button" onclick="openModal('auth-modal')">Cuenta / iniciar sesión</button></article>
+        </div>
+    </section>
+
+    <nav class="driuk-quick-nav" aria-label="Navegación Driuk 3.0">
+        <a href="#driuk-games-arcade-hub">PLAY</a><a href="#hubv2-social">SOCIAL</a><a href="#hubv2-universe">UNIVERSE</a><a href="#hubv2-competitive">COMPETITIVE</a><a href="#hubv2-creator">CREATOR</a><a href="#hubv2-tools">TOOLS</a><a href="#hubv2-events">EVENTS</a><a href="#hubv2-settings">AJUSTES</a><a href="#community-feed-section">COMUNIDAD</a>
+    </nav>
+
     <!-- Layout Principal Con Feed y Chat Lateral -->
     <div class="layout-container">
         <!-- Feed Principal a la Izquierda -->
@@ -452,6 +619,7 @@
                         <article class="driuk-game-card">
                             <div class="driuk-game-art"><span class="driuk-game-number">GAME 01 / OPEN WORLD</span><span class="driuk-game-symbol" aria-hidden="true">🌊</span></div>
                             <div class="driuk-game-content">
+                                <button class="hubv2-btn ghost" style="align-self:flex-end;padding:5px 9px" type="button" data-hub-fav="litoral">☆ Favorito</button>
                                 <h3>LITORAL 89</h3>
                                 <p>Explora Costa Ámbar con Mara Vela y Gael Roca. Conduce, acepta encargos, descubre distritos y escapa de las persecuciones en una aventura de mundo abierto 2D.</p>
                                 <div class="driuk-game-tags"><span class="driuk-game-tag">Mundo abierto</span><span class="driuk-game-tag">Conducción</span><span class="driuk-game-tag">Misiones</span><span class="driuk-game-tag">WASD</span></div>
@@ -462,6 +630,7 @@
                         <article class="driuk-game-card">
                             <div class="driuk-game-art"><span class="driuk-game-number">GAME 02 / ADVENTURE</span><span class="driuk-game-symbol" aria-hidden="true">✧</span></div>
                             <div class="driuk-game-content">
+                                <button class="hubv2-btn ghost" style="align-self:flex-end;padding:5px 9px" type="button" data-hub-fav="vertice">☆ Favorito</button>
                                 <h3>VÉRTICE</h3>
                                 <p>El Pulso de las Dos Mareas. Una aventura de exploración y misterio con santuarios, acertijos, combate, resonancia y secretos que cambian según la marea.</p>
                                 <div class="driuk-game-tags"><span class="driuk-game-tag">Exploración</span><span class="driuk-game-tag">Acertijos</span><span class="driuk-game-tag">Combate</span><span class="driuk-game-tag">Teclado</span></div>
@@ -472,6 +641,7 @@
                         <article class="driuk-game-card">
                             <div class="driuk-game-art"><span class="driuk-game-number">GAME 03 / FOOTBALL STORY</span><span class="driuk-game-symbol" aria-hidden="true">⚽</span></div>
                             <div class="driuk-game-content">
+                                <button class="hubv2-btn ghost" style="align-self:flex-end;padding:5px 9px" type="button" data-hub-fav="ultimo">☆ Favorito</button>
                                 <h3>ÚLTIMO MINUTO: EL NUEVE IMPROBABLE</h3>
                                 <p>Gestiona Puerto Norte FC, negocia una cesión de última hora, administra la plantilla y guía a Ivar Soler durante una temporada de fútbol narrativa.</p>
                                 <div class="driuk-game-tags"><span class="driuk-game-tag">Gestión de club</span><span class="driuk-game-tag">Mercado</span><span class="driuk-game-tag">Temporada</span><span class="driuk-game-tag">Fútbol</span></div>
@@ -908,6 +1078,116 @@
                     <p style="color:#888;">Cargando publicaciones...</p>
                 </div>
             </section>
+
+            <!-- PLAY: cinco minijuegos originales adicionales, definidos dentro de este index.html -->
+            <section id="driuk-extra-games" class="hubv2-section">
+                <h2>🕹️ DRIUK PLAY — MÁS JUEGOS</h2>
+                <p class="hubv2-lead">Cinco experiencias arcade nuevas. Su código está incorporado en este mismo index.html y se carga solo cuando pulsas JUGAR.</p>
+                <div class="hubv2-grid">
+                    <article class="hubv2-card hubv2-game-card hubv2-search-item" data-search="Driuk Racing carreras coches velocidad arcade circuito">
+                        <button class="hubv2-btn ghost fav" type="button" data-hub-fav="racing" title="Añadir a favoritos">☆</button><div class="game-icon">🏎️</div><h3>Driuk Racing</h3><p>Carreras arcade sin fin: esquiva tráfico, controla el carril y supera tu récord de distancia.</p><span class="hubv2-chip">Arcade · Reflejos</span><button class="hubv2-btn" type="button" onclick="openEmbeddedGame('racing','Driuk Racing')">▶ JUGAR</button>
+                    </article>
+                    <article class="hubv2-card hubv2-game-card hubv2-search-item" data-search="Driuk Aim Challenge puntería entrenamiento objetivos precisión">
+                        <button class="hubv2-btn ghost fav" type="button" data-hub-fav="aimchallenge" title="Añadir a favoritos">☆</button><div class="game-icon">🎯</div><h3>Driuk Aim Challenge</h3><p>Entrenamiento de precisión de 30 segundos. Acumula aciertos y mide tu porcentaje.</p><span class="hubv2-chip">Aim trainer · 30 s</span><button class="hubv2-btn" type="button" onclick="openEmbeddedGame('aimchallenge','Driuk Aim Challenge')">▶ JUGAR</button>
+                    </article>
+                    <article class="hubv2-card hubv2-game-card hubv2-search-item" data-search="Driuk Football fútbol penaltis arcade estadio">
+                        <button class="hubv2-btn ghost fav" type="button" data-hub-fav="football" title="Añadir a favoritos">☆</button><div class="game-icon">⚽</div><h3>Driuk Football</h3><p>Tanda arcade de cinco penaltis: apunta, dispara y supera al portero.</p><span class="hubv2-chip">Fútbol · Desafío</span><button class="hubv2-btn" type="button" onclick="openEmbeddedGame('football','Driuk Football')">▶ JUGAR</button>
+                    </article>
+                    <article class="hubv2-card hubv2-game-card hubv2-search-item" data-search="Driuk Survival supervivencia recursos construir refugio estrategia">
+                        <button class="hubv2-btn ghost fav" type="button" data-hub-fav="survival" title="Añadir a favoritos">☆</button><div class="game-icon">🌲</div><h3>Driuk Survival</h3><p>Sobrevive día a día: explora, reúne recursos, fabrica mejoras y administra energía.</p><span class="hubv2-chip">Supervivencia · Gestión</span><button class="hubv2-btn" type="button" onclick="openEmbeddedGame('survival','Driuk Survival')">▶ JUGAR</button>
+                    </article>
+                    <article class="hubv2-card hubv2-game-card hubv2-search-item" data-search="Driuk Tactics estrategia turnos tablero táctica unidades">
+                        <button class="hubv2-btn ghost fav" type="button" data-hub-fav="tactics" title="Añadir a favoritos">☆</button><div class="game-icon">♟️</div><h3>Driuk Tactics</h3><p>Combate táctico por turnos en una cuadrícula. Mueve unidades, protege posiciones y vence a la IA.</p><span class="hubv2-chip">Estrategia · Turnos</span><button class="hubv2-btn" type="button" onclick="openEmbeddedGame('tactics','Driuk Tactics')">▶ JUGAR</button>
+                    </article>
+                </div>
+                <p class="hubv2-footer-note">Los récords de estos minijuegos se guardan localmente en el navegador. No representan rankings globales verificados.</p>
+            </section>
+
+
+            <!-- SOCIAL: acceso a amigos, chat global, canales y llamadas -->
+            <section id="hubv2-social" class="hubv2-section">
+                <h2>👥 DRIUK SOCIAL</h2>
+                <p class="hubv2-lead">Conecta con otros jugadores, comparte clips y organiza partidas. Las solicitudes, amigos, mensajes privados y llamadas individuales usan el sistema Firebase existente.</p>
+                <div class="hubv2-grid">
+                    <article class="hubv2-card"><h3>🤝 Amigos y perfiles</h3><p>Busca por @handle, acepta solicitudes, cambia tu apodo y foto de perfil desde el menú lateral.</p><div class="hubv2-actions"><button class="hubv2-btn" type="button" onclick="toggleSidebar();switchTab('tab-amigos')">Abrir amigos</button><button class="hubv2-btn alt" type="button" onclick="toggleSidebar();switchTab('tab-ajustes')">Editar perfil</button></div></article>
+                    <article class="hubv2-card"><h3>💬 Mensajes y conversación</h3><p>El chat global y los mensajes privados uno a uno están disponibles cuando Firebase está configurado correctamente.</p><button class="hubv2-btn alt" type="button" onclick="toggleChatRight()">Abrir chat global</button></article>
+                    <article class="hubv2-card"><h3>📞 Llamadas de audio</h3><p>Llama a un amigo aceptado. Puedes seleccionar el micrófono, silenciarte y colgar. La web no graba las llamadas.</p><button class="hubv2-btn alt" type="button" onclick="toggleSidebar();switchTab('tab-amigos')">Elegir amigo para llamar</button></article>
+                    <article class="hubv2-card"><h3>🎙️ Salas Driuk</h3><p>La arquitectura estática actual no incluye todavía llamadas de voz grupales persistentes ni un servidor SFU. No se simulan como activas: requieren backend de señalización, TURN y reglas adicionales.</p><span class="hubv2-badge">SIGUIENTE FASE</span></article>
+                </div>
+                <div class="hubv2-notice" style="margin-top:12px">Para usar amigos, mensajes y llamadas entre cuentas, fusiona los fragmentos de reglas de Firebase y autoriza el dominio de GitHub Pages. El chat privado no está cifrado de extremo a extremo.</div>
+            </section>
+
+            <!-- UNIVERSE: XP, monedas, logros y misiones diarias -->
+            <section id="hubv2-universe" class="hubv2-section">
+                <h2>🌌 DRIUK UNIVERSE — PROGRESIÓN</h2>
+                <p class="hubv2-lead">Una progresión común para la actividad en el portal. Las recompensas son cosméticas y no dan ventajas competitivas en juegos externos.</p>
+                <div class="hubv2-grid">
+                    <article class="hubv2-card"><h3>📅 Misiones del día</h3><div id="hubv2-missions" class="hubv2-list"></div></article>
+                    <article class="hubv2-card"><h3>🏆 Logros</h3><div id="hubv2-achievements" class="hubv2-list"></div></article>
+                    <article class="hubv2-card"><h3>🎒 Colección y cosméticos</h3><p class="hubv2-muted">Desbloquea títulos y temas al alcanzar hitos. La tienda visual está en fase local; no utiliza pagos reales.</p><div id="hubv2-cosmetics"></div><button class="hubv2-btn gold" type="button" onclick="hubv2UnlockTheme()">Canjear título cosmético (150 monedas)</button></article>
+                </div>
+            </section>
+
+            <!-- COMPETITIVE: torneos, equipos y clasificaciones locales -->
+            <section id="hubv2-competitive" class="hubv2-section">
+                <h2>🏅 DRIUK COMPETITIVE</h2>
+                <p class="hubv2-lead">Organiza retos, registra equipos y lleva una clasificación personal. Esta primera edición guarda torneos y equipos en este navegador; para una clasificación mundial sincronizada hace falta activar la capa de datos Firebase indicada en la guía.</p>
+                <div class="hubv2-grid">
+                    <article class="hubv2-card"><h3>Crear torneo</h3><label class="hubv2-label">Nombre del torneo</label><input id="hubv2-tournament-name" class="hubv2-input" maxlength="60" placeholder="Copa Driuk de invierno"><label class="hubv2-label">Juego</label><select id="hubv2-tournament-game" class="hubv2-select"><option>Fortnite</option><option>Rocket League</option><option>Counter-Strike 2</option><option>Driuk Racing</option><option>Driuk Football</option><option>Otro</option></select><button class="hubv2-btn" type="button" onclick="hubv2CreateTournament()">＋ Crear torneo</button><div id="hubv2-tournaments" class="hubv2-list" style="margin-top:10px"></div></article>
+                    <article class="hubv2-card"><h3>Crear equipo / clan</h3><label class="hubv2-label">Nombre del equipo</label><input id="hubv2-team-name" class="hubv2-input" maxlength="30" placeholder="Driuk Wolves"><label class="hubv2-label">Juego principal</label><select id="hubv2-team-game" class="hubv2-select"><option>Fortnite</option><option>Rocket League</option><option>Counter-Strike 2</option><option>Multijuego</option></select><button class="hubv2-btn alt" type="button" onclick="hubv2CreateTeam()">＋ Crear equipo</button><div id="hubv2-teams" class="hubv2-list" style="margin-top:10px"></div></article>
+                    <article class="hubv2-card"><h3>Clasificación personal</h3><div id="hubv2-leaderboard" class="hubv2-list"></div><p class="hubv2-muted">Las puntuaciones se calculan con la actividad registrada localmente. No son resultados competitivos oficiales.</p></article>
+                </div>
+            </section>
+
+            <!-- CREATOR HUB: destacados y canal de creador -->
+            <section id="hubv2-creator" class="hubv2-section">
+                <h2>🎬 DRIUK CREATOR HUB</h2>
+                <p class="hubv2-lead">Tus vídeos, clips y publicaciones en un mismo lugar. Puedes guardar enlaces destacados y abrir el canal integrado que ya tiene la web.</p>
+                <div class="hubv2-grid">
+                    <article class="hubv2-card"><h3>⭐ Driuk Highlights</h3><label class="hubv2-label">Enlace de vídeo o clip (YouTube / Twitch / Medal)</label><input id="hubv2-highlight-url" class="hubv2-input" type="url" placeholder="https://…"><label class="hubv2-label">Título</label><input id="hubv2-highlight-title" class="hubv2-input" maxlength="70" placeholder="Mi mejor jugada"><button class="hubv2-btn" type="button" onclick="hubv2AddHighlight()">Añadir destacado</button><div id="hubv2-highlights" class="hubv2-list" style="margin-top:10px"></div></article>
+                    <article class="hubv2-card"><h3>📺 Tu canal</h3><p>Publica vídeos, shorts, fotos y enlaces usando el sistema Creator Studio existente.</p><div class="hubv2-actions"><button class="hubv2-btn" type="button" onclick="abrirModalPublicarStudio()">＋ Publicar contenido</button><button class="hubv2-btn alt" type="button" onclick="verMiPropioCanal()">Abrir mi canal</button><a class="hubv2-btn ghost" href="https://www.youtube.com/@driuk" target="_blank" rel="noopener noreferrer">YouTube de Driuk</a></div></article>
+                    <article class="hubv2-card"><h3>🌐 Feed comunitario</h3><p>El feed original sigue disponible para publicaciones compartidas. Recuerda que los comentarios y la moderación deben gestionarse con reglas seguras.</p><button class="hubv2-btn alt" type="button" onclick="document.getElementById('community-feed-section').scrollIntoView({behavior:'smooth'})">Ver comunidad</button></article>
+                </div>
+            </section>
+
+            <!-- TOOLS: mediciones, crosshair, setup y ping web -->
+            <section id="hubv2-tools" class="hubv2-section">
+                <h2>🛠️ DRIUK TOOLS LAB</h2>
+                <p class="hubv2-lead">Herramientas de navegador para guardar mediciones, preparar tu setup y crear una mira. Un navegador web no puede medir el ping ICMP real de un servidor de juego; el test de abajo mide la respuesta HTTP del sitio actual.</p>
+                <div class="hubv2-grid">
+                    <article class="hubv2-card"><h3>📡 Web Latency Check</h3><p class="hubv2-muted">Mide el tiempo de respuesta HTTP del dominio publicado, no el ping de Fortnite, CS2 ni Rocket League.</p><button class="hubv2-btn" type="button" id="hubv2-ping-button" onclick="hubv2RunWebLatency()">Medir respuesta</button><p id="hubv2-ping-result" class="fps-stat">— ms</p></article>
+                    <article class="hubv2-card"><h3>🎯 Crosshair Lab</h3><div style="display:flex;gap:15px;align-items:center;flex-wrap:wrap"><div id="hubv2-crosshair"><i></i></div><div style="flex:1;min-width:150px"><label class="hubv2-label">Color</label><input id="hubv2-cross-color" type="color" value="#00ff88" class="hubv2-input" oninput="hubv2UpdateCrosshair()"><label class="hubv2-label">Tamaño</label><input id="hubv2-cross-length" type="range" min="3" max="18" value="8" oninput="hubv2UpdateCrosshair()"><label class="hubv2-label">Separación</label><input id="hubv2-cross-gap" type="range" min="0" max="12" value="5" oninput="hubv2UpdateCrosshair()"><label class="hubv2-label">Grosor</label><input id="hubv2-cross-thickness" type="range" min="1" max="4" value="2" oninput="hubv2UpdateCrosshair()"></div></div><button class="hubv2-btn alt" type="button" onclick="hubv2CopyCrosshair()">Copiar configuración</button><p id="hubv2-crosshair-status" class="hubv2-muted"></p></article>
+                    <article class="hubv2-card"><h3>🖥️ Mi PC Setup</h3><label class="hubv2-label">Procesador</label><input id="hubv2-pc-cpu" class="hubv2-input" placeholder="Ej. Ryzen 7…"><label class="hubv2-label">Tarjeta gráfica</label><input id="hubv2-pc-gpu" class="hubv2-input" placeholder="Ej. Radeon / GeForce…"><label class="hubv2-label">RAM (GB)</label><input id="hubv2-pc-ram" class="hubv2-input" type="number" min="1" max="2048" placeholder="32"><label class="hubv2-label">Monitor / Hz</label><input id="hubv2-pc-monitor" class="hubv2-input" placeholder="1920×1080 · 240 Hz"><button class="hubv2-btn" type="button" onclick="hubv2SavePC()">Guardar mi setup</button><p id="hubv2-pc-status" class="hubv2-muted"></p></article>
+                    <article class="hubv2-card"><h3>📊 FPS Tracker</h3><p class="hubv2-muted">Registra pruebas manuales y compara condiciones equivalentes.</p><button class="hubv2-btn alt" type="button" onclick="document.getElementById('driuk-progress-hub').scrollIntoView({behavior:'smooth'})">Abrir comparador FPS existente</button></article>
+                    <article class="hubv2-card"><h3>🖱️ Sensitivity Converter</h3><p class="hubv2-muted">El conversor que ya incluye la web permite adaptar la sensibilidad al cambiar de DPI.</p><button class="hubv2-btn alt" type="button" onclick="document.getElementById('sensitivity-converter').scrollIntoView({behavior:'smooth'})">Abrir conversor</button></article>
+                    <article class="hubv2-card"><h3>✅ Gaming Checklist</h3><p class="hubv2-muted">Prepara una sesión competitiva y registra comprobaciones antes de jugar.</p><button class="hubv2-btn alt" type="button" onclick="document.getElementById('driuk-progress-hub').scrollIntoView({behavior:'smooth'})">Abrir checklist</button></article>
+                </div>
+                <p class="hubv2-footer-note">El Driuk Optimizer permanece como aplicación Windows descargable. La web no puede cambiar ajustes de Windows, GPU ni servicios del sistema desde el navegador.</p>
+            </section>
+
+            <!-- EVENTS: calendario sencillo y encuesta local -->
+            <section id="hubv2-events" class="hubv2-section">
+                <h2>📅 DRIUK EVENTS & COMMUNITY</h2>
+                <p class="hubv2-lead">Calendario personal de eventos, propuestas y votaciones guardados localmente. Para anunciar eventos a todos los usuarios hace falta una función backend o moderación autenticada.</p>
+                <div class="hubv2-grid">
+                    <article class="hubv2-card"><h3>📌 Añadir evento</h3><label class="hubv2-label">Nombre</label><input id="hubv2-event-name" class="hubv2-input" maxlength="70" placeholder="Noche de Rocket League"><label class="hubv2-label">Fecha</label><input id="hubv2-event-date" class="hubv2-input" type="date"><button class="hubv2-btn" type="button" onclick="hubv2AddEvent()">＋ Guardar evento</button><div id="hubv2-events-list" class="hubv2-list" style="margin-top:10px"></div></article>
+                    <article class="hubv2-card"><h3>🗳️ Votación comunitaria</h3><p>¿Qué debería recibir la próxima gran actualización?</p><div id="hubv2-poll-options" class="hubv2-list"></div><p id="hubv2-poll-result" class="hubv2-muted">Votación local de demostración.</p></article>
+                    <article class="hubv2-card"><h3>🌍 Desafío Global Driuk</h3><strong id="hubv2-global-goal" style="font:900 1.6rem Orbitron;color:#e5c46b">0 / 100</strong><div class="hubv2-progress"><i id="hubv2-global-goal-bar"></i></div><p class="hubv2-muted">Cada partida iniciada en este navegador aporta una unidad al desafío local. No es un contador común de toda la comunidad.</p></article>
+                </div>
+            </section>
+
+            <!-- SETTINGS: temas, privacidad, exportación y app instalable -->
+            <section id="hubv2-settings" class="hubv2-section">
+                <h2>⚙️ PERSONALIZACIÓN & DRIUK APP</h2>
+                <div class="hubv2-grid">
+                    <article class="hubv2-card"><h3>🎨 Tema</h3><label class="hubv2-label">Color de acento</label><select id="hubv2-theme" class="hubv2-select" onchange="hubv2SetTheme(this.value)"><option value="red">Rojo Driuk</option><option value="cyan">Cian</option><option value="purple">Morado</option><option value="green">Verde</option><option value="gold">Dorado</option></select><div id="hubv2-theme-preview" class="hubv2-theme-preview"></div><label class="hubv2-label"><input id="hubv2-reduced-motion" type="checkbox" onchange="hubv2SetReducedMotion(this.checked)"> Reducir animaciones</label></article>
+                    <article class="hubv2-card"><h3>🔒 Privacidad y estado</h3><label class="hubv2-label">Biografía local</label><textarea id="hubv2-bio" class="hubv2-textarea" maxlength="180" placeholder="Cuéntale a la comunidad qué juegos te gustan…"></textarea><label class="hubv2-label">Banner de perfil (URL HTTPS)</label><input id="hubv2-banner-url" class="hubv2-input" type="url" placeholder="https://…"><button class="hubv2-btn alt" type="button" onclick="hubv2SaveProfileLocal()">Guardar biografía y banner</button><label class="hubv2-label">Estado que muestras</label><select id="hubv2-user-status" class="hubv2-select" onchange="hubv2SetStatus(this.value)"><option value="online">En línea</option><option value="away">Ausente</option><option value="busy">Ocupado</option><option value="invisible">Invisible (apareces desconectado)</option></select><label class="hubv2-label"><input id="hubv2-private-profile" type="checkbox" onchange="hubv2SetPrivacy(this.checked)"> Marcar mi perfil como privado (preferencia local)</label><p class="hubv2-muted">El control no sustituye reglas de Firebase ni oculta automáticamente datos que ya hayas publicado.</p></article>
+                    <article class="hubv2-card"><h3>📲 Instalar Driuk App</h3><p class="hubv2-muted">Instala el portal desde el navegador compatible. La caché offline incluye la interfaz y recursos estáticos; Firebase, llamadas y contenido remoto necesitan conexión.</p><button id="hubv2-install-button" class="hubv2-btn" type="button" onclick="hubv2InstallApp()" disabled>Instalar aplicación</button><p id="hubv2-install-status" class="hubv2-muted">Abre esta web publicada por HTTPS en un navegador compatible.</p><p id="hubv2-network-status" class="hubv2-muted">Comprobando conexión…</p></article>
+                    <article class="hubv2-card"><h3>💾 Copia de seguridad</h3><p class="hubv2-muted">Exporta/importa tus preferencias, logros, torneos y progreso local.</p><div class="hubv2-actions"><button class="hubv2-btn alt" type="button" onclick="hubv2ExportData()">Exportar datos</button><label class="hubv2-btn ghost" for="hubv2-import-file" style="cursor:pointer">Importar datos</label><input id="hubv2-import-file" type="file" accept="application/json" style="display:none" onchange="hubv2ImportData(event)"></div><button class="hubv2-btn ghost" type="button" onclick="hubv2ResetData()">Restablecer progreso local</button></article>
+                </div>
+                <p class="hubv2-footer-note">Las preferencias y estadísticas locales se almacenan en el navegador de este dispositivo. Usa Exportar datos antes de cambiar de navegador o borrar sus datos.</p>
+            </section>
+
         </div>
 
         <!-- Chat Lateral Flotante a la Derecha -->
@@ -1141,6 +1421,12 @@
                 <button type="button" class="danger" onclick="declineIncomingCall()">Rechazar</button>
             </div>
         </div>
+    </div>
+
+
+    <div id="hubv2-toast" role="status" aria-live="polite"></div>
+    <div id="hubv2-notifications-modal" class="hubv2-modal" role="dialog" aria-modal="true" aria-label="Notificaciones">
+        <div class="hubv2-modal-card"><h3>🔔 Centro de avisos</h3><div id="hubv2-notifications-list" class="hubv2-list"></div><div class="hubv2-actions"><button class="hubv2-btn alt" type="button" onclick="hubv2MarkNotificationsRead()">Marcar como leídas</button><button class="hubv2-btn ghost" type="button" onclick="hubv2CloseNotifications()">Cerrar</button></div></div>
     </div>
 
     <script>
@@ -5191,6 +5477,123 @@
 })();
 </script>
 
+
+
+<script>
+(() => {
+'use strict';
+const KEY='driuk_hub_v3_state';
+const DAY=()=>new Date().toISOString().slice(0,10);
+const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(_){return {};}};
+const defaults={xp:0,coins:0,launches:0,history:[],favorites:[],achievements:[],notifications:[],missions:{day:'',items:[]},tournaments:[],teams:[],highlights:[],events:[],poll:null,goal:0,theme:'red',status:'online',privateProfile:false,reducedMotion:false,pc:{},bio:'',banner:'',cosmetics:[],lastPlayed:'',lastPlayedTitle:'',lastAwardDay:{}};
+let state={...defaults,...read()};
+state.history=Array.isArray(state.history)?state.history:[];state.favorites=Array.isArray(state.favorites)?state.favorites:[];state.achievements=Array.isArray(state.achievements)?state.achievements:[];state.notifications=Array.isArray(state.notifications)?state.notifications:[];state.tournaments=Array.isArray(state.tournaments)?state.tournaments:[];state.teams=Array.isArray(state.teams)?state.teams:[];state.highlights=Array.isArray(state.highlights)?state.highlights:[];state.events=Array.isArray(state.events)?state.events:[];state.lastAwardDay=state.lastAwardDay||{};
+const $=id=>document.getElementById(id);
+let toastTimer=null, installPrompt=null, presenceRef=null, friendPresenceRef=null, friendPresenceCallback=null;const friendPresence={};const watchedPresence=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){hubToast('No se pudo guardar: almacenamiento local lleno.');}renderAll();}
+function hubToast(msg){const el=$('hubv2-toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
+function notify(title,body){state.notifications.unshift({id:Date.now()+Math.random(),title,body,read:false,at:new Date().toLocaleString('es-ES')});state.notifications=state.notifications.slice(0,40);save();}
+function addXP(amount,reason){const n=Math.max(0,Math.floor(Number(amount)||0));if(!n)return;state.xp+=n;state.coins+=Math.floor(n/10);notify('Experiencia ganada',`+${n} XP · ${reason}`);save();}
+function awardAchievement(id,title,desc){if(state.achievements.includes(id))return;state.achievements.push(id);state.xp+=40;state.coins+=15;notify('Logro desbloqueado',title+' · +40 XP y +15 monedas');hubToast('🏆 Logro desbloqueado: '+title);save();}
+function dailyMissions(){if(state.missions.day===DAY()&&state.missions.items?.length)return;const items=[{id:'play',title:'Inicia un juego',desc:'Abre cualquier juego del Hub.',done:false,xp:25},{id:'tool',title:'Visita el Tools Lab',desc:'Abre una herramienta de Driuk.',done:false,xp:15},{id:'favorite',title:'Guarda un favorito',desc:'Marca un juego como favorito.',done:false,xp:15}];state.missions={day:DAY(),items};}
+function completeMission(id){const m=state.missions.items.find(x=>x.id===id);if(!m||m.done)return;m.done=true;addXP(m.xp,'Misión diaria: '+m.title);save();}
+function level(){return Math.floor(state.xp/100)+1;}
+function progress(){return state.xp%100;}
+const gameTitles={litoral:'LITORAL 89',vertice:'VÉRTICE',ultimo:'Último Minuto',racing:'Driuk Racing',aimchallenge:'Driuk Aim Challenge',football:'Driuk Football',survival:'Driuk Survival',tactics:'Driuk Tactics'};
+function recordLaunch(id,title){state.launches=(state.launches||0)+1;state.lastPlayed=id;state.lastPlayedTitle=title||gameTitles[id]||id;state.history.unshift({id,title:state.lastPlayedTitle,at:Date.now()});state.history=state.history.slice(0,25);state.goal=(state.goal||0)+1;if(state.lastAwardDay[id]!==DAY()){state.lastAwardDay[id]=DAY();state.xp+=10;state.coins+=1;}completeMission('play');if(state.launches===1)awardAchievement('first-game','Primer juego','Has iniciado tu primer juego del Hub.');if(state.launches>=10)awardAchievement('ten-launches','Jugador habitual','Has iniciado diez partidas.');save();}
+function renderFavorites(){const host=$('hubv2-favorites');if(!host)return;if(!state.favorites.length){host.textContent='Aún no has guardado favoritos.';return;}host.innerHTML=state.favorites.map(id=>`<div class="hubv2-list-item"><span>${safe(gameTitles[id]||id)}</span><button type="button" class="hubv2-btn alt" data-hub-play="${safe(id)}">Jugar</button></div>`).join('');}
+function renderAll(){
+ const lvl=level(),pct=progress(); if($('hubv2-level'))$('hubv2-level').textContent=lvl;if($('hubv2-xp'))$('hubv2-xp').textContent=state.xp.toLocaleString('es-ES');if($('hubv2-coins'))$('hubv2-coins').textContent=state.coins.toLocaleString('es-ES');if($('hubv2-games-played'))$('hubv2-games-played').textContent=state.launches.toLocaleString('es-ES');if($('hubv2-level-progress'))$('hubv2-level-progress').style.width=pct+'%';if($('hubv2-level-caption'))$('hubv2-level-caption').textContent=`${pct} / 100 XP para el siguiente nivel · Nivel ${lvl}`;
+ if($('hubv2-last-game'))$('hubv2-last-game').textContent=state.lastPlayed?`${state.lastPlayedTitle} · ${new Date(state.history[0]?.at||Date.now()).toLocaleString('es-ES')}`:'Todavía no has iniciado ningún juego en este navegador.';
+ if($('hubv2-notification-count'))$('hubv2-notification-count').textContent=state.notifications.filter(n=>!n.read).length;
+ const miss=$('hubv2-daily-mission');if(miss){const left=state.missions.items.filter(m=>!m.done).length;miss.textContent=`Misiones pendientes: ${left} / ${state.missions.items.length}`;}
+ renderFavorites();renderMissions();renderAchievements();renderCosmetics();renderCompetitive();renderHighlights();renderEvents();renderPoll();
+ document.querySelectorAll('[data-hub-fav]').forEach(btn=>{const on=state.favorites.includes(btn.dataset.hubFav);btn.textContent=on?'★ Favorito':'☆ Favorito';btn.classList.toggle('gold',on);});
+ const greeting=$('hubv2-greeting');if(greeting){let name='JUGADOR';try{if(typeof usuarioActual!=='undefined'&&usuarioActual?.displayName)name=usuarioActual.displayName;else if(typeof usuarioActual!=='undefined'&&usuarioActual?.email)name=usuarioActual.email.split('@')[0];}catch(_){}greeting.textContent='BIENVENIDO, '+name.toLocaleUpperCase('es-ES');}
+ const account=$('hubv2-account-status');if(account){let signed=false;try{signed=typeof usuarioActual!=='undefined'&&!!usuarioActual;}catch(_){}account.textContent=signed?'Sesión iniciada: amigos, mensajes y llamadas usan Firebase.':'Modo invitado: progreso, favoritos y herramientas locales disponibles.';}
+ const status=$('hubv2-user-status');if(status)status.value=state.status||'online';const priv=$('hubv2-private-profile');if(priv)priv.checked=!!state.privateProfile;const motion=$('hubv2-reduced-motion');if(motion)motion.checked=!!state.reducedMotion;const theme=$('hubv2-theme');if(theme)theme.value=state.theme||'red';
+}
+function renderMissions(){const host=$('hubv2-missions');if(!host)return;dailyMissions();host.innerHTML=state.missions.items.map(m=>`<div class="hubv2-list-item"><div><b>${safe(m.title)}</b><small>${safe(m.desc)} · ${m.xp} XP</small></div><button class="hubv2-btn ${m.done?'ghost':'alt'}" ${m.done?'disabled':''} data-hub-mission="${safe(m.id)}">${m.done?'Completada':'Ver objetivo'}</button></div>`).join('');}
+function renderAchievements(){const host=$('hubv2-achievements');if(!host)return;const all=[['first-game','🎮','Primer juego','Inicia un juego.'],['ten-launches','🔥','Jugador habitual','Inicia diez juegos.'],['favorite-one','⭐','Coleccionista','Guarda un juego favorito.'],['creator-one','🎬','Creador','Añade un destacado.'],['event-one','📅','Organizador','Crea un evento.']];host.innerHTML=all.map(([id,ic,t,d])=>{const ok=state.achievements.includes(id);return `<div class="hubv2-list-item"><span>${ic} ${safe(t)}<small>${safe(d)}</small></span><span class="hubv2-badge">${ok?'DESBLOQUEADO':'BLOQUEADO'}</span></div>`}).join('');}
+function renderCosmetics(){const host=$('hubv2-cosmetics');if(!host)return;host.innerHTML=`<span class="hubv2-chip">Nivel ${level()}</span> <span class="hubv2-chip">${state.coins} monedas</span> <span class="hubv2-chip">${state.favorites.length} favoritos</span> <span class="hubv2-chip">${(state.cosmetics||[]).length} cosméticos</span> ${(state.cosmetics||[]).map(x=>`<span class="hubv2-chip">${safe(x)}</span>`).join('')}`;}
+function renderCompetitive(){const t=$('hubv2-tournaments');if(t)t.innerHTML=state.tournaments.length?state.tournaments.map(x=>`<div class="hubv2-list-item"><span><b>${safe(x.name)}</b><small>${safe(x.game)} · ${x.players} inscritos · ${safe(x.date)}</small></span><button class="hubv2-btn alt" data-hub-join-tournament="${safe(x.id)}">Inscribirme</button></div>`).join(''):'<p class="hubv2-muted">Todavía no hay torneos creados en este dispositivo.</p>';
+ const team=$('hubv2-teams');if(team)team.innerHTML=state.teams.length?state.teams.map(x=>`<div class="hubv2-list-item"><span><b>${safe(x.name)}</b><small>${safe(x.game)} · creado ${safe(x.date)}</small></span><span class="hubv2-badge">LOCAL</span></div>`).join(''):'<p class="hubv2-muted">Aún no has creado ningún equipo.</p>';
+ const lb=$('hubv2-leaderboard');if(lb){const sorted=state.history.reduce((a,x)=>{a[x.id]=(a[x.id]||0)+1;return a;},{});const rows=Object.entries(sorted).sort((a,b)=>b[1]-a[1]).slice(0,6);lb.innerHTML=rows.length?rows.map(([id,n],i)=>`<div class="hubv2-list-item"><span>#${i+1} ${safe(gameTitles[id]||id)}</span><b>${n} partidas</b></div>`).join(''):'<p class="hubv2-muted">Juega para generar tus primeras estadísticas.</p>';}
+}
+function renderHighlights(){const host=$('hubv2-highlights');if(!host)return;host.innerHTML=state.highlights.length?state.highlights.map(x=>`<div class="hubv2-list-item"><span><b>${safe(x.title)}</b><small>${safe(x.url)}</small></span><a class="hubv2-btn alt" href="${safe(x.url)}" target="_blank" rel="noopener noreferrer">Abrir</a></div>`).join(''):'<p class="hubv2-muted">No has añadido clips destacados.</p>';}
+function renderEvents(){const host=$('hubv2-events-list');if(!host)return;host.innerHTML=state.events.length?state.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="hubv2-list-item"><span><b>${safe(x.name)}</b><small>${safe(x.date)}</small></span><button class="hubv2-btn ghost" data-hub-delete-event="${safe(x.id)}">Eliminar</button></div>`).join(''):'<p class="hubv2-muted">No hay eventos personales guardados.</p>';const goal=$('hubv2-global-goal');if(goal)goal.textContent=`${Math.min(100,state.goal||0)} / 100`;const bar=$('hubv2-global-goal-bar');if(bar)bar.style.width=Math.min(100,state.goal||0)+'%';}
+function renderPoll(){const host=$('hubv2-poll-options');if(!host)return;const opts=['Más juegos nuevos','Más contenido para LITORAL 89','Más contenido para VÉRTICE','Más torneos competitivos'];host.innerHTML=opts.map((x,i)=>`<button class="hubv2-btn ghost" style="text-align:left" data-hub-vote="${i}">${safe(x)}</button>`).join('');const result=$('hubv2-poll-result');if(result)result.textContent=state.poll==null?'Vota una vez en este navegador.':'Tu voto local: '+opts[state.poll];}
+function openExtraDoc(id){
+ const configs={
+ racing:{title:'Driuk Racing',body:'<p id="status">Pulsa ESPACIO para empezar. Usa ← → o A / D para cambiar de carril.</p><canvas id="game" width="800" height="470"></canvas><div class="actions"><button id="start">Empezar / reiniciar</button><span>Récord local: <b id="best">0</b></span></div>',script:`(()=>{const c=document.getElementById('game'),x=c.getContext('2d'),s=document.getElementById('status'),bestEl=document.getElementById('best');let player=1,obs=[],score=0,speed=5,run=false,last=0,keys={};let best=Number(localStorage.getItem('driuk_racing_best')||0);bestEl.textContent=best;function reset(){player=1;obs=[];score=0;speed=5;run=true;last=0;s.textContent='¡A correr!';requestAnimationFrame(loop)}function loop(t){if(!run)return;let dt=Math.min(.04,(t-last)/1000||.016);last=t;score+=dt*12;speed=5+Math.min(6,score/100);if(Math.random()<dt*1.1)obs.push({lane:Math.floor(Math.random()*3),y:-50});obs.forEach(o=>o.y+=speed*60*dt);obs=obs.filter(o=>o.y<510);if(obs.some(o=>o.lane===player&&o.y>355&&o.y<435)){run=false;let v=Math.floor(score);if(v>best){best=v;localStorage.setItem('driuk_racing_best',best)}bestEl.textContent=best;s.textContent='Carrera terminada · '+v+' puntos. Pulsa reiniciar.'}draw();requestAnimationFrame(loop)}function draw(){x.fillStyle='#101820';x.fillRect(0,0,800,470);x.fillStyle='#222d39';x.fillRect(180,0,440,470);x.strokeStyle='#d2dce4';x.setLineDash([25,20]);x.lineWidth=4;x.beginPath();x.moveTo(326,0);x.lineTo(326,470);x.moveTo(473,0);x.lineTo(473,470);x.stroke();x.setLineDash([]);obs.forEach(o=>{x.fillStyle='#ff5a47';x.fillRect(205+o.lane*147,o.y,74,45);x.fillStyle='#ffb3a5';x.fillRect(214+o.lane*147,o.y+8,56,12)});x.fillStyle='#00e5ff';x.beginPath();x.roundRect(205+player*147,380,70,62,12);x.fill();x.fillStyle='#fff';x.font='bold 20px Arial';x.fillText('PUNTOS '+Math.floor(score),25,35)}addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','a','d',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')player=Math.max(0,player-1);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')player=Math.min(2,player+1);if(e.code==='Space'&&!run)reset()});document.getElementById('start').onclick=reset;draw()})();`},
+ aimchallenge:{title:'Driuk Aim Challenge',body:'<p id="status">30 segundos · Haz clic en los objetivos. Pulsa INICIAR para comenzar.</p><canvas id="game" width="800" height="450"></canvas><div class="actions"><button id="start">Iniciar entrenamiento</button><span>Aciertos: <b id="hits">0</b> · Fallos: <b id="miss">0</b> · Tiempo: <b id="time">30</b>s</span></div>',script:`(()=>{const c=document.getElementById('game'),x=c.getContext('2d'),st=document.getElementById('status');let target=null,h=0,m=0,time=30,run=false,timer=null;function spawn(){target={x:35+Math.random()*730,y:35+Math.random()*380,r:17+Math.random()*8}}function draw(){x.fillStyle='#09131d';x.fillRect(0,0,800,450);if(target){x.fillStyle='#f04e69';x.beginPath();x.arc(target.x,target.y,target.r,0,Math.PI*2);x.fill();x.strokeStyle='#ffe2e6';x.lineWidth=3;x.beginPath();x.arc(target.x,target.y,target.r*.55,0,Math.PI*2);x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(target.x,target.y,3,0,Math.PI*2);x.fill()}}function start(){clearInterval(timer);h=0;m=0;time=30;run=true;document.getElementById('hits').textContent=h;document.getElementById('miss').textContent=m;document.getElementById('time').textContent=time;st.textContent='¡Apunta con precisión!';spawn();draw();timer=setInterval(()=>{time--;document.getElementById('time').textContent=time;if(time<=0){clearInterval(timer);run=false;target=null;draw();st.textContent='Fin · '+h+' aciertos · '+m+' fallos · precisión '+(h+m?Math.round(h/(h+m)*100):0)+'%';}},1000)}c.addEventListener('click',e=>{if(!run||!target)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*800/r.width,py=(e.clientY-r.top)*450/r.height;if(Math.hypot(px-target.x,py-target.y)<=target.r){h++;spawn()}else m++;document.getElementById('hits').textContent=h;document.getElementById('miss').textContent=m;draw()});document.getElementById('start').onclick=start;draw()})();`},
+ football:{title:'Driuk Football',body:'<p id="status">Tienes cinco penaltis. Haz clic en el punto de la portería donde quieres lanzar.</p><canvas id="game" width="800" height="460"></canvas><div class="actions"><button id="start">Nueva tanda</button><span>Goles: <b id="goals">0</b> · Tiros: <b id="shots">0</b> / 5</span></div>',script:`(()=>{const c=document.getElementById('game'),x=c.getContext('2d'),st=document.getElementById('status');let goals=0,shots=0,keeper=400,ball=null,run=false;function draw(){x.fillStyle='#155c3b';x.fillRect(0,0,800,460);x.strokeStyle='#eef7e8';x.lineWidth=8;x.strokeRect(180,25,440,170);x.strokeRect(200,45,400,150);x.fillStyle='#f4f7fb';x.fillRect(keeper-55,115,110,24);x.fillStyle='#f6d29a';x.beginPath();x.arc(keeper,125,18,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(400,390,13,0,7);x.fill();x.fillStyle='#fff';x.font='bold 22px Arial';x.fillText('Dispara a la portería',280,250);if(ball){x.fillStyle='#ffcc55';x.beginPath();x.arc(ball.x,ball.y,11,0,7);x.fill()}}function reset(){goals=0;shots=0;ball=null;run=true;keeper=400;update();st.textContent='Elige un punto dentro de la portería.';draw()}function update(){document.getElementById('goals').textContent=goals;document.getElementById('shots').textContent=shots}function kick(px,py){if(!run||ball||shots>=5)return;shots++;keeper=260+Math.random()*280;ball={x:400,y:390,tx:px,ty:Math.max(50,Math.min(185,py)),t:0};function frame(){if(!ball)return;ball.t=Math.min(1,ball.t+.045);ball.x=400+(ball.tx-400)*ball.t;ball.y=390+(ball.ty-390)*ball.t-Math.sin(Math.PI*ball.t)*55;draw();if(ball.t<1){requestAnimationFrame(frame);return}const scored=Math.abs(ball.tx-keeper)>62; if(scored)goals++;ball=null;update();st.textContent=scored?'¡GOOOL!':'¡Parada del portero!';draw();if(shots===5){run=false;st.textContent='Tanda finalizada · '+goals+' goles de 5.'}}requestAnimationFrame(frame)}c.addEventListener('click',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*800/r.width,py=(e.clientY-r.top)*460/r.height;if(px>=180&&px<=620&&py>=25&&py<=195)kick(px,py)});document.getElementById('start').onclick=reset;draw()})();`},
+ survival:{title:'Driuk Survival',body:'<p>Sobrevive el mayor número de días gestionando tus recursos. Cada acción consume energía.</p><div class="stats"><b>Día <span id="day">1</span></b><b>❤️ Salud <span id="hp">100</span></b><b>⚡ Energía <span id="energy">100</span></b><b>🥫 Comida <span id="food">3</span></b><b>🪵 Madera <span id="wood">0</span></b></div><div class="actions"><button id="gather">Explorar y recoger</button><button id="craft">Construir refugio</button><button id="eat">Comer</button><button id="rest">Descansar / pasar día</button><button id="reset">Nueva partida</button></div><p id="status">Explora el bosque y prepara recursos para el siguiente día.</p><div id="log" class="log"></div>',script:`(()=>{let s={day:1,hp:100,energy:100,food:3,wood:0,shelter:0};const $=id=>document.getElementById(id);function render(msg){$('day').textContent=s.day;$('hp').textContent=s.hp;$('energy').textContent=s.energy;$('food').textContent=s.food;$('wood').textContent=s.wood;$('status').textContent=msg;$('log').innerHTML='';}function check(){if(s.hp<=0){s.hp=0;$('status').textContent='La partida termina en el día '+s.day+'. Pulsa Nueva partida para volver a intentarlo.';['gather','craft','eat','rest'].forEach(id=>$(id).disabled=true);return false}return true}function gather(){if(!check())return;if(s.energy<15)return render('No tienes energía suficiente. Descansa.');s.energy-=15;const f=1+Math.floor(Math.random()*2),w=1+Math.floor(Math.random()*3);s.food+=f;s.wood+=w;const event=Math.random();if(event<.22)s.hp-=8;render('Exploración: +'+f+' comida, +'+w+' madera.'+(event<.22?' Un tropiezo te hizo perder 8 de salud.':''));check()}function craft(){if(!check())return;if(s.wood<5)return render('Necesitas 5 unidades de madera.');s.wood-=5;s.shelter++;render('Has mejorado tu refugio al nivel '+s.shelter+'. Reduce riesgos al pasar la noche.')}function eat(){if(!check())return;if(s.food<1)return render('No queda comida.');s.food--;s.hp=Math.min(100,s.hp+22);render('Has recuperado salud.')}function rest(){if(!check())return;s.day++;s.energy=100;s.hp-=Math.max(0,12-s.shelter*3);if(s.food>0){s.food--;s.hp=Math.min(100,s.hp+8)}else s.hp-=10;render('Día '+s.day+': has descansado. Revisa comida y refugio.');check()}function reset(){s={day:1,hp:100,energy:100,food:3,wood:0,shelter:0};['gather','craft','eat','rest'].forEach(id=>$(id).disabled=false);render('Nueva expedición iniciada.')}$('gather').onclick=gather;$('craft').onclick=craft;$('eat').onclick=eat;$('rest').onclick=rest;$('reset').onclick=reset;render('Explora, fabrica y administra tus recursos.');})();`},
+ tactics:{title:'Driuk Tactics',body:'<p>Selecciona una unidad azul y pulsa una casilla vecina para moverte o atacar. Tras cada acción, la IA responde.</p><canvas id="game" width="700" height="420"></canvas><div class="actions"><button id="reset">Reiniciar combate</button><span id="status">Tu turno</span></div>',script:`(()=>{const c=document.getElementById('game'),x=c.getContext('2d'),status=document.getElementById('status'),cols=7,rows=6,size=60;let units=[] ,selected=null,turn=true,over=false;function reset(){units=[{x:1,y:2,hp:3,team:0},{x:1,y:4,hp:3,team:0},{x:5,y:2,hp:3,team:1},{x:5,y:4,hp:3,team:1}];selected=null;turn=true;over=false;status.textContent='Tu turno: elige una unidad azul.';draw()}function draw(){x.fillStyle='#0c1721';x.fillRect(0,0,700,420);for(let y=0;y<rows;y++)for(let xx=0;xx<cols;xx++){x.fillStyle=(xx+y)%2?'#203543':'#172a36';x.fillRect(xx*size,y*size,size-2,size-2)}units.forEach(u=>{x.fillStyle=u.team?'#ff5367':'#37d5ee';x.beginPath();x.arc(u.x*size+30,u.y*size+30,20,0,7);x.fill();x.fillStyle='#fff';x.font='bold 13px Arial';x.fillText(u.hp,u.x*size+25,u.y*size+35);if(selected===u){x.strokeStyle='#ffe47a';x.lineWidth=4;x.strokeRect(u.x*size+4,u.y*size+4,52,52)}})}function finish(){const a=units.filter(u=>u.team===0),b=units.filter(u=>u.team===1);if(!a.length||!b.length){over=true;status.textContent=a.length?'¡Victoria táctica!':'Derrota táctica.';return true}return false}function ai(){if(finish())return;const foes=units.filter(u=>u.team===0),bots=units.filter(u=>u.team===1);for(const b of bots){let target=foes.slice().sort((p,q)=>(Math.abs(p.x-b.x)+Math.abs(p.y-b.y))-(Math.abs(q.x-b.x)+Math.abs(q.y-b.y)))[0];if(!target)break;const d=Math.abs(target.x-b.x)+Math.abs(target.y-b.y);if(d===1){target.hp--;if(target.hp<=0)units=units.filter(u=>u!==target)}else{const dx=Math.sign(target.x-b.x),dy=dx===0?Math.sign(target.y-b.y):0;const nx=b.x+dx,ny=b.y+dy;if(!units.some(u=>u.x===nx&&u.y===ny)){b.x=nx;b.y=ny}}}finish();if(!over)status.textContent='Tu turno.';draw()}c.addEventListener('click',e=>{if(!turn||over)return;const r=c.getBoundingClientRect(),xx=Math.floor((e.clientX-r.left)*700/r.width/size),yy=Math.floor((e.clientY-r.top)*420/r.height/size);if(xx<0||xx>=cols||yy<0||yy>=rows)return;const u=units.find(v=>v.x===xx&&v.y===yy);if(u&&u.team===0){selected=u;draw();return}if(!selected)return;if(u&&u.team===1){if(Math.abs(u.x-selected.x)+Math.abs(u.y-selected.y)===1){u.hp--;if(u.hp<=0)units=units.filter(v=>v!==u);selected=null;if(!finish())ai()}else status.textContent='Para atacar debes estar junto al enemigo.';draw();return}const d=Math.abs(xx-selected.x)+Math.abs(yy-selected.y);if(!u&&d===1){selected.x=xx;selected.y=yy;selected=null;if(!finish())ai();draw()}else status.textContent='Solo puedes moverte a una casilla libre vecina.'});$('reset').onclick=reset;reset()})();`}
+ };
+ const cfg=configs[id];if(!cfg)return '';
+ const style='<style>body{margin:0;background:#07121b;color:#eaf4f5;font:15px system-ui,Arial;padding:18px}h1{color:#61e0d6;margin:0 0 8px}p{color:#b4c7cf;line-height:1.5}canvas{display:block;width:100%;max-width:800px;height:auto;background:#111d27;border:1px solid #3c6670;border-radius:12px;touch-action:manipulation}.actions,.stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.stats b{background:#152733;padding:10px;border-radius:8px}.actions button{background:#54dfd1;border:0;color:#06181b;padding:10px 14px;border-radius:8px;font-weight:900;cursor:pointer}.log{margin-top:10px;color:#a9bac7}.actions span{color:#9fc1c2}</style>';
+ return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+style+'</head><body><h1>'+cfg.title+'</h1>'+cfg.body+'<scr'+'ipt>'+cfg.script+'</scr'+'ipt></body></html>';
+}
+const originalOpen=window.openEmbeddedGame;
+window.openEmbeddedGame=function(id,title){
+ if(['racing','aimchallenge','football','survival','tactics'].includes(id)){
+   const stage=$('driuk-game-stage'),frame=$('embedded-game-frame');if(!stage||!frame){hubToast('No se encontró el reproductor.');return;}
+   const doc=openExtraDoc(id);if(!doc){hubToast('No se pudo cargar el juego.');return;}
+   frame.srcdoc=doc;frame.title=title||gameTitles[id];$('embedded-game-title').textContent=title||gameTitles[id];stage.hidden=false;stage.scrollIntoView({behavior:'smooth',block:'start'});try{localStorage.setItem('driukLastPlayedGame',id);}catch(_){}recordLaunch(id,title||gameTitles[id]);completeMission('play');return;
+ }
+ if(typeof originalOpen==='function'){originalOpen(id,title);recordLaunch(id,title||gameTitles[id]||id);completeMission('play');}
+};
+window.hubv2ContinuePlaying=function(){const id=state.lastPlayed||localStorage.getItem('driukLastPlayedGame')||'litoral';const title=gameTitles[id]||state.lastPlayedTitle||'Juego';window.openEmbeddedGame(id,title);};
+window.hubv2ClearSearch=function(){const i=$('hubv2-global-search');if(i)i.value='';hubv2Search('');};
+function hubv2Search(q){q=q.trim().toLowerCase();let count=0;document.querySelectorAll('.hubv2-search-item,.driuk-game-card,.driuk-tool-card').forEach(el=>{const hit=!q||(el.dataset.search||el.textContent).toLowerCase().includes(q);el.style.display=hit?'':'none';if(hit)count++;});const r=$('hubv2-search-results');if(r)r.textContent=q?`${count} resultados en el catálogo extendido.`:'Puedes buscar en juegos y módulos del portal.';}
+window.hubv2ShowNotifications=function(){const m=$('hubv2-notifications-modal'),host=$('hubv2-notifications-list');if(host)host.innerHTML=state.notifications.length?state.notifications.map(n=>`<div class="hubv2-list-item"><span><b>${safe(n.title)}</b><small>${safe(n.body)} · ${safe(n.at)}</small></span><span class="hubv2-badge">${n.read?'LEÍDO':'NUEVO'}</span></div>`).join(''):'<p class="hubv2-muted">No tienes avisos.</p>';m?.classList.add('open');};
+window.hubv2CloseNotifications=function(){$('hubv2-notifications-modal')?.classList.remove('open');};
+window.hubv2MarkNotificationsRead=function(){state.notifications.forEach(n=>n.read=true);save();hubv2ShowNotifications();};
+window.hubv2CreateTournament=function(){const name=$('hubv2-tournament-name').value.trim(),game=$('hubv2-tournament-game').value;if(!name)return hubToast('Escribe un nombre para el torneo.');state.tournaments.push({id:'t'+Date.now(),name,game,players:1,date:new Date().toLocaleDateString('es-ES')});$('hubv2-tournament-name').value='';addXP(15,'Has organizado un torneo');save();};
+window.hubv2CreateTeam=function(){const name=$('hubv2-team-name').value.trim(),game=$('hubv2-team-game').value;if(!name)return hubToast('Escribe un nombre para el equipo.');state.teams.push({id:'c'+Date.now(),name,game,date:new Date().toLocaleDateString('es-ES')});$('hubv2-team-name').value='';addXP(10,'Has creado un equipo');save();};
+window.hubv2AddHighlight=function(){const url=$('hubv2-highlight-url').value.trim(),title=$('hubv2-highlight-title').value.trim()||'Clip destacado';try{const u=new URL(url);if(u.protocol!=='https:')throw 0;state.highlights.unshift({url:u.href,title});state.highlights=state.highlights.slice(0,20);$('hubv2-highlight-url').value='';$('hubv2-highlight-title').value='';awardAchievement('creator-one','Creador','Has añadido un contenido destacado.');notify('Nuevo destacado',title);save();}catch(_){hubToast('Introduce un enlace HTTPS válido.');}};
+window.hubv2AddEvent=function(){const name=$('hubv2-event-name').value.trim(),date=$('hubv2-event-date').value;if(!name||!date)return hubToast('Completa el nombre y la fecha.');state.events.push({id:'e'+Date.now(),name,date});$('hubv2-event-name').value='';awardAchievement('event-one','Organizador','Has creado un evento.');notify('Evento guardado',name+' · '+date);save();};
+window.hubv2UnlockTheme=function(){if(state.coins<150)return hubToast('Necesitas 150 monedas.');state.coins-=150;state.cosmetics=state.cosmetics||[];if(!state.cosmetics.includes('Título: Veterano Driuk'))state.cosmetics.push('Título: Veterano Driuk');notify('Cosmético desbloqueado','Título: Veterano Driuk');save();hubToast('Título cosmético desbloqueado.');};
+window.hubv2SetTheme=function(value){state.theme=value;const colors={red:['#ff1e38','#00e5ff'],cyan:['#00cfe8','#73f1ed'],purple:['#b66cff','#ff7be5'],green:['#5cdb83','#b5f27a'],gold:['#e8bb55','#ffe39b']};const c=colors[value]||colors.red;document.documentElement.style.setProperty('--hub-accent',c[0]);document.documentElement.style.setProperty('--hub-accent2',c[1]);const p=$('hubv2-theme-preview');if(p)p.style.background=`linear-gradient(120deg,${c[0]},${c[1]})`;save();};
+window.hubv2SetReducedMotion=function(v){state.reducedMotion=!!v;document.documentElement.classList.toggle('hubv2-reduced-motion',!!v);save();};
+window.hubv2SetPrivacy=function(v){state.privateProfile=!!v;save();hubToast('Preferencia local guardada. No modifica la visibilidad de Firebase.');};
+window.hubv2SaveProfileLocal=function(){state.bio=$('hubv2-bio')?.value.slice(0,180)||'';const raw=$('hubv2-banner-url')?.value.trim()||'';try{const u=new URL(raw);state.banner=u.protocol==='https:'?u.href:'';}catch(_){state.banner='';}save();hubToast('Biografía y banner guardados localmente.');};
+window.hubv2SetStatus=function(v){state.status=v;if(presenceRef)presenceRef.set({state:v==='invisible'?'offline':v,lastSeen:Date.now()}).catch(()=>{});save();hubToast('Estado guardado.');};
+window.hubv2RunWebLatency=async function(){const btn=$('hubv2-ping-button'),out=$('hubv2-ping-result');if(btn)btn.disabled=true;if(out)out.textContent='Midiendo…';try{const start=performance.now();await fetch(location.href.split('#')[0]+'?driuk_probe='+Date.now(),{method:'GET',cache:'no-store',mode:'same-origin'});const ms=Math.round(performance.now()-start);if(out)out.textContent=ms+' ms';}catch(e){if(out)out.textContent='No disponible';}finally{if(btn)btn.disabled=false;}};
+window.hubv2UpdateCrosshair=function(){const el=$('hubv2-crosshair');if(!el)return;el.style.setProperty('--cross-color',$('hubv2-cross-color').value);el.style.setProperty('--cross-length',$('hubv2-cross-length').value+'px');el.style.setProperty('--cross-gap',$('hubv2-cross-gap').value+'px');el.style.setProperty('--cross-thickness',$('hubv2-cross-thickness').value+'px');};
+window.hubv2CopyCrosshair=function(){const data={color:$('hubv2-cross-color').value,length:$('hubv2-cross-length').value,gap:$('hubv2-cross-gap').value,thickness:$('hubv2-cross-thickness').value};const text=JSON.stringify(data,null,2);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>hubToast('Configuración de mira copiada.')).catch(()=>hubToast(text));else hubToast(text);};
+window.hubv2SavePC=function(){state.pc={cpu:$('hubv2-pc-cpu').value.trim(),gpu:$('hubv2-pc-gpu').value.trim(),ram:$('hubv2-pc-ram').value,monitor:$('hubv2-pc-monitor').value.trim()};save();$('hubv2-pc-status').textContent='Setup guardado en este navegador.';};
+window.hubv2ExportData=function(){const blob=new Blob([JSON.stringify({version:3,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='driuk-hub-backup.json';a.click();URL.revokeObjectURL(a.href);};
+window.hubv2ImportData=function(e){const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data.state||typeof data.state!=='object')throw 0;state={...defaults,...data.state};save();hubToast('Copia de seguridad importada.');}catch(_){hubToast('El archivo no es una copia válida de Driuk Hub.');}};reader.readAsText(file);e.target.value='';};
+window.hubv2ResetData=function(){if(!confirm('¿Restablecer XP, logros, favoritos, torneos y ajustes locales? Esta acción no se puede deshacer.'))return;localStorage.removeItem(KEY);state={...defaults};dailyMissions();save();hubToast('Progreso local restablecido.');};
+window.hubv2InstallApp=async function(){if(!installPrompt)return;installPrompt.prompt();const result=await installPrompt.userChoice;$('hubv2-install-status').textContent=result.outcome==='accepted'?'Instalación aceptada por el navegador.':'Instalación cancelada.';installPrompt=null;$('hubv2-install-button').disabled=true;};
+function renderFriendPresence(){document.querySelectorAll('#friends-list .friend-card').forEach(card=>{const btn=card.querySelector('.friend-card-actions button[onclick^="openFriendChat"]');const match=btn?.getAttribute('onclick')?.match(/openFriendChat\('([^']+)'\)/);if(!match)return;const uid=match[1],small=card.querySelector('.friend-card-main small');if(!small)return;let badge=small.querySelector('.hubv2-presence');if(!badge){badge=document.createElement('span');badge.className='hubv2-presence';small.appendChild(document.createTextNode(' · '));small.appendChild(badge);}const status=friendPresence[uid]?.state||'offline';badge.textContent=status==='online'?'● En línea':status==='busy'?'● Ocupado':status==='away'?'● Ausente':'○ Desconectado';badge.style.color=status==='online'?'#62e6a1':status==='busy'?'#ffbf68':status==='away'?'#aab7c5':'#758795';});const count=Object.values(friendPresence).filter(x=>x.state==='online').length;if($('hubv2-platform-status'))$('hubv2-platform-status').textContent=count?`${count} amigo(s) conectado(s)`:'Portal cargado';}
+function watchFriendsPresence(user){if(friendPresenceRef&&friendPresenceCallback){try{friendPresenceRef.off('value',friendPresenceCallback);}catch(_){}}watchedPresence.splice(0).forEach(({ref,cb})=>{try{ref.off('value',cb);}catch(_){}});friendPresenceRef=db.ref('friends/'+user.uid);friendPresenceCallback=snapshot=>{const list=snapshot.val()||{},uids=Object.keys(list);watchedPresence.splice(0).forEach(({ref,cb})=>{try{ref.off('value',cb);}catch(_){}});uids.forEach(uid=>{const ref=db.ref('presence/'+uid);const cb=snap=>{friendPresence[uid]=snap.val()||{state:'offline'};renderFriendPresence();};ref.on('value',cb);watchedPresence.push({ref,cb});});renderFriendPresence();};friendPresenceRef.on('value',friendPresenceCallback);}
+const oldFriendRender=window.renderFriendsList;if(typeof oldFriendRender==='function')window.renderFriendsList=function(){oldFriendRender();renderFriendPresence();};
+function startPresence(user){if(!user||typeof db==='undefined')return;try{const ref=db.ref('presence/'+user.uid);presenceRef=ref;db.ref('.info/connected').on('value',snap=>{if(snap.val()===true){ref.onDisconnect().set({state:'offline',lastSeen:Date.now()});ref.set({state:state.status==='invisible'?'offline':state.status,lastSeen:Date.now()}).catch(()=>{});}});watchFriendsPresence(user);}catch(e){console.warn('Presence no configurada:',e.message);}}
+function setup(){dailyMissions();renderAll();hubv2UpdateCrosshair();if(state.theme)hubv2SetTheme(state.theme);if(state.pc){for(const [k,id] of [['cpu','hubv2-pc-cpu'],['gpu','hubv2-pc-gpu'],['ram','hubv2-pc-ram'],['monitor','hubv2-pc-monitor']])if($(id))$(id).value=state.pc[k]||'';}if($('hubv2-bio'))$('hubv2-bio').value=state.bio||'';if($('hubv2-banner-url'))$('hubv2-banner-url').value=state.banner||'';
+ const last=state.lastPlayed||localStorage.getItem('driukLastPlayedGame');if(last&&$('hubv2-last-game')&&!state.lastPlayed){state.lastPlayed=last;state.lastPlayedTitle=gameTitles[last]||last;save();}
+ document.addEventListener('click',e=>{const fav=e.target.closest('[data-hub-fav]');if(fav){const id=fav.dataset.hubFav;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];if(state.favorites.length)awardAchievement('favorite-one','Coleccionista','Has guardado un favorito.');addXP(5,'Favorito actualizado');save();}
+ const play=e.target.closest('[data-hub-play]');if(play)window.openEmbeddedGame(play.dataset.hubPlay,gameTitles[play.dataset.hubPlay]);
+ const mission=e.target.closest('[data-hub-mission]');if(mission){const item=state.missions.items.find(x=>x.id===mission.dataset.hubMission);if(item?.id==='tool'){completeMission('tool');$('hubv2-tools').scrollIntoView({behavior:'smooth'});}else if(item?.id==='favorite'){if(state.favorites.length)completeMission('favorite');else hubToast('Guarda un juego como favorito para completar la misión.');}else completeMission(item.id);}
+ const join=e.target.closest('[data-hub-join-tournament]');if(join){const item=state.tournaments.find(x=>x.id===join.dataset.hubJoinTournament);if(item){item.players++;addXP(5,'Inscripción a torneo');save();}}
+ const del=e.target.closest('[data-hub-delete-event]');if(del){state.events=state.events.filter(x=>x.id!==del.dataset.hubDeleteEvent);save();}
+ const vote=e.target.closest('[data-hub-vote]');if(vote){if(state.poll!==null)return hubToast('Ya has votado desde este navegador.');state.poll=Number(vote.dataset.hubVote);addXP(5,'Voto comunitario');save();}
+ });
+ $('hubv2-global-search')?.addEventListener('input',e=>hubv2Search(e.target.value));
+ $('hubv2-notifications-modal')?.addEventListener('click',e=>{if(e.target.id==='hubv2-notifications-modal')hubv2CloseNotifications();});
+ $('hubv2-import-file')?.addEventListener('change',()=>{});
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./service-worker.js').then(()=>{if($('hubv2-platform-status'))$('hubv2-platform-status').textContent='Portal y caché PWA listos';}).catch(err=>console.warn('PWA:',err));}
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;const b=$('hubv2-install-button');if(b)b.disabled=false;$('hubv2-install-status').textContent='Este navegador permite instalar la aplicación.';});
+ window.addEventListener('appinstalled',()=>{if($('hubv2-install-status'))$('hubv2-install-status').textContent='Driuk Gaming Hub se ha instalado.';});
+ const online=()=>{if($('hubv2-network-status'))$('hubv2-network-status').textContent=navigator.onLine?'Conectado · funciones online disponibles':'Sin conexión · solo caché y datos locales';};window.addEventListener('online',online);window.addEventListener('offline',online);online();
+ if(typeof auth!=='undefined'&&auth?.onAuthStateChanged)auth.onAuthStateChanged(user=>{if(user)startPresence(user);else{if(friendPresenceRef&&friendPresenceCallback){try{friendPresenceRef.off('value',friendPresenceCallback);}catch(_){}}watchedPresence.splice(0).forEach(({ref,cb})=>{try{ref.off('value',cb);}catch(_){}});presenceRef=null;friendPresenceRef=null;friendPresenceCallback=null;Object.keys(friendPresence).forEach(k=>delete friendPresence[k]);}});
+}
+setup();
+})();
+</script>
 
 </body>
 </html>

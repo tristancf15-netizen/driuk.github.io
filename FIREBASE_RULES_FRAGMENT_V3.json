@@ -1,0 +1,9 @@
+{
+  "presence": {
+    "$uid": {
+      ".read": "auth != null && (auth.uid === $uid || root.child('friends').child(auth.uid).child($uid).exists())",
+      ".write": "auth != null && auth.uid === $uid",
+      ".validate": "newData.hasChildren(['state','lastSeen']) && newData.child('state').isString() && newData.child('lastSeen').isNumber()"
+    }
+  }
+}
