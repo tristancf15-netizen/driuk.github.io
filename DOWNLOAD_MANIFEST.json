@@ -1,94 +1,36 @@
 {
-  "site": "Driuk Gaming Hub 4.0 — Driuk Infinity",
-  "platform": "GitHub Pages static site",
-  "entrypoint": "index.html",
-  "embedded_games": [
-    {
-      "name": "LITORAL 89",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "VÉRTICE: El Pulso de las Dos Mareas",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Último Minuto: El Nueve Improbable",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Racing",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Aim Challenge",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Football",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Survival",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Tactics",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Galaxy prototype",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk City prototype",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Kingdoms prototype",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Mystery prototype",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Runner prototype",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Basketball prototype",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Detective prototype",
-      "embedded_in": "index.html"
-    },
-    {
-      "name": "Driuk Party Games prototype",
-      "embedded_in": "index.html"
-    }
-  ],
-  "modules": [
-    "Launcher 2.0",
-    "Social 2.0 local extensions",
-    "Voice / Party planning",
-    "Universe 2.0 store + inventory bridge",
-    "Competitive local tournaments and teams",
-    "Game Studio tilemap editor",
-    "Workshop local project cards",
-    "Creator Hub local highlights",
-    "AI local templates",
-    "Tools Lab",
-    "Events and Festival local planner",
-    "News and Radar local editorial entries",
-    "Marketplace local cosmetics",
-    "Clubs local communities",
-    "Academy local progress",
-    "TV YouTube library",
-    "Plaza and World Map",
-    "Museum and Hall of Fame",
-    "Wrapped",
-    "Admin local health diagnostics"
+  "site": "Driuk Gaming Hub 5.0 — Infinity OS",
+  "version": "5.0",
+  "deployment": "GitHub Pages static site",
+  "games_embedded_in_index_html": true,
+  "game_html_files_required": false,
+  "games": [
+    "LITORAL 89",
+    "VÉRTICE: El Pulso de las Dos Mareas",
+    "Último Minuto: El Nueve Improbable",
+    "Driuk Racing",
+    "Driuk Aim Challenge",
+    "Driuk Football",
+    "Driuk Survival",
+    "Driuk Tactics",
+    "Driuk Galaxy",
+    "Driuk City",
+    "Driuk Kingdoms",
+    "Driuk Mystery",
+    "Driuk Runner",
+    "Driuk Basketball",
+    "Driuk Detective",
+    "Driuk Party Games",
+    "Driuk Ocean",
+    "Driuk Rail",
+    "Driuk Flight",
+    "Driuk Court",
+    "Driuk Restaurant",
+    "Driuk Farm",
+    "Driuk Robots",
+    "Driuk Summit",
+    "Driuk Cards",
+    "Driuk Deep"
   ],
   "applications": [
     {
@@ -100,21 +42,5 @@
       "path": "optimizer/Driuk_Optimizer_Portable_3.0.4.exe"
     }
   ],
-  "pwa": {
-    "manifest": "manifest.webmanifest",
-    "service_worker": "service-worker.js"
-  },
-  "persistence": {
-    "v3": "localStorage + existing Firebase modules",
-    "v4": "localStorage; no cross-device sync"
-  },
-  "requires_backend": [
-    "group voice / persistent voice rooms",
-    "global leaderboards and trusted tournament results",
-    "shared clubs/posts/workshop/events",
-    "real AI API proxy",
-    "admin moderation and custom claims",
-    "global marketplace transactions",
-    "news provider / CMS"
-  ]
+  "notes": "16 games base V4 + 10 new prototypes. Arcade Network adds a catalog of 30 mini-game concepts; only those marked playable in the app have local playable prototypes. V5 app state is localStorage."
 }

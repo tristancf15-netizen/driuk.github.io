@@ -1,0 +1,14 @@
+DRIUK GAMING HUB 5.0 — INFINITY OS
+
+- Conserva los juegos y módulos originales de Driuk Gaming Hub 4.0.
+- Añade Driuk OS, un escritorio web opcional con ventanas, barra de tareas, menú de inicio y accesos a aplicaciones.
+- Añade Driuk Nexus, Launcher ampliado, Arcade Network de 30 fichas y diez prototipos originales nuevos.
+- Añade Multiplayer Room Planner, Replay local, Game Studio 2.0, Workshop, World, NPC y AI local por plantillas.
+- Añade Arena, Career Journal, Creator Hub, Tools 3.0, Optimizer Center y Academy 2.0.
+- Añade News/Radar editorial, Marketplace cosmético local, Clubs, Music, Live links y Soundboard.
+- Añade Quests, Timeline/Legacy, Smart Match local, Data Lab, Cloud backup, Labs, API docs y Status.
+- Añade Privacy Center, diagnóstico Admin local, Wrapped 2.0, Automations, Calendar, Notes, Search, Festival y accesibilidad.
+- Añade exportación/importación JSON para los datos locales V5, mapas y CSV de actividad.
+- Añade Service Worker PWA same-origin y actualiza el manifiesto.
+- Los juegos siguen integrados dentro de index.html; no se requieren HTML de juego externos.
+- Driuk Optimizer continúa como aplicación independiente descargable para Windows.
