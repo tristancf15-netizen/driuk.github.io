@@ -1,0 +1,226 @@
+{
+  "version": "11.0",
+  "workflows": [
+    {
+      "id": "w01",
+      "name": "Crear juego y pasaporte",
+      "trigger": "Se añade un juego a la biblioteca",
+      "steps": [
+        "Crear ficha de biblioteca local",
+        "Crear pasaporte vinculado",
+        "Añadir evento al historial local"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w02",
+      "name": "Iniciar proyecto conectado",
+      "trigger": "Se crea un proyecto",
+      "steps": [
+        "Crear espacio de trabajo",
+        "Crear tareas iniciales",
+        "Crear nodo en Nexus Graph"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w03",
+      "name": "Importar recurso",
+      "trigger": "Se registra un recurso",
+      "steps": [
+        "Guardar metadatos",
+        "Asociar licencia declarada",
+        "Relacionar con proyecto y escena"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w04",
+      "name": "Preparar versión",
+      "trigger": "Se marca una compilación como candidata",
+      "steps": [
+        "Ejecutar checklist QA",
+        "Comprobar manifiestos",
+        "Generar informe de preparación"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w05",
+      "name": "Publicación de versión",
+      "trigger": "Un administrador aprueba una versión",
+      "steps": [
+        "Actualizar release notes",
+        "Crear ficha de versión",
+        "Publicar estado del lanzamiento"
+      ],
+      "mode": "backend"
+    },
+    {
+      "id": "w06",
+      "name": "Feedback a roadmap",
+      "trigger": "Se recibe una propuesta",
+      "steps": [
+        "Guardar propuesta",
+        "Agrupar por tema",
+        "Revisión humana antes de priorizar"
+      ],
+      "mode": "backend"
+    },
+    {
+      "id": "w07",
+      "name": "Cierre de sesión",
+      "trigger": "El usuario guarda su sesión",
+      "steps": [
+        "Guardar módulos abiertos",
+        "Guardar tareas pendientes",
+        "Crear resumen local"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w08",
+      "name": "Copia selectiva",
+      "trigger": "Se solicita una copia",
+      "steps": [
+        "Seleccionar módulos",
+        "Validar esquema",
+        "Exportar paquete JSON"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w09",
+      "name": "Revisión de extensión",
+      "trigger": "Se importa manifiesto de extensión",
+      "steps": [
+        "Validar campos",
+        "Revisar permisos declarados",
+        "No ejecutar código de terceros"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w10",
+      "name": "Actualización de juego",
+      "trigger": "Se registra una nueva versión de juego",
+      "steps": [
+        "Archivar versión anterior",
+        "Añadir notas",
+        "Vincular incidencias conocidas"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w11",
+      "name": "Crear noche de juego",
+      "trigger": "Se crea evento Game Night",
+      "steps": [
+        "Añadir juegos propuestos",
+        "Crear checklist",
+        "Generar invitaciones cuando exista backend"
+      ],
+      "mode": "hybrid"
+    },
+    {
+      "id": "w12",
+      "name": "Colaboración en proyecto",
+      "trigger": "Se invita a un colaborador",
+      "steps": [
+        "Asignar rol",
+        "Crear tarea",
+        "Registrar evento de auditoría"
+      ],
+      "mode": "backend"
+    },
+    {
+      "id": "w13",
+      "name": "Análisis de retransmisión",
+      "trigger": "Se añaden marcas temporales",
+      "steps": [
+        "Guardar marcas",
+        "Agrupar momentos",
+        "Exportar hoja de análisis"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w14",
+      "name": "Localización de interfaz",
+      "trigger": "Se añade una cadena nueva",
+      "steps": [
+        "Crear clave",
+        "Marcar idiomas pendientes",
+        "Validar longitud en vistas"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w15",
+      "name": "Revisión de activos",
+      "trigger": "Se añade un recurso",
+      "steps": [
+        "Comprobar metadatos",
+        "Revisar licencia declarada",
+        "Marcar recurso sin uso si corresponde"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w16",
+      "name": "Analítica personal",
+      "trigger": "El usuario solicita informe",
+      "steps": [
+        "Leer datos locales autorizados",
+        "Calcular métricas",
+        "Exportar resultados"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w17",
+      "name": "Preparar torneo",
+      "trigger": "Se crea competición",
+      "steps": [
+        "Crear reglamento",
+        "Configurar cuadro",
+        "Solicitar backend para inscripciones/resultados"
+      ],
+      "mode": "hybrid"
+    },
+    {
+      "id": "w18",
+      "name": "Revisión de privacidad",
+      "trigger": "Se concede permiso nuevo",
+      "steps": [
+        "Registrar consentimiento",
+        "Mostrar datos afectados",
+        "Permitir revocación"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w19",
+      "name": "Generar guía de proyecto",
+      "trigger": "Se cierra un hito",
+      "steps": [
+        "Reunir notas vinculadas",
+        "Generar borrador local",
+        "Solicitar revisión humana"
+      ],
+      "mode": "local"
+    },
+    {
+      "id": "w20",
+      "name": "Integración externa",
+      "trigger": "Se conecta un proveedor compatible",
+      "steps": [
+        "Mostrar permisos",
+        "Validar conexión",
+        "Registrar sincronización y errores"
+      ],
+      "mode": "api"
+    }
+  ],
+  "note": "Plantillas y simulaciones locales; las acciones de backend o API necesitan implementación real."
+}

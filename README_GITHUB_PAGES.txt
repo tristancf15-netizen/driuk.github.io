@@ -21,3 +21,7 @@ Archivos principales:
 - D10_GAMES_10.0.json: conceptos de juegos.
 - ROADMAP_10.0_COMPLETE.md: hoja de ruta detallada.
 - BACKEND_SETUP_10.0.md: requisitos de infraestructura.
+
+
+ACTUALIZACIÓN 11.0 — INFINITY OMNIVERSE
+Consulta README_GITHUB_PAGES_11.0.txt y ROADMAP_11.0_COMPLETE.md. La entrada sigue siendo index.html.

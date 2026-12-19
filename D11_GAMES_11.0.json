@@ -1,0 +1,245 @@
+{
+  "version": "11.0",
+  "games": [
+    {
+      "id": "game11-01",
+      "name": "Neon District",
+      "description": "Conducción arcade por una ciudad futurista dividida en distritos.",
+      "genre": "Carreras arcade",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-02",
+      "name": "Skybound Realms",
+      "description": "Exploración de islas flotantes con secretos y desafíos.",
+      "genre": "Aventura y exploración",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-03",
+      "name": "Abyss Explorer",
+      "description": "Exploración submarina con descubrimientos y colecciones.",
+      "genre": "Exploración",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-04",
+      "name": "RoboWorks",
+      "description": "Construcción y automatización de una fábrica de robots.",
+      "genre": "Simulación",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-05",
+      "name": "Star Command",
+      "description": "Estrategia espacial con gestión de recursos y exploración.",
+      "genre": "Estrategia",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-06",
+      "name": "Village Architect",
+      "description": "Construcción y administración de un pueblo.",
+      "genre": "Construcción",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-07",
+      "name": "Crystal Runner",
+      "description": "Plataformas con rutas alternativas y coleccionables.",
+      "genre": "Plataformas",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-08",
+      "name": "Quantum Circuit",
+      "description": "Puzles de conexiones y energía.",
+      "genre": "Puzles",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-09",
+      "name": "Drift Horizon",
+      "description": "Carreras con circuitos largos y meteorología variable.",
+      "genre": "Carreras",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-10",
+      "name": "Dungeon Architect",
+      "description": "Construcción de mazmorras para que otras personas las jueguen.",
+      "genre": "Editor y estrategia",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-11",
+      "name": "Nexus Kart",
+      "description": "Carreras arcade con circuitos originales.",
+      "genre": "Carreras",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-12",
+      "name": "Pixel Expedition",
+      "description": "Exploración de mapas generados.",
+      "genre": "Aventura",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-13",
+      "name": "Mecha League",
+      "description": "Competición de robots personalizables.",
+      "genre": "Arcade",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-14",
+      "name": "Chrono Architect",
+      "description": "Construcción de niveles con mecanismos temporales.",
+      "genre": "Puzles",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-15",
+      "name": "Deep Space Salvage",
+      "description": "Recuperación de objetos en escenarios espaciales.",
+      "genre": "Exploración",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-16",
+      "name": "Garden Worlds",
+      "description": "Jardinería y construcción de ecosistemas virtuales.",
+      "genre": "Simulación relajada",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-17",
+      "name": "Railway Empire Mini",
+      "description": "Gestión de redes ferroviarias.",
+      "genre": "Gestión",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-18",
+      "name": "Puzzle Dimension",
+      "description": "Rompecabezas tridimensionales.",
+      "genre": "Puzles 3D",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-19",
+      "name": "Nexus Tactics Arena",
+      "description": "Estrategia por turnos.",
+      "genre": "Estrategia",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-20",
+      "name": "Cloud Hopper",
+      "description": "Plataformas sobre mundos flotantes.",
+      "genre": "Plataformas",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-21",
+      "name": "Lightkeeper",
+      "description": "Puzles de luz y espejos.",
+      "genre": "Puzles",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-22",
+      "name": "Pixel Detective 2",
+      "description": "Investigación narrativa original.",
+      "genre": "Aventura narrativa",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-23",
+      "name": "Circuit Racers",
+      "description": "Carreras construyendo circuitos.",
+      "genre": "Carreras y creación",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-24",
+      "name": "Mini Dungeon Builder",
+      "description": "Diseño y compartición de mazmorras.",
+      "genre": "Creación",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-25",
+      "name": "Driuk Sports Club",
+      "description": "Colección de deportes arcade.",
+      "genre": "Deportes",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-26",
+      "name": "Orbit Defender",
+      "description": "Defensa espacial.",
+      "genre": "Defensa",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-27",
+      "name": "Steam Factory",
+      "description": "Simulador de máquinas.",
+      "genre": "Simulación",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-28",
+      "name": "Lost Archive",
+      "description": "Exploración de una biblioteca misteriosa.",
+      "genre": "Aventura",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-29",
+      "name": "Rift Explorer",
+      "description": "Aventura con dimensiones conectadas.",
+      "genre": "Aventura",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    },
+    {
+      "id": "game11-30",
+      "name": "Nexus Arena Builder",
+      "description": "Creación de arenas y pruebas de reglas.",
+      "genre": "Editor de arenas",
+      "status": "Concepto pendiente de desarrollo",
+      "implementation": "Proyecto original previsto para Driuk Game Runtime; no es un juego terminado."
+    }
+  ]
+}

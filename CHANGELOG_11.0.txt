@@ -1,0 +1,19 @@
+DRIUK GAMING HUB 11.0 — INFINITY OMNIVERSE
+Base: 10.0 INFINITY EVOLUTION
+
+NOVEDADES
+- Se añaden 64 módulos: tres consolas centrales, un módulo para cada una de las 60 áreas y Driuk AI Game Maker.
+- Se registran 600 ideas/requisitos en 60 secciones navegables y exportables.
+- Se incorporan 30 conceptos originales de videojuegos.
+- Se incluyen 20 plantillas de flujos integrados.
+- Se añaden los cinco pilares INFINITY ID, GRAPH, FLOW, SDK y QUALITY.
+- Se incorpora persistencia local para grafo, vault, identidad local, sesiones, notas, flujos, workspaces y datos auxiliares.
+- Se añade búsqueda universal, seguimiento del roadmap, generación procedural determinista, validación de manifiestos, diagnóstico local y exportación/importación JSON.
+- Se integra Game Passport local al añadir conceptos de la nueva colección.
+- Se actualiza Service Worker, manifiesto PWA y registro de descarga.
+
+LÍMITES HONESTOS
+- No se habilita backend, sincronización global, cuentas, mensajería, multiplayer, marketplace, pagos ni IA externa.
+- No se ejecutan extensiones de terceros ni código importado.
+- Los juegos nuevos son conceptos, no juegos terminados.
+- Driuk Optimizer permanece como aplicación Windows independiente y no se modifica.

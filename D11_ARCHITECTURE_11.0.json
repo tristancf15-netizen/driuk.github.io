@@ -1,0 +1,142 @@
+{
+  "version": "11.0",
+  "codename": "INFINITY OMNIVERSE",
+  "pillars": [
+    {
+      "name": "INFINITY ID",
+      "purpose": "Identidad, datos personales, permisos y sincronización.",
+      "connects": [
+        "Perfiles",
+        "Biblioteca",
+        "Game Passport",
+        "Proyectos",
+        "Comunidades",
+        "Preferencias"
+      ]
+    },
+    {
+      "name": "INFINITY GRAPH",
+      "purpose": "Relaciones entre módulos, datos, recursos y experiencias.",
+      "connects": [
+        "Juegos",
+        "Herramientas",
+        "Recursos",
+        "Proyectos",
+        "Eventos",
+        "Documentación"
+      ]
+    },
+    {
+      "name": "INFINITY FLOW",
+      "purpose": "Automatizaciones y acciones reutilizables con simulación y control.",
+      "connects": [
+        "Acciones",
+        "Condiciones",
+        "Eventos",
+        "Tareas",
+        "Aplicaciones"
+      ]
+    },
+    {
+      "name": "INFINITY SDK",
+      "purpose": "Herramientas para desarrollar aplicaciones y extensiones compatibles.",
+      "connects": [
+        "Extensiones",
+        "Módulos",
+        "Editores",
+        "APIs",
+        "Herramientas externas"
+      ]
+    },
+    {
+      "name": "INFINITY QUALITY",
+      "purpose": "Pruebas, diagnóstico, rendimiento, seguridad y mantenimiento.",
+      "connects": [
+        "Módulos",
+        "Lanzamientos",
+        "Compatibilidad",
+        "Errores",
+        "Actualizaciones"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Core",
+      "responsibilities": [
+        "Navegación",
+        "Datos",
+        "Permisos",
+        "Eventos",
+        "Estado"
+      ]
+    },
+    {
+      "name": "UI",
+      "responsibilities": [
+        "Escritorio",
+        "Ventanas",
+        "Menús",
+        "Accesibilidad",
+        "Temas"
+      ]
+    },
+    {
+      "name": "Apps",
+      "responsibilities": [
+        "Módulos independientes y contratos comunes"
+      ]
+    },
+    {
+      "name": "Catalogues",
+      "responsibilities": [
+        "Juegos",
+        "Extensiones",
+        "Recursos",
+        "Documentación",
+        "Plantillas"
+      ]
+    },
+    {
+      "name": "Integrations",
+      "responsibilities": [
+        "APIs externas",
+        "Aplicación complementaria",
+        "Autorizaciones"
+      ]
+    },
+    {
+      "name": "Backend",
+      "responsibilities": [
+        "Cuentas",
+        "Sincronización",
+        "Comunidad",
+        "Multijugador"
+      ]
+    },
+    {
+      "name": "Quality",
+      "responsibilities": [
+        "Pruebas",
+        "Errores",
+        "Seguridad",
+        "Compatibilidad",
+        "Publicación"
+      ]
+    }
+  ],
+  "integrated_game_pipeline": [
+    "Crear proyecto",
+    "Generar workspace y tareas",
+    "Relacionar con catálogo",
+    "Añadir recursos",
+    "Diseñar niveles y lógica",
+    "Ejecutar pruebas QA",
+    "Registrar errores",
+    "Asignar tareas a colaboradores",
+    "Conectar documentación",
+    "Preparar versión experimental",
+    "Comprobar compatibilidad",
+    "Publicar y actualizar catálogo"
+  ]
+}
