@@ -1,7 +1,7 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "5.5",
-  "codename": "Infinity Evolution",
+  "version": "6.0",
+  "codename": "INFINITY UNIVERSE",
   "entry": "index.html",
   "hosting": "GitHub Pages",
   "games_embedded_in": "index.html",
@@ -9,5 +9,5 @@
     "installer": "Driuk_Optimizer_3.0.4.exe",
     "portable": "optimizer/Driuk_Optimizer_Portable_3.0.4.exe"
   },
-  "notes": "Juegos integrados; algunas funciones sociales, nube y salas requieren backend. Consulta README_GITHUB_PAGES.txt."
+  "notes": "Versión 6.0 local-first. Driuk Optimizer 3.0.4 sigue siendo una aplicación Windows independiente."
 }

@@ -1,12 +1,12 @@
 {
-  "name": "Driuk Gaming Hub 5.5 — Infinity Evolution",
-  "short_name": "Driuk Infinity 5.5",
-  "description": "Driuk Gaming Hub 5.5: escritorio OS, juegos, creación, comunidad y herramientas.",
+  "name": "Driuk Gaming Hub 6.0 — Infinity Universe",
+  "short_name": "Driuk Infinity 6.0",
+  "description": "Driuk Gaming Hub 6.0: juegos, creación, OS web, progreso y herramientas locales.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080808",
-  "theme_color": "#ff1e38",
+  "theme_color": "#ff334f",
   "icons": [
     {
       "src": "./assets/driuk-icon-192.png",

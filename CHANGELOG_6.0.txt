@@ -1,0 +1,39 @@
+DRIUK GAMING HUB 6.0 — INFINITY UNIVERSE
+
+BASE Y COMPATIBILIDAD
+- Construida directamente sobre Driuk Gaming Hub 5.5.
+- Conserva juegos V4/V5, aplicaciones V5.5, assets, guía Firebase y los dos binarios del Driuk Optimizer 3.0.4.
+- Mantiene la clave localStorage driuk_infinity_v5_state para conservar datos anteriores.
+- Exportación V6.0 (version 60) e importación compatible con copias V5, V5.5 y V6.0.
+- Service Worker y PWA versionados a v60.
+
+NOVEDADES 6.0 IMPLEMENTADAS LOCALMENTE
+- Driuk OS 6.0: escritorio con accesos rápidos seleccionados, Command Palette, Workspaces, Focus, ventanas ajustables y diseño adaptable.
+- Driuk Profile 2.0: nombre, avatar, descripción, juego favorito, privacidad local y exportación JSON.
+- Driuk Achievements: diez logros calculados desde actividad real del navegador.
+- Driuk Quest Board: misiones diarias locales y recompensas registradas en Timeline.
+- Infinity City 2.0: ocho distritos, visitas, descubrimientos e insignias locales.
+- Driuk Arcade 6.0: 2048 funcional, Penalty Challenge y Reflex Arena.
+- Game Studio 4.0: mapa 10x10 editable, paleta de tiles, deshacer, guardado local e importación/exportación JSON.
+- Replay Studio 3.0: línea temporal con múltiples pistas, marcadores ordenados y exportación EDL JSON.
+- Driuk Academy 3.0: seis rutas introductorias con progreso local.
+- Creator Hub 5.0: pipeline de ideas, guion, grabación, edición, programado y publicado; exportación CSV.
+- Driuk Tools 5.0: cálculo de tamaño, relación de aspecto/FPS, validador JSON y color.
+- Driuk Themes: acentos configurables y reducción de movimiento.
+- Driuk Events: calendario privado de sesiones, retos y eventos.
+- Music Studio 2.0: secuenciador original de cuatro pistas por ocho pasos con Web Audio.
+- Driuk Data Lab 2.0 y Developer: estadísticas y diagnóstico local.
+- Driuk Online Roadmap: lista explícita de capacidades locales y servicios que necesitan backend.
+
+LIMITACIONES DECLARADAS
+- Multiplayer real, Social entre usuarios, chat, voz, perfiles públicos, Cloud multi-dispositivo, Workshop público, Marketplace compartido, rankings verificados, torneos online, Clubs online, IA generativa, noticias automáticas y Admin real necesitan backend, autenticación, permisos y moderación.
+- Shared Play existente sigue siendo organizador local; no sincroniza partidas entre navegadores.
+- Game Studio 4.0 edita y exporta escenas JSON; no compila un juego completo independiente.
+- Replay Studio 3.0 organiza marcadores y exporta EDL; no renderiza MP4 final.
+- Music Studio 2.0 genera tonos originales con Web Audio; no es una DAW completa.
+- Los logros y marcadores de esta versión son locales, no rankings globales verificados.
+- La web no controla Windows ni realiza ajustes del Driuk Optimizer desde el navegador.
+
+PUBLICACIÓN
+- Descomprime el ZIP y sube su contenido completo a la raíz del repositorio GitHub Pages.
+- Mantén index.html en la raíz y conserva assets/, optimizer/, manifest.webmanifest y service-worker.js.
