@@ -1,0 +1,55 @@
+DRIUK GAMING HUB 7.0 — INFINITY NETWORK
+
+RESUMEN
+- 160 aplicaciones y módulos (122 heredados de 6.6 + 38 nuevos módulos de 7.0).
+- Catálogo de 1.045 requisitos, prioridades y principios extraídos de la propuesta.
+- 85 títulos nuevos en el catálogo Games 4.0; las fichas se distinguen de las demos locales y no se presentan como juegos completos.
+
+BASE
+- Construida directamente sobre Driuk Gaming Hub 6.6.
+- Conserva aplicaciones, juegos, recursos históricos, Firebase y los dos binarios de Driuk Optimizer 3.0.4.
+- Mantiene la clave local de datos anterior y añade el espacio data.v70.
+- Añade un registro consultable de las ideas del documento de la 7.0, con filtros por categoría y tipo, y estados locales de seguimiento.
+- Copias completas versión 70; importación compatible con versiones 5, 5.5, 6.0, 6.5, 6.6 y 7.0 cuando el formato sea correcto.
+- PWA / Service Worker versionados a v70.
+
+NUEVOS MÓDULOS
+- Driuk OS 7.0, Network 2.0, Launcher 3.0, Games 4.0 (85 títulos de la propuesta), Arcade 8.0.
+- Game Studio 7.0, Replay Studio 6.0, Asset Studio y Workshop 5.0.
+- Profile 5.0, Multiplayer 3.0, Social 4.0, Arena 5.0, Infinity City 5.0 y NPC 4.0.
+- AI 6.0, Creator Hub 8.0, Academy 6.0, Music Studio 5.0 y Tools 8.0.
+- Cloud 4.0, Security 5.0, Marketplace 4.0, Events 4.0, News 4.0 y Clubs 4.0.
+- Optimizer Companion 4.0, Developer 4.0, Admin 4.0, Data Lab 5.0, Mobile 4.0, Accessibility 4.0, Search 4.0 y Themes 4.0.
+- Build & Deploy Center, Help Center y Session Manager.
+
+FUNCIONES LOCALES IMPLEMENTADAS
+- Registro completo de requisitos: catálogo consultable con filtros y seguimiento de estado local.
+- Network 2.0: bus de eventos local y registro de eventos entre módulos del mismo navegador.
+- Games 4.0: catálogo ampliado de títulos propuestos con demos genéricas locales de mecánicas; no todos son juegos completos.
+- Game Studio 7.0: escena 16x16, cuatro capas, objetos, escenas y exportación JSON.
+- Replay Studio 6.0: vídeo local previsualizable, marcas, segmentos y exportación EDL. No renderiza MP4 final.
+- Asset Studio: editor de sprite 24x24 y exportación PNG; catálogo local de metadatos.
+- Workshop 5.0: borradores y manifiestos locales; no publica en web pública.
+- Perfil, eventos, noticias, clubes y torneos locales.
+- NPC con conversaciones y misiones locales.
+- AI local por plantillas; no es IA generativa conectada.
+- Academy con rutas marcables; Creator Hub con proyectos y calendario.
+- Music Studio 5.0: secuenciador original Web Audio.
+- Tools: calculadoras de vídeo, aspecto, FPS y validador JSON.
+- Data Lab, Developer, Optimizer Companion, Themes, Accessibility y Security local.
+- Backup Manager 7.0: exportación/importación de datos locales.
+
+LIMITACIONES TRANSPARENTES
+- Multiplayer sincronizado, Social multiusuario, Cloud remoto, cuentas, Workshop público, Marketplace compartido, rankings verificados, voz y Admin remoto necesitan backend.
+- Game Studio 7.0 es un editor ampliado, no un motor comercial completo con físicas profesionales ni compilación universal.
+- Replay Studio 6.0 genera EDL y previsualiza clips; no renderiza el MP4 final. El renderizado depende de WebCodecs, navegador, hardware o motor externo.
+- Las demos de Games 4.0 no sustituyen campañas completas; los títulos nuevos se presentan como catálogo y demos de prueba.
+- Los archivos subidos para catálogos no se conservan automáticamente como binarios persistentes; se guardan metadatos, y las exportaciones se descargan.
+- Build & Deploy Center valida estructura y prepara manifiestos; no publica automáticamente en GitHub.
+- Driuk Optimizer continúa como aplicación independiente para Windows. La web no modifica el sistema operativo.
+- Los estados del roadmap son seguimiento personal y no certifican implementación.
+
+PUBLICACIÓN
+- Descomprime el ZIP y sube todo su contenido a la raíz del repositorio GitHub Pages.
+- Mantén index.html en la raíz y assets/ en su ubicación.
+- Exporta una copia completa con Backup Manager antes de sustituir la versión.

@@ -1,13 +1,14 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "6.6",
-  "codename": "INFINITY EXPANSION",
+  "version": "7.0",
+  "codename": "INFINITY NETWORK",
   "entry": "index.html",
   "hosting": "GitHub Pages",
   "games_embedded_in": "index.html",
   "optimizer": "Driuk Optimizer remains a separate Windows application",
-  "notes": "Versión 6.5 local-first. Driuk Optimizer 3.0.4 sigue siendo una aplicación Windows independiente.",
-  "release": "CREATOR EXPANSION",
-  "archive": "Driuk_Gaming_Hub_6.6_GitHub_Pages.zip",
-  "entrypoint": "index.html"
+  "notes": "Driuk Gaming Hub 7.0: 160 aplicaciones y módulos, catálogo de requisitos, módulos locales nuevos y servicios online claramente identificados como pendientes de backend.",
+  "release": "INFINITY NETWORK",
+  "archive": "Driuk_Gaming_Hub_7.0_GitHub_Pages.zip",
+  "entrypoint": "index.html",
+  "name": "Driuk Gaming Hub 7.0 — INFINITY NETWORK"
 }

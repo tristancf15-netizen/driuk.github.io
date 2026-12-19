@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 6.6 — CREATOR EXPANSION",
-  "short_name": "Driuk Hub 6.6",
-  "description": "Plataforma gaming y suite creativa local-first Driuk Gaming Hub 6.6.",
+  "name": "Driuk Gaming Hub 7.0 — INFINITY NETWORK",
+  "short_name": "Driuk Hub 7.0",
+  "description": "Ecosistema gaming Driuk con creación, juegos, herramientas y conectores locales.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
