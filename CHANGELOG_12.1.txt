@@ -14,3 +14,10 @@ DRIUK GAMING HUB 12.1 — INFINITY REFINED
 - Guía Fortnite: nomenclatura Performance corregida, recomendaciones condicionadas a mediciones y actuación de teclado magnético actualizada a 0,005 mm según el dato facilitado.
 - Etiquetas principales de Infinity/OS unificadas como subsistemas bajo la build 12.1; versiones internas históricas conservadas.
 - Guardia de enlaces de GitHub Releases idempotente para evitar listeners de fallback duplicados.
+
+
+MICROPARCHE 12.1.1 — FINAL POLISH
+- Propuestas: sustituidos los alert() nativos por avisos inline accesibles para validación, espera, envío y errores.
+- Driuk Nexus: la tarjeta deja de llamar «Aplicaciones» a los 540 registros y los identifica como módulos acumulados del catálogo histórico, no como apps instaladas.
+- Service Worker: caché actualizado a v1211 para evitar servir la interfaz anterior.
+- Sin cambios en Firebase, juegos, inventario, amigos, llamadas, Marketplace, historial ni herramientas de medición.

@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 12.1 — INFINITY REFINED",
-  "short_name": "Driuk Hub 12.1",
-  "description": "Driuk Gaming Hub 12.1: refactor no destructivo con juegos preservados, estado coherente, inventario agrupado y controles de rendimiento.",
+  "name": "Driuk Gaming Hub 12.1.1 — INFINITY REFINED",
+  "short_name": "Driuk Hub 12.1.1",
+  "description": "Driuk Gaming Hub 12.1.1: microparche de Propuestas con avisos integrados y contador de catálogo claramente explicado.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

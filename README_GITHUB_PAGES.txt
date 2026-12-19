@@ -24,3 +24,7 @@ Las tarjetas distinguen Firebase, local/navegador y servicios que necesitan TURN
 
 LIMITACIÓN DE RENDIMIENTO
 La refactorización añade carga diferida, paginación, modo ligero y respeto a reduced motion. El objetivo de 45+ FPS debe medirse en la tablet escolar concreta; no puede certificarse desde el paquete sin ese dispositivo.
+
+
+MICROPARCHE 12.1.1
+La sección Propuestas usa mensajes inline accesibles en vez de alert() nativos. La tarjeta de Driuk Nexus identifica el contador como registros acumulados del catálogo histórico, no aplicaciones instaladas. El Service Worker utiliza el caché v1211.

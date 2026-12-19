@@ -1,4 +1,4 @@
-const CACHE='driuk-hub-refined-v121-shell';
+const CACHE='driuk-hub-refined-v1211-shell';
 const SHELL=[
   './','./index.html','./manifest.webmanifest','./assets/driuk-icon.svg','./assets/driuk-icon-192.png','./assets/driuk-icon-512.png',
   './DOWNLOAD_MANIFEST.json','./driuk-refactor-12.1.js',
@@ -6,7 +6,7 @@ const SHELL=[
   './D10_FEATURES_10.0.json','./D10_APPS_10.0.json','./D10_GAMES_10.0.json','./D10_WORKFLOWS_10.0.json',
   './D11_FEATURES_11.0.json','./D11_APPS_11.0.json','./D11_GAMES_11.0.json','./D11_WORKFLOWS_11.0.json','./D11_ARCHITECTURE_11.0.json',
   './D12_FEATURES_12.0.json','./D12_APPS_12.0.json','./D12_GAMES_12.0.json','./D12_SYSTEMS_12.0.json','./D12_ARCHITECTURE_12.0.json','./D12_WORKFLOWS_12.0.json',
-  './docs/REFACTOR_REPORT_12.1.md','./docs/REGRESSION_CHECKLIST_12.1.md','./docs/SETUP_SPEC_12.1.md','./CHANGELOG_12.1.txt','./README_GITHUB_PAGES.txt'
+  './docs/REFACTOR_REPORT_12.1.md','./docs/REGRESSION_CHECKLIST_12.1.md','./docs/MICRO_PATCH_REPORT_12.1.1.md','./docs/REGRESSION_CHECKLIST_12.1.1.md','./docs/SETUP_SPEC_12.1.md','./CHANGELOG_12.1.txt','./README_GITHUB_PAGES.txt'
 ];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(x=>new Request(x,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

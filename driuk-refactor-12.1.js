@@ -434,8 +434,8 @@
       window.enviarPropuesta = async function (...args) {
         const input = document.getElementById('suggestion-input');
         const value = text(input?.value).trim();
-        if (!value) return alert('Escribe tu propuesta.');
-        if (value.length > 300) return alert('La propuesta no puede superar 300 caracteres.');
+        if (!value) { window.driukSuggestionFeedback?.('Escribe tu propuesta.', 'error'); return; }
+        if (value.length > 300) { window.driukSuggestionFeedback?.('La propuesta no puede superar 300 caracteres.', 'error'); return; }
         const stamp = now();
         if (proposalPending || (value === lastProposalText && stamp - lastProposalAt < 2500)) return;
         proposalPending = true;
