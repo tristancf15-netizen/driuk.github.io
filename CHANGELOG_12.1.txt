@@ -21,3 +21,11 @@ MICROPARCHE 12.1.1 — FINAL POLISH
 - Driuk Nexus: la tarjeta deja de llamar «Aplicaciones» a los 540 registros y los identifica como módulos acumulados del catálogo histórico, no como apps instaladas.
 - Service Worker: caché actualizado a v1211 para evitar servir la interfaz anterior.
 - Sin cambios en Firebase, juegos, inventario, amigos, llamadas, Marketplace, historial ni herramientas de medición.
+
+
+## 12.1.2 — Final polish
+- Separación y tamaño táctil de botones de inventario y acciones de amigos.
+- Fallback legible «Sin apodo» para amigos sin displayName.
+- Normalización visual de autores históricos del chat privado sin reescribir Firebase.
+- Logitech G502 HERO identificado como respaldo/registro anterior.
+- Caché PWA versionado como v1212.

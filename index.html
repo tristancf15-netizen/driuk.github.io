@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="theme-color" content="#080808">
-    <meta name="application-name" content="Driuk Gaming Hub 12.1.1 — INFINITY REFINED">
-    <meta name="description" content="Driuk Gaming Hub 12.1.1 — INFINITY REFINED: refactor no destructivo con juegos preservados, comunidad, herramientas y estado coherente.">
+    <meta name="application-name" content="Driuk Gaming Hub 12.1.2 — INFINITY REFINED">
+    <meta name="description" content="Driuk Gaming Hub 12.1.2 — INFINITY REFINED: refactor no destructivo con juegos preservados, comunidad, herramientas y estado coherente.">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/driuk-icon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Driuk Gaming Hub 12.1.1 — INFINITY REFINED</title>
+    <title>Driuk Gaming Hub 12.1.2 — INFINITY REFINED</title>
 
     <!-- Firebase SDK v9 Compatibility -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -670,7 +670,7 @@
     <!-- DRIUK HUB 3.0: dashboard personalizado -->
     <section id="hubv2-dashboard" class="hubv2-section" style="margin:20px auto;max-width:1200px;">
         <div class="hubv2-banner">
-            <span class="hubv2-badge">DRIUK GAMING HUB 12.1.1 · INFINITY / PLAY / SOCIAL / CREATE / COMPETE</span>
+            <span class="hubv2-badge">DRIUK GAMING HUB 12.1.2 · INFINITY / PLAY / SOCIAL / CREATE / COMPETE</span>
             <h3 id="hubv2-greeting">TU CENTRO GAMING</h3>
             <p class="hubv2-lead">Tu punto de partida para jugar, mejorar, competir y compartir. Tus favoritos, progreso y preferencias se guardan en este navegador; algunas funciones sociales usan Firebase.</p>
             <div class="hubv2-search-row">
@@ -800,7 +800,7 @@
                         </article>
                     </div>
                 </div>
-                <div class="driuk-download-note"><strong>Microparche 12.1.1:</strong> <a href="./docs/REFACTOR_REPORT_12.1.md" target="_blank" rel="noopener">Informe por archivo</a> · <a href="./docs/REGRESSION_CHECKLIST_12.1.md" target="_blank" rel="noopener">Checklist de regresión</a> · <a href="./docs/RELEASES_UPLOAD_GUIDE_12.1.md" target="_blank" rel="noopener">Descargas del Optimizer</a>.</div>
+                <div class="driuk-download-note"><strong>Microparche 12.1.2:</strong> <a href="./docs/MICRO_PATCH_REPORT_12.1.2.md" target="_blank" rel="noopener">Informe 12.1.2</a> · <a href="./docs/REGRESSION_CHECKLIST_12.1.2.md" target="_blank" rel="noopener">Checklist 12.1.2</a> · <a href="./docs/RELEASES_UPLOAD_GUIDE_12.1.md" target="_blank" rel="noopener">Descargas del Optimizer</a>.</div>
                 <div class="driuk-download-note"><strong>Sobre Driuk Optimizer:</strong> esta aplicación no forma parte de los juegos ni está incrustada en la página. Sus dos versiones siguen siendo descargas independientes para Windows x64. Los juegos, en cambio, vienen incorporados en el propio index.html.</div>
             </section>
 
@@ -1146,7 +1146,7 @@
                     <div class="info-card">
                         <h3>🖱️ Periféricos Gaming</h3>
                         <p style="font-size:0.85em; color:#ccc; margin:0;">
-                            • <strong>Ratones:</strong> VXE Dragonfly R1 Pro / Logitech G502 HERO<br>
+                            • <strong>Ratones:</strong> VXE Dragonfly R1 Pro (principal actual) / Logitech G502 HERO (respaldo / registro anterior)<br>
                             • <strong>Teclado:</strong> Irok MG75 Pro Wireless<br>
                             • <strong>Auriculares:</strong> Logitech G PRO X Wireless<br>
                             • <strong>Mando:</strong> GameSir G7 SE
@@ -1482,7 +1482,7 @@
                 <div class="v4-grid two" style="margin-top:12px"><article class="v4-card"><h3>🩺 Diagnóstico de este navegador</h3><div id="v4-health" class="v4-list"></div><button class="v4-btn alt" onclick="v4RunHealth()">Actualizar diagnóstico</button></article><article class="v4-card"><h3>🔐 Seguridad de producción</h3><ul class="v4-muted"><li>Roles de administrador verificados en servidor.</li><li>Reglas de Firebase por recurso y propietario.</li><li>Moderación, bloqueo y reportes con auditoría.</li><li>Rate limits y validación de archivos.</li><li>Secretos de IA y TURN únicamente en backend.</li><li>Copias de seguridad y procedimientos de recuperación.</li></ul></article><article class="v4-card"><h3>📊 Analítica</h3><p>Esta versión solo muestra métricas locales de uso. La analítica global debe usar eventos agregados y respetar el consentimiento y la privacidad.</p><div id="v4-admin-stats" class="v4-list"></div></article><article class="v4-card"><h3>💾 Respaldo y datos</h3><p>Exporta los datos de este módulo. La copia V3 existente está en Personalización.</p><div class="v4-row"><button class="v4-btn" onclick="v4ExportBackup()">Exportar V4</button><label class="v4-btn alt" for="v4-import-file">Importar V4</label><input id="v4-import-file" type="file" accept="application/json" hidden onchange="v4ImportBackup(event)"></div></article></div>
               </div>
               <div class="v4-modal" id="v4-game-modal" role="dialog" aria-modal="true" aria-label="Juego Driuk"><div class="v4-modal-card"><div class="v4-row between"><strong id="v4-game-title">Juego</strong><button class="v4-btn alt" onclick="v4CloseGame()">Cerrar juego</button></div><iframe id="v4-game-frame" title="Prototipo de juego Driuk" sandbox="allow-scripts" allow="fullscreen"></iframe></div></div>
-              <p class="v4-muted" style="margin:18px 2px 0">Driuk Gaming Hub 12.1.1 · Subsistema Driuk Infinity · Los prototipos locales y las funciones conectadas se señalan por separado. Publica siempre por HTTPS y conserva las reglas actuales de Firebase al integrar nuevas reglas.</p>
+              <p class="v4-muted" style="margin:18px 2px 0">Driuk Gaming Hub 12.1.2 · Subsistema Driuk Infinity · Los prototipos locales y las funciones conectadas se señalan por separado. Publica siempre por HTTPS y conserva las reglas actuales de Firebase al integrar nuevas reglas.</p>
             </section>
 
         </div>
@@ -3089,11 +3089,13 @@
             host.innerHTML = entries.map(([uid, profile]) => {
                 const safeUid = /^[A-Za-z0-9_-]{1,128}$/.test(uid) ? uid : '';
                 if (!safeUid) return '';
-                const rawName = profile?.displayName || profile?.handle || ('Usuario · '+safeUid.slice(0,8));
+                const hasNickname = Boolean(String(profile?.displayName || '').trim());
+                const rawName = hasNickname ? String(profile.displayName).trim() : 'Sin apodo';
                 const name = escapeHTML(window.DRIUK_REFACTOR?.canonicalName(rawName) || rawName);
                 const handle = escapeHTML(profile?.handle ? '@'+String(profile.handle).replace(/^@/,'') : '@'+safeUid.slice(0,8));
+                const identityNote = hasNickname ? handle : `Sin apodo en el perfil · ${handle}`;
                 return `<div class="friend-card">
-                    <div class="friend-card-main"><strong>${name}</strong><small>${handle}</small></div>
+                    <div class="friend-card-main"><strong>${name}</strong><small>${identityNote}</small></div>
                     <div class="friend-card-actions">
                         <button type="button" onclick="openFriendChat('${safeUid}')">💬 Mensaje</button>
                         <button type="button" onclick="openCallSetup('${safeUid}')">📞 Llamar</button>
@@ -3234,7 +3236,9 @@
                 row.className = 'friend-chat-line' + (message.uid === usuarioActual?.uid ? ' mine' : '');
                 const meta = document.createElement('small');
                 const date = Number(message.timestamp) ? new Date(Number(message.timestamp)).toLocaleString('es-ES') : '';
-                meta.textContent = `${String(message.authorName || ('Usuario · ' + String(message.uid || '').slice(0,8))).slice(0,30)} · ${date}`;
+                const rawAuthor = String(message.authorName || ('Usuario · ' + String(message.uid || '').slice(0,8))).slice(0,30);
+                const visibleAuthor = window.DRIUK_REFACTOR?.canonicalName(rawAuthor) || rawAuthor;
+                meta.textContent = `${visibleAuthor} · ${date}`;
                 const body = document.createElement('div');
                 body.textContent = String(message.text || '').slice(0,600);
                 row.append(meta, body);
@@ -3307,7 +3311,7 @@
             }
             if (activeCall) return alert('Ya tienes una llamada en curso.');
             callTargetUid = friendUid;
-            const name = friendsMap[friendUid].displayName || friendsMap[friendUid].handle || ('Usuario · ' + String(friendUid).slice(0,8));
+            const name = friendsMap[friendUid].displayName || 'Sin apodo';
             document.getElementById('call-title').textContent = '📞 Llamar a ' + name;
             document.getElementById('call-start-actions').hidden = false;
             document.getElementById('call-active-actions').hidden = true;
@@ -7690,7 +7694,7 @@ function d12Notify(x){try{d10Notify(x);}catch(_){try{notify(x);}catch(__){}}}
 function d12Download(name,obj,type='application/json'){d11Download(name,typeof obj==='string'?obj:JSON.stringify(obj,null,2),type);}
 function d12Log(type,payload={}){if(window.DRIUK_REFACTOR&&!window.DRIUK_REFACTOR.allowEvent('d12:'+String(type)+'|'+JSON.stringify(payload||{}),2200))return false;d12Data.records.unshift({id:d12Id('event'),type,payload,at:new Date().toISOString()});d12Data.records=d12Data.records.slice(0,1500);d12Save();}
 function d12Notice(text,kind='info'){return d11Notice(text,kind);}
-function d12Header(app){return `<header class="d10-head"><div><div class="d10-eyebrow">INFINITY SINGULARITY · build 12.1.1</div><h2>${d12Esc(app?.icon||'🌌')} ${d12Esc(app?.name||'INFINITY SINGULARITY')}</h2><p>${d12Esc(app?.desc||'Sistema operativo gaming extensible · local-first')}</p></div><span class="d10-version">BUILD 12.1.1</span></header>`;}
+function d12Header(app){return `<header class="d10-head"><div><div class="d10-eyebrow">INFINITY SINGULARITY · build 12.1.2</div><h2>${d12Esc(app?.icon||'🌌')} ${d12Esc(app?.name||'INFINITY SINGULARITY')}</h2><p>${d12Esc(app?.desc||'Sistema operativo gaming extensible · local-first')}</p></div><span class="d10-version">BUILD 12.1.2</span></header>`;}
 function d12Card(title,desc,tag='LOCAL',open=''){return `<article class="d10-card"><div class="d10-card-top"><span>✦</span><small>${d12Esc(tag)}</small></div><b>${d12Esc(title)}</b><p>${d12Esc(desc)}</p>${open?`<button class="d5-btn" data-d12-open="${d12Esc(open)}">Abrir</button>`:''}</article>`;}
 function d12Stats(){return {modulos:d12Apps.length,areas:d12Sections.length,requisitos:d12Sections.reduce((n,s)=>n+s.items.length,0),juegos:d12Games.length,flujos:d12Workflows.length,sesiones:d12Data.runtimeSessions.length,snapshots:d12Data.snapshots.length,recursos:d12Data.assets.length,incidencias:d12Data.incidents.length};}
 function d12Dashboard(){const s=d12Stats();return `<div class="d10-grid stats">${[['Módulos nuevos',s.modulos],['Áreas nuevas',s.areas],['Requisitos',s.requisitos],['Juegos propuestos',s.juegos],['Flujos',s.flujos],['Sesiones locales',s.sesiones],['Estados guardados',s.snapshots],['Incidencias',s.incidencias]].map(x=>`<div class="d10-stat"><b>${x[1]}</b><span>${d12Esc(x[0])}</span></div>`).join('')}</div>${d12Notice('INFINITY SINGULARITY añade 74 grupos y 740 requisitos: el documento anuncia 600 ideas principales y luego incluye 140 adicionales en 14 grupos. Los prototipos locales funcionan en este navegador; servicios compartidos, publicación privada, sincronización y funciones de IA externa requieren backend/API.','warn')}<h3>Seis sistemas transversales</h3><div class="d10-grid">${d12Systems.map(s=>d12Card(s.name,s.goal,'SISTEMA','d12architecture')).join('')}</div><h3>Centro de ejecución y creación</h3><div class="d10-grid">${d12Card('Runtime Orchestrator','Crea y controla sesiones de prueba locales.','LOCAL','d12runtime')}${d12Card('Deterministic Engine','Genera secuencias reproducibles a partir de semillas.','LOCAL','d12deterministic')}${d12Card('World Graph Studio','Crea zonas y conexiones entre escenas.','LOCAL','d12worldgraph')}${d12Card('Physics Playground','Simula parámetros físicos sencillos.','LOCAL','d12physics')}${d12Card('Visual Logic Debugger','Diseña y revisa flujos de nodos sin ejecutar código arbitrario.','LOCAL','d12logicdebug')}${d12Card('Release Builder','Prepara manifiestos locales de publicación.','LOCAL','d12releasebuilder')}${d12Card('Package Integrity Center','Calcula hashes de archivos compatibles.','LOCAL','d12integrity')}${d12Card('Tournament Format Lab','Genera cuadros y ligas locales.','LOCAL','d12tournamentformats')}${d12Card('Digital Preservation Vault','Crea un inventario portable de proyectos.','LOCAL','d12preservation')}${d12Card('Roadmap 12.0','Consulta, filtra y exporta las 740 propuestas.','740 REQUISITOS','d12roadmap')}</div><div class="d10-toolbar"><button class="d5-btn primary" data-d12-action="backup-export">Exportar copia 12.0</button><button class="d5-btn" data-d12-open="d12observability">Ejecutar diagnóstico</button><button class="d5-btn" data-d12-open="d12games">Ver 40 conceptos de juegos</button></div><h3>Actividad técnica reciente</h3>${d12HistoryHTML(10)}`;}

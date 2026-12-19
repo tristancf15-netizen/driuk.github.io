@@ -1,4 +1,4 @@
-/* Driuk Gaming Hub 12.1 — INFINITY REFINED
+/* Driuk Gaming Hub 12.1.2 — INFINITY REFINED
  * Non-destructive refactor layer: keeps legacy modules and game payloads intact.
  * Local guards and UI normalization only; Firebase/backend semantics remain in their original services.
  */
@@ -7,7 +7,7 @@
 
   const BUILD = Object.freeze({
     product: 'Driuk Gaming Hub',
-    version: '12.1',
+    version: '12.1.2',
     codename: 'INFINITY REFINED',
     baseVersion: '12.0',
     displayName: 'Driuk Cuenta Oficial 👍',
@@ -65,6 +65,13 @@
     style.id = 'driuk-refactor-12-1-style';
     style.textContent = `
       .driuk-release-chip{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 9px;border:1px solid #42627a;border-radius:999px;background:#102433;color:#bcecff;font:800 10px/1.2 system-ui;letter-spacing:.04em;vertical-align:middle;white-space:nowrap}
+      .inventory-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+      .inventory-actions button{margin:0;min-height:36px;padding:8px 11px;touch-action:manipulation}
+      .driuk-inv-instance{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 2px;border-top:1px solid #2b3c4b}
+      .driuk-inv-instance .inventory-actions{gap:9px}
+      .friend-card-actions{gap:9px}
+      .friend-card-actions button{min-height:36px;padding:8px 11px;touch-action:manipulation}
+      @media(max-width:600px){.inventory-actions{justify-content:flex-start;gap:10px}.inventory-actions button{min-height:40px;padding:9px 12px}.driuk-inv-instance{align-items:flex-start;flex-direction:column}.driuk-inv-instance .inventory-actions{width:100%}.driuk-inv-instance .inventory-actions button{flex:1}.friend-card-actions{gap:10px}}
       .driuk-source-badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
       .driuk-source-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #3c5264;border-radius:999px;background:#101b27;color:#c5d5e0;font:700 10px/1.2 system-ui;letter-spacing:.02em}
       .driuk-source-badge.firebase{border-color:#617b42;color:#d4efad}
@@ -98,7 +105,7 @@
     document.documentElement.dataset.driukCodename = BUILD.codename;
     document.title = `${BUILD.product} ${BUILD.version} — ${BUILD.codename}`;
     const description = document.querySelector('meta[name="description"]');
-    if (description) description.content = 'Driuk Gaming Hub 12.1 — INFINITY REFINED. Ecosistema gaming local-first con juegos web, comunidad, herramientas y aplicaciones conectadas.';
+    if (description) description.content = 'Driuk Gaming Hub 12.1.2 — INFINITY REFINED. Ecosistema gaming local-first con juegos web, comunidad, herramientas y aplicaciones conectadas.';
     const brand = document.querySelector('.topbar .brand');
     if (brand) {
       brand.textContent = 'DRIUK HUB';

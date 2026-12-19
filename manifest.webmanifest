@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 12.1.1 — INFINITY REFINED",
-  "short_name": "Driuk Hub 12.1.1",
-  "description": "Driuk Gaming Hub 12.1.1: microparche de Propuestas con avisos integrados y contador de catálogo claramente explicado.",
+  "name": "Driuk Gaming Hub 12.1.2 — INFINITY REFINED",
+  "short_name": "Driuk Hub 12.1.2",
+  "description": "Driuk Gaming Hub 12.1.2 — microajustes de accesibilidad táctil e identidad social.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

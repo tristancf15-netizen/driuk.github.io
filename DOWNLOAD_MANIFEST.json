@@ -1,7 +1,7 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "12.1.1",
-  "codename": "INFINITY REFINED — FINAL POLISH",
+  "version": "12.1.2",
+  "codename": "INFINITY REFINED",
   "entry": "index.html",
   "hosting": "GitHub Pages",
   "base_version": "12.0",
@@ -14,7 +14,7 @@
   "new_game_concepts": 40,
   "integration_workflows": 20,
   "architecture_pillars": 6,
-  "archive": "Driuk_Gaming_Hub_12.1.1_GitHub_Pages.zip",
+  "archive": "Driuk_Gaming_Hub_12.1.2_GitHub_Pages.zip",
   "release": "INFINITY REFINED",
   "notes": "Refactor no destructivo: se conservan los juegos y los módulos; se unifica identidad/build, origen de datos, agrupación del inventario, guardias idempotentes, historial/feed paginados, modo ligero y estructura de documentación. Los ejecutables del Optimizer se publican aparte como assets de GitHub Releases. Las llamadas WebRTC son 1:1 con señalización Firebase; TURN depende de configuración y red.",
   "optimizer_assets_package": "Driuk_Optimizer_3.0.4_Release_Assets.zip",
@@ -46,5 +46,6 @@
     "proposal inline feedback",
     "Driuk Nexus catalog count wording"
   ],
-  "patch_notes": "Microparche no destructivo: sustituye alert() de Propuestas por avisos inline accesibles y aclara que el contador del dashboard corresponde a registros acumulados del catálogo, no apps instaladas."
+  "patch_notes": "Microparche no destructivo: sustituye alert() de Propuestas por avisos inline accesibles y aclara que el contador del dashboard corresponde a registros acumulados del catálogo, no apps instaladas.",
+  "release_notes": "Microajustes: botones táctiles con separación clara, amigos sin apodo etiquetados, normalización visual de autores históricos y periférico de respaldo identificado. No se modifican registros de Firebase."
 }
