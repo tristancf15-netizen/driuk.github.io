@@ -1,17 +1,18 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "8.0",
-  "codename": "INFINITY UNIVERSE",
+  "version": "9.0",
+  "codename": "INFINITY NEXUS",
   "entry": "index.html",
   "hosting": "GitHub Pages",
   "games_embedded_in": "index.html",
   "optimizer": "Driuk Optimizer remains a separate Windows application",
-  "new_modules": 66,
-  "roadmap_sections": 65,
-  "roadmap_ideas": 1726,
-  "original_game_concepts": 36,
-  "notes": "All user-proposed 8.0 ideas are retained in a searchable roadmap. Local features are usable; online and desktop-dependent services are explicitly identified as requiring their respective infrastructure.",
-  "release": "INFINITY UNIVERSE",
-  "archive": "Driuk_Gaming_Hub_8.0_GitHub_Pages.zip",
-  "name": "Driuk Gaming Hub 8.0 — INFINITY UNIVERSE"
+  "base_version": "8.0",
+  "new_modules": 116,
+  "total_registered_modules": 342,
+  "roadmap_sections": 140,
+  "roadmap_ideas": 3373,
+  "new_game_concepts": 105,
+  "archive": "Driuk_Gaming_Hub_9.0_GitHub_Pages.zip",
+  "release": "INFINITY NEXUS",
+  "notes": "All proposal categories and idea entries are preserved in the 9.0 roadmap. A subset is locally usable; backend, API and desktop requirements are explicitly identified. New game titles are concepts, not completed games."
 }

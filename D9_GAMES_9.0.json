@@ -1,0 +1,632 @@
+[
+  {
+    "name": "Driuk Neon Circuit",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Drift Legends",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Rally Worlds",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Micro Racers",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Track Architect",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Traffic Master",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Cargo Driver",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Formula Lab",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Offroad Explorer",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Velocity",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Sky Racing",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Hover League",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Rally Manager",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Pit Crew",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Track Challenge",
+    "category": "Conducción",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Empire",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Tactics Arena",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Kingdoms",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Factory World",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Logistics",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Rail Network",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Colony",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Terraform",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk City Planner",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Power Grid",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Island Tycoon",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Museum Manager",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Airport Manager",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Space Station",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Ecosystem",
+    "category": "Estrategia",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Lost Galaxy",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Deep Ocean",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Ancient Worlds",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Mystic Trails",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Hidden Island",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Sky Islands",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Time Explorer",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Crystal Caverns",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Forest Quest",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Polar Expedition",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Planet Survey",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Museum Mystery",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Lost Archive",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Dream Worlds",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Portal Quest",
+    "category": "Exploración y aventura",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Football Club",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Goalkeeper",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Street Football",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Basketball Pro",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Dunk Challenge",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Tennis Tour",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Table Tennis",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Volleyball",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Handball",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Golf Tour",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Mini Golf World",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Skate Park",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk BMX Trials",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Athletics",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Sports Manager",
+    "category": "Deportes",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Logic Grid",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Circuit Builder",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Color Lab",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Shape Architect",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Word Factory",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Pattern Master",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Sequence",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Labyrinth Maker",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Marble Routes",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Bridge Builder",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Puzzle Architect",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Memory Worlds",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Number Quest",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Code Breaker",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Shape Shift",
+    "category": "Lógica y creatividad",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Train Simulator",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Airport Life",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Workshop Tycoon",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Theme Park",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Zoo Architect",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Aquarium",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Restaurant",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Hotel Manager",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Spaceport",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Construction",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Delivery",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Farm World",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Aquarium Architect",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Transport Network",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Planet Manager",
+    "category": "Simulación",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Color Clash",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Orbital",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Neon Maze",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Gravity Shift",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Sky Runner",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Bounce Worlds",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Pixel Quest",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Crystal Dash",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Rhythm Rush",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Portal Grid",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Light Runner",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Star Collector",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Gear Works",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Bubble Lab",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  },
+  {
+    "name": "Driuk Tiny Worlds",
+    "category": "Arcade abstracto",
+    "status": "Concepto / ficha de diseño; no es un juego completo",
+    "description": "Idea original para desarrollar con Driuk Game Studio. La ficha y el seguimiento se pueden gestionar localmente."
+  }
+]

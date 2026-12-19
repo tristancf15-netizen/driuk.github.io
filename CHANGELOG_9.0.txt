@@ -1,0 +1,24 @@
+DRIUK GAMING HUB 9.0 — INFINITY NEXUS
+
+BASE
+- Construido sobre el ZIP real de Driuk Gaming Hub 8.0.
+- Se conservan las entradas anteriores, los recursos, los juegos integrados en index.html y el Optimizer.
+
+AÑADIDO
+- 116 nuevos módulos/aplicaciones registrados.
+- 140 secciones y 3373 entradas en el catálogo 9.0.
+- 105 nuevos conceptos de videojuegos con estado de concepto/diseño.
+- Driuk Workspace, Game Passport, Discovery, Game Runtime, Game Lab, Mod Studio y Level Forge.
+- Thumbnail Lab, Motion Studio, Capture Manager, Script Studio y Podcast Studio.
+- Teams, Communication Hub, Esports, Match Center, Tournament Builder y Spectator.
+- Cloud/File Manager/Data Vault, Marketplace/Creator Exchange/License Center y Documentation Studio.
+- Herramientas, diagnóstico de navegador, mando, miniaturas, niveles, guiones y tonos originales locales.
+- Centro de hoja de ruta con búsqueda, filtros y estado guardado localmente.
+- Exportación del catálogo, conceptos de juegos y copia de datos 9.0.
+
+LIMITACIONES DECLARADAS
+- Las ideas registradas no son todas funciones terminadas.
+- Cuentas, Social, Cloud remoto, Marketplace compartido, multiplayer, Esports online y sincronización necesitan backend.
+- IA generativa, subtítulos automáticos, transcripción y servicios externos necesitan integraciones reales.
+- Las funciones de Windows/hardware/Optimizer requieren aplicación local autorizada.
+- Los nuevos títulos están registrados como conceptos, no como 105 videojuegos completos.

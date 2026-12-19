@@ -1,0 +1,814 @@
+[
+  {
+    "id": "d9nexus",
+    "name": "Driuk Infinity Nexus",
+    "icon": "✦",
+    "group": "Core",
+    "desc": "Driuk Infinity Nexus · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9workspace",
+    "name": "Driuk Workspace",
+    "icon": "✦",
+    "group": "Productivity",
+    "desc": "Driuk Workspace · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9command",
+    "name": "Driuk Command Center 2.0",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Command Center 2.0 · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9passport",
+    "name": "Driuk Game Passport",
+    "icon": "✦",
+    "group": "Gaming",
+    "desc": "Driuk Game Passport · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9discovery",
+    "name": "Driuk Discovery 2.0",
+    "icon": "✦",
+    "group": "Gaming",
+    "desc": "Driuk Discovery 2.0 · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9runtime",
+    "name": "Driuk Game Runtime",
+    "icon": "✦",
+    "group": "Gaming",
+    "desc": "Driuk Game Runtime · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9gamelab",
+    "name": "Driuk Game Lab",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Game Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9templates",
+    "name": "Driuk Game Templates",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Game Templates · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9gameai",
+    "name": "Driuk Game AI",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Game AI · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9modstudio",
+    "name": "Driuk Mod Studio",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Mod Studio · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9levelforge",
+    "name": "Driuk Level Forge",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Level Forge · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9thumbnail",
+    "name": "Driuk Thumbnail Lab",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk Thumbnail Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9motion",
+    "name": "Driuk Motion Studio",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk Motion Studio · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9capture",
+    "name": "Driuk Capture Manager",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk Capture Manager · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9script",
+    "name": "Driuk Script Studio",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk Script Studio · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9podcast",
+    "name": "Driuk Podcast Studio",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk Podcast Studio · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9uidesigner",
+    "name": "Driuk UI Designer",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk UI Designer · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9asset3d",
+    "name": "Driuk 3D Asset Lab",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk 3D Asset Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9teams",
+    "name": "Driuk Teams 2.0",
+    "icon": "✦",
+    "group": "Community",
+    "desc": "Driuk Teams 2.0 · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9comms",
+    "name": "Driuk Communication Hub",
+    "icon": "✦",
+    "group": "Community",
+    "desc": "Driuk Communication Hub · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9esports",
+    "name": "Driuk Esports 2.0",
+    "icon": "✦",
+    "group": "Competition",
+    "desc": "Driuk Esports 2.0 · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9match",
+    "name": "Driuk Match Center",
+    "icon": "✦",
+    "group": "Competition",
+    "desc": "Driuk Match Center · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9tournament",
+    "name": "Driuk Tournament Builder",
+    "icon": "✦",
+    "group": "Competition",
+    "desc": "Driuk Tournament Builder · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9spectator",
+    "name": "Driuk Spectator",
+    "icon": "✦",
+    "group": "Competition",
+    "desc": "Driuk Spectator · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9virtualspaces",
+    "name": "Driuk Virtual Spaces 2.0",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Virtual Spaces 2.0 · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9story",
+    "name": "Driuk Story Universe",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Story Universe · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9automation",
+    "name": "Driuk Automation Studio",
+    "icon": "✦",
+    "group": "Intelligence",
+    "desc": "Driuk Automation Studio · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9aireview",
+    "name": "Driuk AI Review",
+    "icon": "✦",
+    "group": "Intelligence",
+    "desc": "Driuk AI Review · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9knowledge",
+    "name": "Driuk Knowledge Base",
+    "icon": "✦",
+    "group": "Intelligence",
+    "desc": "Driuk Knowledge Base · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9files",
+    "name": "Driuk File Manager",
+    "icon": "✦",
+    "group": "Data",
+    "desc": "Driuk File Manager · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9vault",
+    "name": "Driuk Data Vault",
+    "icon": "✦",
+    "group": "Data",
+    "desc": "Driuk Data Vault · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9exchange",
+    "name": "Driuk Creator Exchange",
+    "icon": "✦",
+    "group": "Marketplace",
+    "desc": "Driuk Creator Exchange · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9licenses",
+    "name": "Driuk License Center",
+    "icon": "✦",
+    "group": "Marketplace",
+    "desc": "Driuk License Center · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9docs",
+    "name": "Driuk Documentation Studio",
+    "icon": "✦",
+    "group": "Learning",
+    "desc": "Driuk Documentation Studio · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9challengeacademy",
+    "name": "Driuk Challenge Academy",
+    "icon": "✦",
+    "group": "Learning",
+    "desc": "Driuk Challenge Academy · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9pixelacademy",
+    "name": "Driuk Pixel Academy",
+    "icon": "✦",
+    "group": "Learning",
+    "desc": "Driuk Pixel Academy · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9worldbuilder",
+    "name": "Driuk World Builder",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk World Builder · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9character",
+    "name": "Driuk Character Forge",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Character Forge · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9narrative",
+    "name": "Driuk Narrative Architect",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Narrative Architect · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9animation",
+    "name": "Driuk Animation Lab",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk Animation Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9webgame",
+    "name": "Driuk Web Game Builder",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Web Game Builder · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9learninglab",
+    "name": "Driuk Learning Lab",
+    "icon": "✦",
+    "group": "Learning",
+    "desc": "Driuk Learning Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9themeworkshop",
+    "name": "Driuk Theme Workshop",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Theme Workshop · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9weblab",
+    "name": "Driuk Web Lab",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Web Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9sound",
+    "name": "Driuk Sound Lab",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk Sound Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9audiomw",
+    "name": "Driuk Audio Middleware",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk Audio Middleware · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9hardware",
+    "name": "Driuk Hardware Lab",
+    "icon": "✦",
+    "group": "Utilities",
+    "desc": "Driuk Hardware Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9controller",
+    "name": "Driuk Controller Hub",
+    "icon": "✦",
+    "group": "Utilities",
+    "desc": "Driuk Controller Hub · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9display",
+    "name": "Driuk Display Lab",
+    "icon": "✦",
+    "group": "Utilities",
+    "desc": "Driuk Display Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9moderation",
+    "name": "Driuk Moderation Center",
+    "icon": "✦",
+    "group": "Community",
+    "desc": "Driuk Moderation Center · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9seasons",
+    "name": "Driuk Seasons 2.0",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Seasons 2.0 · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9liveevents",
+    "name": "Driuk Live Events",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Live Events · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9collections",
+    "name": "Driuk Collections",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Collections · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9github",
+    "name": "Driuk GitHub Center",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk GitHub Center · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9release",
+    "name": "Driuk Release Manager",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk Release Manager · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9quality",
+    "name": "Driuk Quality Center",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk Quality Center · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9performance",
+    "name": "Driuk Performance Lab",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk Performance Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9extension",
+    "name": "Driuk Extension Store",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk Extension Store · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9api",
+    "name": "Driuk API Hub",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk API Hub · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9pwa",
+    "name": "Driuk PWA Manager",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk PWA Manager · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9browser",
+    "name": "Driuk Browser Lab",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk Browser Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9graph",
+    "name": "Driuk Nexus Graph",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Nexus Graph · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9dashboard",
+    "name": "Driuk Personal Dashboard",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Personal Dashboard · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9timeline",
+    "name": "Driuk Project Timeline",
+    "icon": "✦",
+    "group": "Productivity",
+    "desc": "Driuk Project Timeline · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9buildgallery",
+    "name": "Driuk Build Gallery",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk Build Gallery · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9profiles",
+    "name": "Driuk Experience Profiles",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Experience Profiles · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9clipboard",
+    "name": "Driuk Universal Clipboard",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Universal Clipboard · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9history",
+    "name": "Driuk Universal History",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Universal History · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9smartcollections",
+    "name": "Driuk Smart Collections",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Smart Collections · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9taskflow",
+    "name": "Driuk Task Flow",
+    "icon": "✦",
+    "group": "Productivity",
+    "desc": "Driuk Task Flow · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9archive",
+    "name": "Driuk Personal Archive",
+    "icon": "✦",
+    "group": "Data",
+    "desc": "Driuk Personal Archive · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9feedback",
+    "name": "Driuk Feedback Lab",
+    "icon": "✦",
+    "group": "Community",
+    "desc": "Driuk Feedback Lab · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9visualanalytics",
+    "name": "Driuk Visual Analytics",
+    "icon": "✦",
+    "group": "Data",
+    "desc": "Driuk Visual Analytics · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9session",
+    "name": "Driuk Session Studio",
+    "icon": "✦",
+    "group": "Productivity",
+    "desc": "Driuk Session Studio · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9universaltpl",
+    "name": "Driuk Universal Templates",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Universal Templates · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9status",
+    "name": "Driuk Status Center",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Status Center · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9learningpassport",
+    "name": "Driuk Learning Passport",
+    "icon": "✦",
+    "group": "Learning",
+    "desc": "Driuk Learning Passport · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9creativepassport",
+    "name": "Driuk Creative Passport",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk Creative Passport · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9gamepassportnet",
+    "name": "Driuk Game Passport Network",
+    "icon": "✦",
+    "group": "Gaming",
+    "desc": "Driuk Game Passport Network · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9projecthealth",
+    "name": "Driuk Project Health",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk Project Health · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9notifications",
+    "name": "Driuk Universal Notifications",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Driuk Universal Notifications · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9gamejams",
+    "name": "Driuk Game Jams",
+    "icon": "✦",
+    "group": "Community",
+    "desc": "Driuk Game Jams · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9jamkit",
+    "name": "Driuk Game Jam Toolkit",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Game Jam Toolkit · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9screenshot",
+    "name": "Driuk Screenshot Studio",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Driuk Screenshot Studio · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9benchmark",
+    "name": "Driuk Benchmark Archive",
+    "icon": "✦",
+    "group": "Utilities",
+    "desc": "Driuk Benchmark Archive · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9save",
+    "name": "Driuk Save Manager",
+    "icon": "✦",
+    "group": "Gaming",
+    "desc": "Driuk Save Manager · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9localization",
+    "name": "Driuk Localization Studio",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Driuk Localization Studio · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9bugs",
+    "name": "Driuk Bug Tracker",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk Bug Tracker · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9roadmap",
+    "name": "Driuk Roadmap Studio 2.0",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk Roadmap Studio 2.0 · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9cinema",
+    "name": "Driuk Cinema 2.0",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Cinema 2.0 · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9radio",
+    "name": "Driuk Radio 2.0",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Radio 2.0 · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9convention",
+    "name": "Driuk Virtual Convention",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Virtual Convention · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9expo",
+    "name": "Driuk Digital Expo",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Digital Expo · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9awards",
+    "name": "Driuk Creator Awards",
+    "icon": "✦",
+    "group": "Community",
+    "desc": "Driuk Creator Awards · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9festival",
+    "name": "Driuk Game Festival",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Game Festival · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9innovation",
+    "name": "Driuk Innovation Center",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Driuk Innovation Center · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9storymuseum",
+    "name": "Driuk Story Museum",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Story Museum · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9techmuseum",
+    "name": "Driuk Tech Museum",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Tech Museum · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9campus",
+    "name": "Driuk Virtual Campus",
+    "icon": "✦",
+    "group": "Learning",
+    "desc": "Driuk Virtual Campus · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9observatory",
+    "name": "Driuk Infinity Observatory",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Driuk Infinity Observatory · aplicación del ecosistema INFINITY NEXUS. Funciones locales disponibles y servicios externos identificados."
+  },
+  {
+    "id": "d9core",
+    "name": "Driuk Infinity Nexus Core",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Núcleo, relaciones, dependencias, eventos y salud del ecosistema."
+  },
+  {
+    "id": "d9os",
+    "name": "Driuk OS 9.0",
+    "icon": "✦",
+    "group": "System",
+    "desc": "Escritorio, ventanas, grupos de aplicaciones y espacios."
+  },
+  {
+    "id": "d9launcher",
+    "name": "Driuk Launcher 5.0",
+    "icon": "✦",
+    "group": "Gaming",
+    "desc": "Biblioteca inteligente y pasaportes de juegos."
+  },
+  {
+    "id": "d9creator",
+    "name": "Driuk Creator Hub 10.0",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Producción, tareas, publicaciones y entregables."
+  },
+  {
+    "id": "d9replay",
+    "name": "Driuk Replay Studio 8.0",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Montaje y gestión de grabaciones."
+  },
+  {
+    "id": "d9studio",
+    "name": "Driuk Game Studio 9.0",
+    "icon": "✦",
+    "group": "Development",
+    "desc": "Editor ampliado de escenas, lógica, niveles y pruebas."
+  },
+  {
+    "id": "d9cloud",
+    "name": "Driuk Cloud 6.0",
+    "icon": "✦",
+    "group": "Data",
+    "desc": "Sincronización y almacenamiento remoto cuando se configure backend."
+  },
+  {
+    "id": "d9music",
+    "name": "Driuk Music Studio 7.0",
+    "icon": "✦",
+    "group": "Creation",
+    "desc": "Secuenciador y diseño sonoro original."
+  },
+  {
+    "id": "d9tools",
+    "name": "Driuk Tools 10.0",
+    "icon": "✦",
+    "group": "Utilities",
+    "desc": "Calculadoras, validadores y utilidades universales."
+  },
+  {
+    "id": "d9network",
+    "name": "Driuk Network 4.0",
+    "icon": "✦",
+    "group": "Utilities",
+    "desc": "Diagnóstico de conectividad y registros importados."
+  },
+  {
+    "id": "d9optimizer",
+    "name": "Optimizer Companion 6.0",
+    "icon": "✦",
+    "group": "Utilities",
+    "desc": "Informes del Driuk Optimizer."
+  },
+  {
+    "id": "d9social",
+    "name": "Driuk Social 6.0",
+    "icon": "✦",
+    "group": "Community",
+    "desc": "Comunidad online cuando exista backend."
+  },
+  {
+    "id": "d9city",
+    "name": "Infinity City 7.0",
+    "icon": "✦",
+    "group": "Universe",
+    "desc": "Ciudad y mapa de experiencias conectadas."
+  },
+  {
+    "id": "d9admin",
+    "name": "Driuk Admin 6.0",
+    "icon": "✦",
+    "group": "Developer",
+    "desc": "Administración y estado de plataforma."
+  },
+  {
+    "id": "d9market",
+    "name": "Driuk Marketplace 5.0",
+    "icon": "✦",
+    "group": "Marketplace",
+    "desc": "Catálogo de recursos y licencias."
+  },
+  {
+    "id": "d9academy",
+    "name": "Driuk Academy 8.0",
+    "icon": "✦",
+    "group": "Learning",
+    "desc": "Cursos y aprendizaje basado en proyectos."
+  }
+]
