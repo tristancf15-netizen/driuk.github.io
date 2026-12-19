@@ -1,0 +1,225 @@
+{
+  "version": "10.0",
+  "workflows": [
+    {
+      "id": "wf-01",
+      "name": "Alta de juego completa",
+      "steps": [
+        "Crear/actualizar ficha de biblioteca",
+        "Crear pasaporte vinculado por gameId",
+        "Añadir evento al historial universal",
+        "Ofrecer añadir objetivos y notas"
+      ],
+      "trigger": "game.added"
+    },
+    {
+      "id": "wf-02",
+      "name": "Alta de proyecto",
+      "steps": [
+        "Crear proyecto local",
+        "Añadirlo al Workspace",
+        "Crear tareas iniciales opcionales",
+        "Generar documento de inicio"
+      ],
+      "trigger": "project.created"
+    },
+    {
+      "id": "wf-03",
+      "name": "Publicación de juego",
+      "steps": [
+        "Validar ficha y recursos",
+        "Preparar paquete y versión",
+        "Crear entrada de catálogo",
+        "Añadir registro de publicación"
+      ],
+      "trigger": "game.published"
+    },
+    {
+      "id": "wf-04",
+      "name": "Reto completado",
+      "steps": [
+        "Guardar resultado local",
+        "Actualizar perfil y estadísticas locales",
+        "Registrar insignia si procede",
+        "Añadir entrada de actividad"
+      ],
+      "trigger": "challenge.completed"
+    },
+    {
+      "id": "wf-05",
+      "name": "Creación de evento",
+      "steps": [
+        "Crear evento",
+        "Añadirlo al calendario",
+        "Crear recordatorio local",
+        "Relacionar con grupo o torneo si existe"
+      ],
+      "trigger": "event.created"
+    },
+    {
+      "id": "wf-06",
+      "name": "Nota de sesión",
+      "steps": [
+        "Elegir juego",
+        "Guardar nota y fecha",
+        "Relacionar con pasaporte",
+        "Añadirla a la cronología"
+      ],
+      "trigger": "session.note"
+    },
+    {
+      "id": "wf-07",
+      "name": "Captura vinculada",
+      "steps": [
+        "Registrar referencia/archivo local",
+        "Asociar juego y proyecto",
+        "Añadir fecha y etiquetas",
+        "Mostrar en galería del pasaporte"
+      ],
+      "trigger": "capture.added"
+    },
+    {
+      "id": "wf-08",
+      "name": "Actualización del catálogo",
+      "steps": [
+        "Registrar cambio de versión",
+        "Actualizar changelog",
+        "Generar noticia local",
+        "Actualizar ficha del juego"
+      ],
+      "trigger": "release.published"
+    },
+    {
+      "id": "wf-09",
+      "name": "Torneo organizado",
+      "steps": [
+        "Crear competición local",
+        "Generar calendario y cuadro",
+        "Registrar equipos participantes",
+        "Preparar estructura de resultados"
+      ],
+      "trigger": "tournament.created"
+    },
+    {
+      "id": "wf-10",
+      "name": "Curso completado",
+      "steps": [
+        "Registrar lección finalizada",
+        "Actualizar pasaporte de aprendizaje",
+        "Añadir evento de progreso",
+        "Preparar certificado interno"
+      ],
+      "trigger": "course.completed"
+    },
+    {
+      "id": "wf-11",
+      "name": "Colección guardada",
+      "steps": [
+        "Guardar colección",
+        "Añadir acceso al escritorio",
+        "Relacionar elementos",
+        "Ofrecer exportación"
+      ],
+      "trigger": "collection.saved"
+    },
+    {
+      "id": "wf-12",
+      "name": "Invitación recibida",
+      "steps": [
+        "Registrar invitación",
+        "Añadir notificación local",
+        "Mostrar opción de abrir grupo",
+        "No fingir invitación online si no hay backend"
+      ],
+      "trigger": "invite.received"
+    },
+    {
+      "id": "wf-13",
+      "name": "Error detectado",
+      "steps": [
+        "Registrar resumen no sensible",
+        "Crear incidencia local",
+        "Relacionar con módulo y versión",
+        "Añadir a calidad"
+      ],
+      "trigger": "error.detected"
+    },
+    {
+      "id": "wf-14",
+      "name": "Importación de datos",
+      "steps": [
+        "Validar formato y tamaño",
+        "Mostrar datos y destino",
+        "Solicitar confirmación",
+        "Registrar importación"
+      ],
+      "trigger": "data.imported"
+    },
+    {
+      "id": "wf-15",
+      "name": "Nuevo juego creado",
+      "steps": [
+        "Crear proyecto en Game Studio",
+        "Generar ficha técnica inicial",
+        "Crear carpeta de recursos",
+        "Enlazar a documentación"
+      ],
+      "trigger": "game.created"
+    },
+    {
+      "id": "wf-16",
+      "name": "Versión lista",
+      "steps": [
+        "Validar manifiesto",
+        "Registrar nueva versión",
+        "Actualizar documento de cambios",
+        "Preparar paquete de publicación"
+      ],
+      "trigger": "build.ready"
+    },
+    {
+      "id": "wf-17",
+      "name": "Plantilla reutilizable",
+      "steps": [
+        "Guardar plantilla",
+        "Etiquetar y describir",
+        "Permitir duplicación local",
+        "Exportar JSON"
+      ],
+      "trigger": "template.saved"
+    },
+    {
+      "id": "wf-18",
+      "name": "Juego completado",
+      "steps": [
+        "Actualizar estado de biblioteca",
+        "Cerrar objetivos elegidos",
+        "Registrar hito del pasaporte",
+        "Proponer reseña opcional"
+      ],
+      "trigger": "game.completed"
+    },
+    {
+      "id": "wf-19",
+      "name": "Perfil por actividad",
+      "steps": [
+        "Guardar distribución de interfaz",
+        "Asociar a actividad",
+        "Permitir activar manualmente",
+        "No cambiar permisos sensibles automáticamente"
+      ],
+      "trigger": "layout.saved"
+    },
+    {
+      "id": "wf-20",
+      "name": "Cierre de sesión de trabajo",
+      "steps": [
+        "Resumir tareas y proyectos abiertos",
+        "Guardar sesión local",
+        "Registrar tiempo voluntario si se introduce",
+        "Mostrar próximos pasos"
+      ],
+      "trigger": "session.ended"
+    }
+  ]
+}

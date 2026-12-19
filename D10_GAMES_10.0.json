@@ -1,0 +1,285 @@
+{
+  "version": "10.0",
+  "games": [
+    {
+      "id": "d10-game-001",
+      "name": "Driuk Neon Rush",
+      "description": "Carreras futuristas con circuitos cambiantes, contrarreloj y fantasmas de récords.",
+      "genre": "Racing",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-002",
+      "name": "Infinity Dungeon",
+      "description": "Mazmorras generadas con salas, objetos, enemigos y desafíos diferentes.",
+      "genre": "Roguelite",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-003",
+      "name": "Nexus Defense",
+      "description": "Defensa estratégica con torres, mejoras, rutas y niveles progresivos.",
+      "genre": "Tower Defense",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-004",
+      "name": "Pixel Frontier",
+      "description": "Supervivencia y construcción en islas con recursos y biomas diferentes.",
+      "genre": "Survival",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-005",
+      "name": "Arena Nexus",
+      "description": "Combates arcade en arenas con habilidades y reglas configurables.",
+      "genre": "Arena",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-006",
+      "name": "Driuk Tycoon",
+      "description": "Construcción y administración de un centro gaming que va creciendo.",
+      "genre": "Tycoon",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-007",
+      "name": "Gravity Shift",
+      "description": "Plataformas con cambios de gravedad y recorridos de precisión.",
+      "genre": "Platformer",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-008",
+      "name": "Tactics Grid",
+      "description": "Estrategia por turnos en mapas pequeños con unidades y objetivos.",
+      "genre": "Strategy",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-009",
+      "name": "Drift Circuit",
+      "description": "Carreras de derrapes y puntuación.",
+      "genre": "Racing",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-010",
+      "name": "Nexus Football",
+      "description": "Fútbol arcade con partidos rápidos.",
+      "genre": "Sports",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-011",
+      "name": "Pixel Keeper",
+      "description": "Simulador de gestión de un equipo.",
+      "genre": "Management",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-012",
+      "name": "Sky Islands",
+      "description": "Exploración de islas flotantes.",
+      "genre": "Adventure",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-013",
+      "name": "Cyber Runner",
+      "description": "Juego de velocidad con obstáculos.",
+      "genre": "Runner",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-014",
+      "name": "Puzzle Reactor",
+      "description": "Puzles de energía y circuitos.",
+      "genre": "Puzzle",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-015",
+      "name": "Robo Factory",
+      "description": "Automatización de fábricas.",
+      "genre": "Simulation",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-016",
+      "name": "Dungeon Cards",
+      "description": "Estrategia mediante cartas originales.",
+      "genre": "Card Strategy",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-017",
+      "name": "Astro Miner",
+      "description": "Exploración y minería espacial.",
+      "genre": "Simulation",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-018",
+      "name": "Ninja Trials",
+      "description": "Desafíos de reflejos y plataformas.",
+      "genre": "Platformer",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-019",
+      "name": "Pixel Fishing",
+      "description": "Pesca arcade y colección.",
+      "genre": "Casual",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-020",
+      "name": "Tower Climber",
+      "description": "Ascenso vertical con niveles progresivos.",
+      "genre": "Arcade",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-021",
+      "name": "Nexus Chess",
+      "description": "Ajedrez con modos de entrenamiento.",
+      "genre": "Board",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-022",
+      "name": "Color Clash",
+      "description": "Juego competitivo de combinar colores.",
+      "genre": "Puzzle",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-023",
+      "name": "Circuit Builder",
+      "description": "Construir circuitos electrónicos virtuales.",
+      "genre": "Builder",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-024",
+      "name": "Mini Golf Nexus",
+      "description": "Minigolf con mapas editables.",
+      "genre": "Sports",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-025",
+      "name": "Driuk Skate",
+      "description": "Desafíos de skate arcade.",
+      "genre": "Sports",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-026",
+      "name": "Ocean Explorer",
+      "description": "Exploración submarina.",
+      "genre": "Adventure",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-027",
+      "name": "Portal Lab",
+      "description": "Rompecabezas de portales.",
+      "genre": "Puzzle",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-028",
+      "name": "Shadow Escape",
+      "description": "Sigilo y resolución de niveles.",
+      "genre": "Stealth",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-029",
+      "name": "Pixel Kingdom",
+      "description": "Estrategia de construcción de reinos.",
+      "genre": "Strategy",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-030",
+      "name": "Rogue Galaxy",
+      "description": "Exploración espacial con partidas diferentes.",
+      "genre": "Roguelite",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-031",
+      "name": "Speed Math",
+      "description": "Desafíos de cálculo contrarreloj.",
+      "genre": "Educational",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-032",
+      "name": "Memory Arena",
+      "description": "Memoria visual competitiva.",
+      "genre": "Puzzle",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-033",
+      "name": "Rhythm Pulse",
+      "description": "Juego musical con pistas originales.",
+      "genre": "Rhythm",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-034",
+      "name": "Bounce Worlds",
+      "description": "Plataformas basadas en físicas.",
+      "genre": "Platformer",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-035",
+      "name": "Mech Builder",
+      "description": "Construir robots y probarlos en arenas.",
+      "genre": "Builder",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-036",
+      "name": "Nexus Detective",
+      "description": "Investigación mediante pistas.",
+      "genre": "Mystery",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-037",
+      "name": "Mini Farm",
+      "description": "Gestión relajada de una granja.",
+      "genre": "Simulation",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-038",
+      "name": "Block Architect",
+      "description": "Construcción libre de estructuras.",
+      "genre": "Sandbox",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-039",
+      "name": "Driuk Survival Arena",
+      "description": "Supervivencia arcade por oleadas.",
+      "genre": "Survival",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    },
+    {
+      "id": "d10-game-040",
+      "name": "Chrono Puzzle",
+      "description": "Puzles basados en manipular el tiempo.",
+      "genre": "Puzzle",
+      "status": "Concepto de juego; no se incluye como juego terminado"
+    }
+  ]
+}

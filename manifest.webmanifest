@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 9.0 — INFINITY NEXUS",
-  "short_name": "Driuk Hub 9.0",
-  "description": "Ecosistema gaming Driuk conectado: juegos, creación, herramientas, comunidad y experiencias INFINITY NEXUS.",
+  "name": "Driuk Gaming Hub 10.0 — INFINITY EVOLUTION",
+  "short_name": "Driuk Hub 10.0",
+  "description": "Plataforma gaming INFINITY EVOLUTION con juegos integrados, herramientas y aplicaciones conectadas.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
