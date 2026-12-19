@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 6.0 — Infinity Universe",
-  "short_name": "Driuk Infinity 6.0",
-  "description": "Driuk Gaming Hub 6.0: juegos, creación, OS web, progreso y herramientas locales.",
+  "name": "Driuk Gaming Hub 6.5 — INFINITY EXPANSION",
+  "short_name": "Driuk Infinity 6.5",
+  "description": "Driuk Gaming Hub 6.5: juegos, escritorio, creación, organización y herramientas locales.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

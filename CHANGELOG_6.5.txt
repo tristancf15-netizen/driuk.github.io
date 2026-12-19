@@ -1,0 +1,38 @@
+DRIUK GAMING HUB 6.5 — INFINITY EXPANSION
+
+BASE
+- Construida directamente sobre el ZIP real de Driuk Gaming Hub 6.0.
+- Conserva todos los juegos, módulos, assets, documentación histórica, Firebase y los dos binarios del Driuk Optimizer 3.0.4.
+- Conserva la clave de almacenamiento driuk_infinity_v5_state y los datos anteriores.
+- Copias Driuk Cloud/Archive versión 65; importación compatible con versiones 5, 55, 60 y 65.
+- PWA / Service Worker versionados a v65.
+
+NUEVAS APLICACIONES LOCALES (20)
+- Driuk Dashboard 6.5 y Driuk Network Hub.
+- Driuk Projects, Planner, Gallery, Museum, Bookmarks, Journal y Collections.
+- Driuk Board, Flow, Timer, Challenge Maker, Randomizer y Wiki.
+- Driuk Archive 6.5 y Driuk Screen Capture.
+- Driuk Arcade 6.5, Game Studio 5.0 y Replay Studio 4.0.
+
+JUEGOS
+- Añadidos 36 prototipos a Nuevos juegos, con catálogo y acciones contextuales.
+- Arcade 6.5: Memory de parejas, Mines 5x5 y Puzzle deslizante 3x3; partidas locales.
+
+CREACIÓN
+- Game Studio 5.0: mapas configurables 8x8/12x12/16x16/20x20 y capas terreno/objetos/lógica; guardado, deshacer e importación/exportación JSON.
+- Replay Studio 4.0: vídeo local previsualizable, marcas de inicio/final, segmentos por pistas y exportación EDL.
+- Screen Capture: captura manual de una pantalla seleccionada por el usuario, con permiso del navegador.
+
+PRODUCTIVIDAD Y CONEXIÓN LOCAL
+- Dashboard con indicadores; Projects; Planner; Gallery; Bookmarks; Journal; Collections; Kanban; Flow Mermaid; Timer; Challenges; Randomizer; Wiki y Archive.
+- Network Hub presenta los puentes de datos locales sin afirmar sincronización online.
+
+LIMITACIONES
+- Social, cuentas, Cloud multi-dispositivo, Multiplayer sincronizado, Workshop público, Marketplace compartido, rankings verificados, voz y Admin remoto siguen requiriendo backend.
+- Game Studio no compila juegos autónomos con física completa.
+- Replay Studio no renderiza MP4 final ni mezcla audio.
+- Los prototipos nuevos no son juegos comerciales terminados.
+- Driuk Optimizer permanece independiente y sin cambios.
+
+PUBLICACIÓN
+- Descomprime y sube todo el contenido a la raíz de GitHub Pages. index.html permanece en la raíz.
