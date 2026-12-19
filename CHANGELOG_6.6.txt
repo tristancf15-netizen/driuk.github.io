@@ -1,0 +1,48 @@
+DRIUK GAMING HUB 6.6 — CREATOR EXPANSION
+
+BASE
+- Construida directamente sobre Driuk Gaming Hub 6.5.
+- Conserva las aplicaciones, juegos, documentos históricos, assets, Firebase y los dos binarios de Driuk Optimizer 3.0.4.
+- Mantiene la clave de almacenamiento anterior y añade el espacio local v66.
+- Backup Manager 6.6 exporta copias completas versión 66; se aceptan copias 5, 5.5, 6.0, 6.5 y 6.6.
+- PWA / Service Worker versionados a v66.
+
+NUEVAS APLICACIONES
+- Driuk Desktop Builder.
+- Game Studio 6.0.
+- Replay Studio 5.0.
+- Asset Manager, Sprite Lab, Animation Lab, Pixel Art y Map Maker.
+- Storyboard, Scriptwriter, Subtitle Lab y Audio Library.
+- Portfolio, Ideas, Roadmap y Feedback.
+- Version Control, Build Manager, Deploy Assistant, Backup Manager y Package Inspector.
+- Data Lab 4.0, Academy 5.0, Music Studio 4.0, Network Core 6.6, Games Lab y Creator Hub 6.6.
+
+FUNCIONES IMPLEMENTADAS EN LOCAL
+- Game Studio 6.0: cuadrículas 8x8 a 24x24, cuatro capas, deshacer, guardado e importación/exportación JSON.
+- Replay Studio 5.0: vídeo local previsualizable, marcas de tiempo, segmentos multipista, reordenación y exportación EDL.
+- Sprite Lab / Pixel Art: editor 16x16, exportación PNG.
+- Animation Lab: captura de fotogramas de sprites y vista previa básica.
+- Map Maker: editor de mapas configurable y proyectos JSON.
+- Storyboard, Scriptwriter y Subtitle Lab: escenas, borradores y exportación SRT.
+- Audio Library: catálogo local y reproducción de archivos durante la sesión.
+- Portfolio: tarjetas de proyectos y exportación HTML independiente.
+- Ideas, Roadmap, Feedback y Version Control: registros y estados locales.
+- Build Manager: validación estructural y paquete JSON; no compila ejecutables.
+- Deploy Assistant: comprobación de nombres de archivos; no publica en GitHub.
+- Package Inspector: listado del directorio central de ZIP estándar, sin extraer ni ejecutar archivos.
+- Games Lab: Pattern Lab, Number Quest, Color Match, Nonogram 5x5 y Circuit Logic jugables.
+- Music Studio 4.0: secuenciador de tonos originales 4x16 mediante Web Audio.
+- Network Core: eventos e integraciones locales entre módulos.
+
+LIMITACIONES TRANSPARENTES
+- Social, cuentas, Cloud multi-dispositivo, Multiplayer en tiempo real, Workshop público, Marketplace compartido, voz, rankings verificados y Admin remoto necesitan backend.
+- Game Studio 6.0 es un editor de mapas y capas; no es aún un motor completo ni exporta juegos autónomos.
+- Replay Studio 5.0 exporta listas EDL y subtítulos SRT; no renderiza un MP4 final.
+- Asset Manager y Audio Library guardan metadatos; los binarios seleccionados no se conservan dentro del almacenamiento local.
+- Package Inspector muestra nombres de archivos ZIP, no extrae ni ejecuta su contenido.
+- Build Manager y Deploy Assistant no compilan ni publican automáticamente.
+
+PUBLICACIÓN
+- Descomprime el ZIP y sube todo el contenido a la raíz de GitHub Pages.
+- Mantén index.html en la raíz.
+- Exporta una copia con Backup Manager antes de sustituir la versión anterior.

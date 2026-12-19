@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 6.5 — INFINITY EXPANSION",
-  "short_name": "Driuk Infinity 6.5",
-  "description": "Driuk Gaming Hub 6.5: juegos, escritorio, creación, organización y herramientas locales.",
+  "name": "Driuk Gaming Hub 6.6 — CREATOR EXPANSION",
+  "short_name": "Driuk Hub 6.6",
+  "description": "Plataforma gaming y suite creativa local-first Driuk Gaming Hub 6.6.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

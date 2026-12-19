@@ -1,4 +1,4 @@
-const CACHE='driuk-infinity-v65-shell';
+const CACHE='driuk-infinity-v66-shell';
 const SHELL=['./','./index.html','./manifest.webmanifest','./assets/driuk-icon.svg','./assets/driuk-icon-192.png','./assets/driuk-icon-512.png','./DOWNLOAD_MANIFEST.json'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(x=>new Request(x,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
