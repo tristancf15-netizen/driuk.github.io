@@ -1,0 +1,12 @@
+DRIUK GAMING HUB 12.0 — INFINITY SINGULARITY
+
+- Base real: versión 11.0 INFINITY OMNIVERSE.
+- 74 nuevas áreas y 740 requisitos registrados.
+- 78 módulos nuevos: dashboard, roadmap, arquitectura, catálogo de juegos y 74 áreas especializadas.
+- 40 nuevos conceptos originales de videojuegos.
+- Seis sistemas transversales: Execution, Creation, Delivery, Platform, Trust y Observability.
+- 20 flujos de integración documentados.
+- Nuevo panel 12.0 con prototipos locales de simulación reproducible, contratos, secuenciador, pruebas y diagnóstico.
+- Se mantienen los juegos integrados en index.html.
+- Driuk Optimizer permanece como aplicación independiente y sus binarios no se modifican.
+- Servicios online, IA externa, publicación privada y sincronización requieren backend/API.

@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 11.0 — INFINITY OMNIVERSE",
-  "short_name": "Driuk Hub 11.0",
-  "description": "Plataforma gaming INFINITY OMNIVERSE con módulos conectados, juegos integrados y herramientas locales.",
+  "name": "Driuk Gaming Hub 12.0 — INFINITY SINGULARITY",
+  "short_name": "Driuk Hub 12.0",
+  "description": "Plataforma gaming INFINITY SINGULARITY para crear, ejecutar, probar, publicar y conservar experiencias digitales.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

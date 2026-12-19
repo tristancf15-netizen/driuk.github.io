@@ -1,0 +1,326 @@
+{
+  "version": "12.0",
+  "games": [
+    {
+      "id": "d12game01",
+      "name": "Metro Pulse",
+      "description": "Carreras arcade a través de estaciones futuristas y circuitos subterráneos.",
+      "genre": "Carreras",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game02",
+      "name": "Clockwork Kingdom",
+      "description": "Construcción de un reino mecánico con mecanismos y engranajes.",
+      "genre": "Construcción",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game03",
+      "name": "Planetfall Explorer",
+      "description": "Exploración de planetas con biomas y descubrimientos.",
+      "genre": "Exploración",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game04",
+      "name": "Level Masters",
+      "description": "Diseñar niveles, probarlos y compartirlos.",
+      "genre": "Creación",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game05",
+      "name": "Cloud City Architect",
+      "description": "Diseñar una ciudad sobre las nubes.",
+      "genre": "Gestión",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game06",
+      "name": "Deep Current",
+      "description": "Exploración submarina con submarinos y rutas secretas.",
+      "genre": "Aventura",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game07",
+      "name": "Creature Sanctuary",
+      "description": "Gestionar un refugio de criaturas fantásticas originales.",
+      "genre": "Gestión",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game08",
+      "name": "Beat Dimension",
+      "description": "Desafíos rítmicos con escenarios y música originales.",
+      "genre": "Ritmo",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game09",
+      "name": "Orbit Rail",
+      "description": "Construir rutas espaciales entre estaciones.",
+      "genre": "Estrategia",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game10",
+      "name": "Frostline",
+      "description": "Exploración de un mundo helado.",
+      "genre": "Exploración",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game11",
+      "name": "Mecha Workshop",
+      "description": "Diseño y personalización de robots.",
+      "genre": "Construcción",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game12",
+      "name": "Pixel Harbor",
+      "description": "Gestión de un puerto.",
+      "genre": "Gestión",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game13",
+      "name": "Dream Circuit",
+      "description": "Puzles de circuitos y lógica.",
+      "genre": "Puzles",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game14",
+      "name": "Echo Valley",
+      "description": "Aventura narrativa basada en exploración.",
+      "genre": "Narrativa",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game15",
+      "name": "Sky Courier",
+      "description": "Reparto de mercancías entre islas flotantes.",
+      "genre": "Arcade",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game16",
+      "name": "Crystal Factory",
+      "description": "Producción y transformación de cristales.",
+      "genre": "Automatización",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game17",
+      "name": "Nexus Kart Builder",
+      "description": "Diseñar circuitos de karts.",
+      "genre": "Creación",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game18",
+      "name": "Wild Architect",
+      "description": "Construcción de hábitats.",
+      "genre": "Construcción",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game19",
+      "name": "Timekeeper Station",
+      "description": "Gestión de una estación temporal.",
+      "genre": "Gestión",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game20",
+      "name": "Asteroid Salvagers",
+      "description": "Recuperación espacial arcade.",
+      "genre": "Arcade",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game21",
+      "name": "Mini Museum Builder",
+      "description": "Diseñar un museo interactivo.",
+      "genre": "Gestión",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game22",
+      "name": "Dungeon Expedition",
+      "description": "Aventuras por escenarios generados.",
+      "genre": "Aventura",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game23",
+      "name": "Robo Rescue",
+      "description": "Resolver desafíos con robots de rescate.",
+      "genre": "Puzles",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game24",
+      "name": "Pixel Architect 2",
+      "description": "Construcción libre de ciudades.",
+      "genre": "Construcción",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game25",
+      "name": "Gravity Arena",
+      "description": "Desafíos de física y gravedad.",
+      "genre": "Arcade",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game26",
+      "name": "Nexus Rally",
+      "description": "Rally arcade con circuitos originales.",
+      "genre": "Carreras",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game27",
+      "name": "Steam Harbor",
+      "description": "Gestión de una ciudad industrial.",
+      "genre": "Gestión",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game28",
+      "name": "Solar Frontier",
+      "description": "Exploración del sistema solar ficticio.",
+      "genre": "Exploración",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game29",
+      "name": "Puzzle Observatory",
+      "description": "Rompecabezas astronómicos.",
+      "genre": "Puzles",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game30",
+      "name": "Cloud Garden",
+      "description": "Gestión de jardines flotantes.",
+      "genre": "Gestión",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game31",
+      "name": "Museum Mystery",
+      "description": "Investigación de objetos históricos ficticios.",
+      "genre": "Investigación",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game32",
+      "name": "Mini Train Empire",
+      "description": "Gestión ferroviaria simplificada.",
+      "genre": "Gestión",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game33",
+      "name": "Portal Mechanics",
+      "description": "Rompecabezas con portales.",
+      "genre": "Puzles",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game34",
+      "name": "Rift Builder",
+      "description": "Creación de dimensiones y escenarios.",
+      "genre": "Creación",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game35",
+      "name": "Pixel Orchestra",
+      "description": "Composición musical mediante desafíos.",
+      "genre": "Música",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game36",
+      "name": "Robot Arena Designer",
+      "description": "Construir arenas de robots.",
+      "genre": "Creación",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game37",
+      "name": "Nexus Rescue Team",
+      "description": "Simulación cooperativa de rescate ficticio.",
+      "genre": "Simulación",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game38",
+      "name": "Starlight Delivery",
+      "description": "Exploración y entregas espaciales.",
+      "genre": "Arcade",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game39",
+      "name": "Arcade Architect",
+      "description": "Construir una sala recreativa.",
+      "genre": "Gestión",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    },
+    {
+      "id": "d12game40",
+      "name": "Infinity Puzzle Worlds",
+      "description": "Colección de puzles conectados por una aventura.",
+      "genre": "Puzles",
+      "status": "Concepto · pendiente de desarrollo",
+      "runtime": "Driuk Game Runtime 12.0"
+    }
+  ],
+  "note": "Conceptos de juegos originales pendientes de desarrollo; no son juegos terminados."
+}

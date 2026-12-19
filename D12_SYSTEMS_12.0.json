@@ -1,0 +1,87 @@
+{
+  "version": "12.0",
+  "systems": [
+    {
+      "id": "execution",
+      "name": "INFINITY EXECUTION",
+      "purpose": "Runtime, simulación, controles, estados, compatibilidad y recuperación.",
+      "goal": "Que cada juego pueda ejecutarse dentro de un entorno consistente.",
+      "modules": [
+        "Runtime Orchestrator",
+        "Deterministic Engine",
+        "Save State Engine",
+        "Universal Input Router",
+        "Frame Pacing Lab",
+        "Rendering Compatibility"
+      ]
+    },
+    {
+      "id": "creation",
+      "name": "INFINITY CREATION",
+      "purpose": "Escenas, entidades, lógica, animación, física, narrativa y recursos.",
+      "goal": "Permitir construir juegos y experiencias completas.",
+      "modules": [
+        "World Graph Studio",
+        "Entity Architect",
+        "Visual Logic Debugger",
+        "Motion Graph",
+        "Physics Playground",
+        "Material Forge",
+        "Camera Director",
+        "Story Graph Engine"
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "INFINITY DELIVERY",
+      "purpose": "Paquetes, versiones, actualizaciones, integridad y distribución.",
+      "goal": "Pasar de un proyecto a una publicación mantenible.",
+      "modules": [
+        "Release Builder",
+        "Build Matrix",
+        "Package Integrity Center",
+        "Distribution Channel Manager",
+        "Patch Delivery Engine"
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "INFINITY PLATFORM",
+      "purpose": "SDK, extensiones, APIs, contratos, migración y compatibilidad.",
+      "goal": "Permitir que el ecosistema siga creciendo sin romperse.",
+      "modules": [
+        "API Governance",
+        "Extension Trust Engine",
+        "App Hot Reload",
+        "Module Data Migration",
+        "Schema Compatibility Lab"
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "INFINITY TRUST",
+      "purpose": "Seguridad, privacidad, procedencia de datos y confianza comunitaria.",
+      "goal": "Que las conexiones sean transparentes y controlables.",
+      "modules": [
+        "Sync Conflict Resolver",
+        "Data Lineage",
+        "Consent Manager",
+        "Supply Chain Security",
+        "Privacy Audit Lab"
+      ]
+    },
+    {
+      "id": "observability",
+      "name": "INFINITY OBSERVABILITY",
+      "purpose": "Pruebas, diagnóstico, rendimiento, incidencias y calidad.",
+      "goal": "Saber qué funciona, qué falla y cómo corregirlo.",
+      "modules": [
+        "Universal Observability",
+        "Error Reproduction Studio",
+        "Performance Budget Manager",
+        "Device Capability Profiles",
+        "Service Status & Incident Center"
+      ]
+    }
+  ]
+}

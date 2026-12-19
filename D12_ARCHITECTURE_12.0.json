@@ -1,0 +1,112 @@
+{
+  "version": "12.0",
+  "codename": "INFINITY SINGULARITY",
+  "layers": [
+    {
+      "name": "Core Runtime",
+      "responsibility": "Inicio, estado, eventos y ciclo de vida de aplicaciones."
+    },
+    {
+      "name": "Application Shell",
+      "responsibility": "Ventanas, navegación, escritorios y controles comunes."
+    },
+    {
+      "name": "Game Runtime",
+      "responsibility": "Ejecución, controles, guardados y servicios de juegos."
+    },
+    {
+      "name": "Creation SDK",
+      "responsibility": "Escenas, lógica, recursos y editores."
+    },
+    {
+      "name": "Data Platform",
+      "responsibility": "Datos, esquemas, exportaciones y migraciones."
+    },
+    {
+      "name": "Extension Platform",
+      "responsibility": "Paquetes, permisos, dependencias y compatibilidad."
+    },
+    {
+      "name": "Delivery Platform",
+      "responsibility": "Compilaciones, manifiestos, canales y actualizaciones."
+    },
+    {
+      "name": "Trust Platform",
+      "responsibility": "Seguridad, privacidad, consentimiento y procedencia."
+    },
+    {
+      "name": "Quality Platform",
+      "responsibility": "Pruebas, diagnósticos, rendimiento y recuperación."
+    },
+    {
+      "name": "Backend Platform",
+      "responsibility": "Cuentas, colaboración, sincronización y servicios online."
+    }
+  ],
+  "rules": [
+    "Ningún módulo escribe en datos privados de otro sin permiso.",
+    "Todas las aplicaciones declaran sus dependencias.",
+    "Cada función muestra su estado real de implementación.",
+    "Los módulos experimentales se prueban aislados.",
+    "Los datos se pueden exportar en formatos documentados.",
+    "Las migraciones importantes tienen recuperación.",
+    "Los errores no deben revelar datos personales.",
+    "Las APIs mantienen versiones compatibles.",
+    "Los recursos de terceros registran procedencia y licencias.",
+    "Las actualizaciones pasan pruebas antes del canal estable."
+  ],
+  "phases": [
+    {
+      "n": 1,
+      "name": "Hacer sólido el Runtime",
+      "systems": "Execution, input, recuperación"
+    },
+    {
+      "n": 2,
+      "name": "Desarrollar juegos completos",
+      "systems": "Creation, física, lógica y narrativa"
+    },
+    {
+      "n": 3,
+      "name": "Mejorar la producción",
+      "systems": "Recursos, secuencias y simulación"
+    },
+    {
+      "n": 4,
+      "name": "Hacer publicables los proyectos",
+      "systems": "Delivery, paquetes y actualizaciones"
+    },
+    {
+      "n": 5,
+      "name": "Abrir el ecosistema",
+      "systems": "SDK, extensiones y contratos"
+    },
+    {
+      "n": 6,
+      "name": "Mejorar la fiabilidad",
+      "systems": "QA, observabilidad y rendimiento"
+    },
+    {
+      "n": 7,
+      "name": "Proteger los datos",
+      "systems": "Trust, privacidad y migraciones"
+    },
+    {
+      "n": 8,
+      "name": "Expandir la colaboración",
+      "systems": "Backend, comunidad y distribución"
+    }
+  ],
+  "project_pipeline": [
+    "Crear proyecto y espacio de trabajo",
+    "Diseñar mundo y escenas",
+    "Definir entidades y mecánicas",
+    "Configurar animación, física y cámaras",
+    "Añadir y transformar recursos",
+    "Simular y revisar gameplay",
+    "Ejecutar pruebas y reproducir errores",
+    "Preparar paquete y manifiesto",
+    "Publicar y mantener versiones",
+    "Conservar el proyecto completo"
+  ]
+}

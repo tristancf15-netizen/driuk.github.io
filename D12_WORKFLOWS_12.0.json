@@ -1,0 +1,125 @@
+{
+  "version": "12.0",
+  "workflows": [
+    {
+      "id": "d12flow01",
+      "name": "Crear proyecto completo",
+      "trigger": "Game Studio crea estructura, espacio y tareas",
+      "integration": "Workspace + Game Studio + Digital Preservation Vault"
+    },
+    {
+      "id": "d12flow02",
+      "name": "Validar contrato de juego",
+      "trigger": "El manifiesto se valida antes de registrar el juego",
+      "integration": "Game Module Contract + Runtime"
+    },
+    {
+      "id": "d12flow03",
+      "name": "Reproducir simulación",
+      "trigger": "Semilla y entradas repetibles generan una sesión de pruebas",
+      "integration": "Deterministic Engine + Gameplay Simulation Lab"
+    },
+    {
+      "id": "d12flow04",
+      "name": "Guardar estado",
+      "trigger": "Snapshot versionado con integridad verificada",
+      "integration": "Save State Engine + Data Vault"
+    },
+    {
+      "id": "d12flow05",
+      "name": "Diagnosticar controles",
+      "trigger": "Prueba entradas disponibles y accesibilidad",
+      "integration": "Universal Input Router + Access Input System"
+    },
+    {
+      "id": "d12flow06",
+      "name": "Inspeccionar renderizado",
+      "trigger": "Comprueba WebGL/WebGPU y formatos soportados",
+      "integration": "Rendering Compatibility + Device Capability Profiles"
+    },
+    {
+      "id": "d12flow07",
+      "name": "Diseñar mundo",
+      "trigger": "Escenas conectadas alimentan el grafo de mundo",
+      "integration": "World Graph Studio + Level Flow Analyzer"
+    },
+    {
+      "id": "d12flow08",
+      "name": "Crear entidad",
+      "trigger": "Plantilla con componentes y validación",
+      "integration": "Entity Architect + Visual Logic Debugger"
+    },
+    {
+      "id": "d12flow09",
+      "name": "Probar física",
+      "trigger": "Configura gravedad, rebote y colisiones en una simulación local",
+      "integration": "Physics Playground + Gameplay Simulation Lab"
+    },
+    {
+      "id": "d12flow10",
+      "name": "Crear historia",
+      "trigger": "Nodos, condiciones y finales se validan en el grafo",
+      "integration": "Story Graph Engine + QA"
+    },
+    {
+      "id": "d12flow11",
+      "name": "Preparar recursos",
+      "trigger": "Lote de imágenes se redimensiona y registra",
+      "integration": "Asset Transform Engine + Asset Relationship Map"
+    },
+    {
+      "id": "d12flow12",
+      "name": "Preparar cinemática",
+      "trigger": "Pistas de cámara y audio se organizan en timeline",
+      "integration": "Cinematic Sequencer + Audio Sync Engine"
+    },
+    {
+      "id": "d12flow13",
+      "name": "Validar paquete",
+      "trigger": "Manifiesto y hashes verifican una entrega local",
+      "integration": "Release Builder + Package Integrity Center"
+    },
+    {
+      "id": "d12flow14",
+      "name": "Planear destino",
+      "trigger": "Compara capacidades y requisitos por plataforma",
+      "integration": "Build Matrix + Rendering Compatibility"
+    },
+    {
+      "id": "d12flow15",
+      "name": "Migrar proyecto",
+      "trigger": "Mapea campos, genera copia y valida resultado",
+      "integration": "Module Data Migration + Schema Compatibility Lab"
+    },
+    {
+      "id": "d12flow16",
+      "name": "Resolver conflicto",
+      "trigger": "Compara dos versiones y guarda la resolución elegida",
+      "integration": "Sync Conflict Resolver + Data Lineage"
+    },
+    {
+      "id": "d12flow17",
+      "name": "Revisar dependencias",
+      "trigger": "Lista librerías, licencias y procedencia",
+      "integration": "Supply Chain Security + Extension Trust Engine"
+    },
+    {
+      "id": "d12flow18",
+      "name": "Reproducir error",
+      "trigger": "Guarda pasos, versión y contexto técnico",
+      "integration": "Error Reproduction Studio + Universal Observability"
+    },
+    {
+      "id": "d12flow19",
+      "name": "Revisar torneo",
+      "trigger": "Formato, calendario, resultados y reclamaciones",
+      "integration": "Tournament Format Lab + Competitive Review Room"
+    },
+    {
+      "id": "d12flow20",
+      "name": "Archivar publicación",
+      "trigger": "Incluye proyecto, manifiestos, licencias y documentación",
+      "integration": "Digital Preservation Vault + Package Integrity Center"
+    }
+  ]
+}
