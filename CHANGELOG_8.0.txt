@@ -1,0 +1,46 @@
+DRIUK GAMING HUB 8.0 — INFINITY UNIVERSE
+
+CAMBIO PRINCIPAL
+Evolución desde 7.0 hacia una plataforma unificada con nuevas aplicaciones, un núcleo local de navegación y un catálogo completo de las ideas de la propuesta 8.0.
+
+NUEVOS MÓDULOS
+66 nuevos módulos registrados: Driuk Infinity Core, Driuk OS 8.0, Driuk Launcher 4.0, Driuk Games 5.0, Driuk Arcade 9.0, Driuk Game Studio 8.0, Driuk AI Studio 7.0, Driuk Replay Studio 7.0, Driuk Creator Hub 9.0, Driuk Asset Studio 2.0, Driuk Workshop 6.0, Driuk Profile 6.0, Driuk Social 5.0, Driuk Multiplayer 4.0, Driuk Arena 6.0, Infinity City 6.0, Driuk NPC 5.0, Driuk Cloud 5.0, Driuk Workshop Marketplace, Driuk Academy 7.0, Driuk Music Studio 6.0, Driuk Tools 9.0, Driuk Network 3.0, Optimizer Companion 5.0, Driuk Streaming Studio 2.0, Driuk Mobile 5.0, Driuk Accessibility 5.0, Driuk Search 5.0, Driuk Events 5.0, Driuk News 5.0, Driuk Clubs 5.0, Driuk Achievements 3.0, Driuk Themes 5.0, Driuk Developer 5.0, Driuk Admin 5.0, Driuk Data Lab 6.0, Driuk Security 6.0, Driuk Build & Deploy Center 2.0, Driuk Offline 2.0, Driuk Integrations 2.0, Driuk Help Center 2.0, Driuk Universe Explorer, Driuk Time Machine, Driuk Museum, Driuk Cinema, Driuk Radio, Driuk Screensaver, Driuk Virtual Room, Driuk Control Room, Driuk Mission Control, Driuk Creator Island, Driuk Game Museum, Driuk Retro World, Driuk Future Lab, Driuk Challenge Center, Driuk Secret Room, Driuk Hall of Fame, Driuk Showcase, Driuk Prototype Lab, Driuk Story Mode, Driuk Universe Map, Driuk Virtual Spaces, Driuk Server Network, Driuk Creator OS, Driuk Data Center, Driuk Infinity Roadmap 8.0.
+
+CATÁLOGO DE IDEAS
+- 65 secciones completas.
+- 1726 ideas registradas.
+- 36 conceptos de juegos originales.
+- Roadmap con búsqueda/filtros y estados locales: pendiente, en desarrollo y completada.
+- La etiqueta de capacidad identifica ideas que necesitan backend/integración o aplicación local.
+
+FUNCIONES LOCALES NUEVAS
+- Driuk Infinity Core: panel central y registro de actividad local.
+- Driuk OS 8: preferencias y temas locales, centro de aplicaciones.
+- Launcher/Games 5: catálogo de propuestas y biblioteca personal exportable.
+- Game Studio 8: editor básico de escenas, mapa 16x16, objetos y exportación JSON.
+- Replay Studio 7: cargar vídeos locales, marcar segmentos, exportar EDL JSON y plantilla SRT. No renderiza MP4 final.
+- Asset Studio 2: lienzo de dibujo local y exportación PNG.
+- Creator Hub 9: proyectos y tareas locales.
+- Tools 9: calculadoras de bitrate, FPS, relación de aspecto y validador JSON.
+- Music Studio 6: secuenciador de tonos originales mediante Web Audio.
+- Network 3: registro de pruebas manuales y resultados.
+- Optimizer Companion 5: importación de informes JSON locales.
+- Cloud/Security: exportación y restauración de copias locales.
+- Build & Deploy / Developer / Data Lab: diagnósticos de estructura, registro de módulos y exportación de informes.
+- Academy: rutas formativas de demostración y seguimiento local.
+- Infinity City y Universe Map: edificios que enlazan con módulos reales.
+- Streaming Studio: exportación de overlay HTML para integración manual.
+
+LIMITACIONES IMPORTANTES
+- Las ideas registradas no se presentan como funciones acabadas.
+- Social, cuentas, mensajería, Cloud remota, multiplayer, matchmaking, ranking verificado, Workshop/Marketplace compartidos, administración remota y sincronización necesitan backend.
+- Integraciones YouTube, Twitch, Discord, OBS y modelos IA necesitan APIs/credenciales/permisos y configuración.
+- La web no puede cambiar ajustes de Windows ni realizar diagnósticos de hardware privilegiados. Driuk Optimizer es independiente y los ejecutables se conservan sin cambios.
+- Los títulos de juegos originales se incluyen como catálogo/ideas, no como 36 juegos completos.
+- Game Studio es un prototipo local 2D; Replay Studio no es aún un renderizador de vídeo completo.
+
+PRESERVACIÓN
+- Se parte del ZIP 7.0 más reciente.
+- Los juegos existentes permanecen en index.html.
+- Los archivos y recursos originales 7.0 se mantienen.
+- Los dos ejecutables de Driuk Optimizer se preservan byte a byte.

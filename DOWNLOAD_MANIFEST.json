@@ -1,14 +1,17 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "7.0",
-  "codename": "INFINITY NETWORK",
+  "version": "8.0",
+  "codename": "INFINITY UNIVERSE",
   "entry": "index.html",
   "hosting": "GitHub Pages",
   "games_embedded_in": "index.html",
   "optimizer": "Driuk Optimizer remains a separate Windows application",
-  "notes": "Driuk Gaming Hub 7.0: 160 aplicaciones y módulos, catálogo de requisitos, módulos locales nuevos y servicios online claramente identificados como pendientes de backend.",
-  "release": "INFINITY NETWORK",
-  "archive": "Driuk_Gaming_Hub_7.0_GitHub_Pages.zip",
-  "entrypoint": "index.html",
-  "name": "Driuk Gaming Hub 7.0 — INFINITY NETWORK"
+  "new_modules": 66,
+  "roadmap_sections": 65,
+  "roadmap_ideas": 1726,
+  "original_game_concepts": 36,
+  "notes": "All user-proposed 8.0 ideas are retained in a searchable roadmap. Local features are usable; online and desktop-dependent services are explicitly identified as requiring their respective infrastructure.",
+  "release": "INFINITY UNIVERSE",
+  "archive": "Driuk_Gaming_Hub_8.0_GitHub_Pages.zip",
+  "name": "Driuk Gaming Hub 8.0 — INFINITY UNIVERSE"
 }
