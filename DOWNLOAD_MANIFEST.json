@@ -1,6 +1,6 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "12.1.2",
+  "version": "12.1.3",
   "codename": "INFINITY REFINED",
   "entry": "index.html",
   "hosting": "GitHub Pages",
@@ -14,7 +14,7 @@
   "new_game_concepts": 40,
   "integration_workflows": 20,
   "architecture_pillars": 6,
-  "archive": "Driuk_Gaming_Hub_12.1.2_GitHub_Pages.zip",
+  "archive": "Driuk_Gaming_Hub_12.1.3_GitHub_Pages.zip",
   "release": "INFINITY REFINED",
   "notes": "Refactor no destructivo: se conservan los juegos y los módulos; se unifica identidad/build, origen de datos, agrupación del inventario, guardias idempotentes, historial/feed paginados, modo ligero y estructura de documentación. Los ejecutables del Optimizer se publican aparte como assets de GitHub Releases. Las llamadas WebRTC son 1:1 con señalización Firebase; TURN depende de configuración y red.",
   "optimizer_assets_package": "Driuk_Optimizer_3.0.4_Release_Assets.zip",
@@ -41,11 +41,13 @@
     "docs/history/",
     "docs/firebase/"
   ],
-  "patch_version": "12.1.1",
+  "patch_version": "12.1.3",
   "patch_scope": [
-    "proposal inline feedback",
-    "Driuk Nexus catalog count wording"
+    "proposal in-flight lock and account/browser cooldown persistence",
+    "render-only canonicalization of proposal author display",
+    "clear initial state and timeout for Web Latency Check",
+    "PWA cache and release documentation refresh"
   ],
-  "patch_notes": "Microparche no destructivo: sustituye alert() de Propuestas por avisos inline accesibles y aclara que el contador del dashboard corresponde a registros acumulados del catálogo, no apps instaladas.",
-  "release_notes": "Microajustes: botones táctiles con separación clara, amigos sin apodo etiquetados, normalización visual de autores históricos y periférico de respaldo identificado. No se modifican registros de Firebase."
+  "patch_notes": "Microparche no destructivo: refuerza el bloqueo de envíos simultáneos de propuestas y conserva el último envío confirmado durante cinco minutos por cuenta y navegador; normaliza visualmente autores canónicos sin reescribir Firebase; mejora el estado inicial y el tiempo máximo del medidor HTTP. Los datos históricos no se eliminan. El límite local no sustituye reglas de servidor Firebase.",
+  "release_notes": "12.1.3 — pulido de Propuestas y Web Latency Check. Conserva íntegros los registros históricos, juegos y módulos existentes."
 }

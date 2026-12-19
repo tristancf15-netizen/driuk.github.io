@@ -1,4 +1,4 @@
-/* Driuk Gaming Hub 12.1.2 — INFINITY REFINED
+/* Driuk Gaming Hub 12.1.3 — INFINITY REFINED
  * Non-destructive refactor layer: keeps legacy modules and game payloads intact.
  * Local guards and UI normalization only; Firebase/backend semantics remain in their original services.
  */
@@ -7,7 +7,7 @@
 
   const BUILD = Object.freeze({
     product: 'Driuk Gaming Hub',
-    version: '12.1.2',
+    version: '12.1.3',
     codename: 'INFINITY REFINED',
     baseVersion: '12.0',
     displayName: 'Driuk Cuenta Oficial 👍',
@@ -105,7 +105,7 @@
     document.documentElement.dataset.driukCodename = BUILD.codename;
     document.title = `${BUILD.product} ${BUILD.version} — ${BUILD.codename}`;
     const description = document.querySelector('meta[name="description"]');
-    if (description) description.content = 'Driuk Gaming Hub 12.1.2 — INFINITY REFINED. Ecosistema gaming local-first con juegos web, comunidad, herramientas y aplicaciones conectadas.';
+    if (description) description.content = 'Driuk Gaming Hub 12.1.3 — INFINITY REFINED. Ecosistema gaming local-first con juegos web, comunidad, herramientas y aplicaciones conectadas.';
     const brand = document.querySelector('.topbar .brand');
     if (brand) {
       brand.textContent = 'DRIUK HUB';
@@ -444,7 +444,8 @@
         if (!value) { window.driukSuggestionFeedback?.('Escribe tu propuesta.', 'error'); return; }
         if (value.length > 300) { window.driukSuggestionFeedback?.('La propuesta no puede superar 300 caracteres.', 'error'); return; }
         const stamp = now();
-        if (proposalPending || (value === lastProposalText && stamp - lastProposalAt < 2500)) return;
+        if (proposalPending) { window.driukSuggestionFeedback?.('Ya se está enviando una propuesta. Espera a que termine.', 'info'); return; }
+        if (value === lastProposalText && stamp - lastProposalAt < 2500) { window.driukSuggestionFeedback?.('Solicitud repetida ignorada para evitar un envío duplicado.', 'info'); return; }
         proposalPending = true;
         lastProposalAt = stamp;
         lastProposalText = value;

@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="theme-color" content="#080808">
-    <meta name="application-name" content="Driuk Gaming Hub 12.1.2 — INFINITY REFINED">
-    <meta name="description" content="Driuk Gaming Hub 12.1.2 — INFINITY REFINED: refactor no destructivo con juegos preservados, comunidad, herramientas y estado coherente.">
+    <meta name="application-name" content="Driuk Gaming Hub 12.1.3 — INFINITY REFINED">
+    <meta name="description" content="Driuk Gaming Hub 12.1.3 — INFINITY REFINED: microparche no destructivo de propuestas, latencia y pulido de interfaz.">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/driuk-icon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Driuk Gaming Hub 12.1.2 — INFINITY REFINED</title>
+    <title>Driuk Gaming Hub 12.1.3 — INFINITY REFINED</title>
 
     <!-- Firebase SDK v9 Compatibility -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -670,7 +670,7 @@
     <!-- DRIUK HUB 3.0: dashboard personalizado -->
     <section id="hubv2-dashboard" class="hubv2-section" style="margin:20px auto;max-width:1200px;">
         <div class="hubv2-banner">
-            <span class="hubv2-badge">DRIUK GAMING HUB 12.1.2 · INFINITY / PLAY / SOCIAL / CREATE / COMPETE</span>
+            <span class="hubv2-badge">DRIUK GAMING HUB 12.1.3 · INFINITY / PLAY / SOCIAL / CREATE / COMPETE</span>
             <h3 id="hubv2-greeting">TU CENTRO GAMING</h3>
             <p class="hubv2-lead">Tu punto de partida para jugar, mejorar, competir y compartir. Tus favoritos, progreso y preferencias se guardan en este navegador; algunas funciones sociales usan Firebase.</p>
             <div class="hubv2-search-row">
@@ -800,7 +800,7 @@
                         </article>
                     </div>
                 </div>
-                <div class="driuk-download-note"><strong>Microparche 12.1.2:</strong> <a href="./docs/MICRO_PATCH_REPORT_12.1.2.md" target="_blank" rel="noopener">Informe 12.1.2</a> · <a href="./docs/REGRESSION_CHECKLIST_12.1.2.md" target="_blank" rel="noopener">Checklist 12.1.2</a> · <a href="./docs/RELEASES_UPLOAD_GUIDE_12.1.md" target="_blank" rel="noopener">Descargas del Optimizer</a>.</div>
+                <div class="driuk-download-note"><strong>Microparche 12.1.3:</strong> <a href="./docs/MICRO_PATCH_REPORT_12.1.3.md" target="_blank" rel="noopener">Informe 12.1.3</a> · <a href="./docs/REGRESSION_CHECKLIST_12.1.3.md" target="_blank" rel="noopener">Checklist 12.1.3</a> · <a href="./docs/RELEASES_UPLOAD_GUIDE_12.1.md" target="_blank" rel="noopener">Descargas del Optimizer</a>.</div>
                 <div class="driuk-download-note"><strong>Sobre Driuk Optimizer:</strong> esta aplicación no forma parte de los juegos ni está incrustada en la página. Sus dos versiones siguen siendo descargas independientes para Windows x64. Los juegos, en cambio, vienen incorporados en el propio index.html.</div>
             </section>
 
@@ -1092,11 +1092,11 @@
             <!-- 💡 PROPUESTAS DE LA COMUNIDAD -->
             <section id="community-suggestions">
                 <h2>💡 PROPUESTAS & IDEAS DE LA COMUNIDAD</h2>
-                <p style="font-size:0.85em; color:#aaa;">Recompensa real: <strong style="color:var(--gold-color);">+15 PTS</strong> únicamente cuando Firebase confirma el envío. Límite: 1 propuesta cada 5 minutos.</p>
+                <p style="font-size:0.85em; color:#aaa;">Recompensa real: <strong style="color:var(--gold-color);">+15 PTS</strong> únicamente cuando Firebase confirma el envío. Límite local: 1 propuesta cada 5 minutos por cuenta y navegador; no sustituye un límite impuesto por Firebase.</p>
                 
                 <div style="display:flex; gap:8px; margin-bottom:15px;">
                     <input type="text" id="suggestion-input" maxlength="300" oninput="limpiarAvisoPropuesta()" placeholder="Escribe tu propuesta breve..." class="sidebar-input">
-                    <button class="btn-auth" onclick="enviarPropuesta()">Enviar (+15 PTS)</button>
+                    <button class="btn-auth" id="suggestion-send-button" type="button" onclick="enviarPropuesta()">Enviar (+15 PTS)</button>
                 </div>
                 <div id="suggestion-feedback" class="suggestion-feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
@@ -1276,7 +1276,7 @@
                 <h2>🛠️ DRIUK TOOLS LAB</h2>
                 <p class="hubv2-lead">Herramientas de navegador para guardar mediciones, preparar tu setup y crear una mira. Un navegador web no puede medir el ping ICMP real de un servidor de juego; el test de abajo mide la respuesta HTTP del sitio actual.</p>
                 <div class="hubv2-grid">
-                    <article class="hubv2-card"><h3>📡 Web Latency Check</h3><p class="hubv2-muted">Mide el tiempo de respuesta HTTP del dominio publicado, no el ping de Fortnite, CS2 ni Rocket League.</p><button class="hubv2-btn" type="button" id="hubv2-ping-button" onclick="hubv2RunWebLatency()">Medir respuesta</button><p id="hubv2-ping-result" class="fps-stat">— ms</p></article>
+                    <article class="hubv2-card"><h3>📡 Web Latency Check</h3><p class="hubv2-muted">Mide el tiempo de respuesta HTTP del dominio publicado, no el ping de Fortnite, CS2 ni Rocket League.</p><button class="hubv2-btn" type="button" id="hubv2-ping-button" onclick="hubv2RunWebLatency()">Medir respuesta</button><p id="hubv2-ping-result" class="fps-stat" role="status" aria-live="polite">Sin medir todavía</p></article>
                     <article class="hubv2-card"><h3>🎯 Crosshair Lab</h3><div style="display:flex;gap:15px;align-items:center;flex-wrap:wrap"><div id="hubv2-crosshair"><i></i></div><div style="flex:1;min-width:150px"><label class="hubv2-label">Color</label><input id="hubv2-cross-color" type="color" value="#00ff88" class="hubv2-input" oninput="hubv2UpdateCrosshair()"><label class="hubv2-label">Tamaño</label><input id="hubv2-cross-length" type="range" min="3" max="18" value="8" oninput="hubv2UpdateCrosshair()"><label class="hubv2-label">Separación</label><input id="hubv2-cross-gap" type="range" min="0" max="12" value="5" oninput="hubv2UpdateCrosshair()"><label class="hubv2-label">Grosor</label><input id="hubv2-cross-thickness" type="range" min="1" max="4" value="2" oninput="hubv2UpdateCrosshair()"></div></div><button class="hubv2-btn alt" type="button" onclick="hubv2CopyCrosshair()">Copiar configuración</button><p id="hubv2-crosshair-status" class="hubv2-muted"></p></article>
                     <article class="hubv2-card"><h3>🖥️ Mi PC Setup</h3><label class="hubv2-label">Procesador</label><input id="hubv2-pc-cpu" class="hubv2-input" placeholder="Ej. Ryzen 7…"><label class="hubv2-label">Tarjeta gráfica</label><input id="hubv2-pc-gpu" class="hubv2-input" placeholder="Ej. Radeon / GeForce…"><label class="hubv2-label">RAM (GB)</label><input id="hubv2-pc-ram" class="hubv2-input" type="number" min="1" max="2048" placeholder="32"><label class="hubv2-label">Monitor / Hz</label><input id="hubv2-pc-monitor" class="hubv2-input" placeholder="1920×1080 · 240 Hz"><button class="hubv2-btn" type="button" onclick="hubv2SavePC()">Guardar mi setup</button><p id="hubv2-pc-status" class="hubv2-muted"></p></article>
                     <article class="hubv2-card"><h3>📊 FPS Tracker</h3><p class="hubv2-muted">Registra pruebas manuales y compara condiciones equivalentes.</p><button class="hubv2-btn alt" type="button" onclick="document.getElementById('driuk-progress-hub').scrollIntoView({behavior:'smooth'})">Abrir comparador FPS existente</button></article>
@@ -1482,7 +1482,7 @@
                 <div class="v4-grid two" style="margin-top:12px"><article class="v4-card"><h3>🩺 Diagnóstico de este navegador</h3><div id="v4-health" class="v4-list"></div><button class="v4-btn alt" onclick="v4RunHealth()">Actualizar diagnóstico</button></article><article class="v4-card"><h3>🔐 Seguridad de producción</h3><ul class="v4-muted"><li>Roles de administrador verificados en servidor.</li><li>Reglas de Firebase por recurso y propietario.</li><li>Moderación, bloqueo y reportes con auditoría.</li><li>Rate limits y validación de archivos.</li><li>Secretos de IA y TURN únicamente en backend.</li><li>Copias de seguridad y procedimientos de recuperación.</li></ul></article><article class="v4-card"><h3>📊 Analítica</h3><p>Esta versión solo muestra métricas locales de uso. La analítica global debe usar eventos agregados y respetar el consentimiento y la privacidad.</p><div id="v4-admin-stats" class="v4-list"></div></article><article class="v4-card"><h3>💾 Respaldo y datos</h3><p>Exporta los datos de este módulo. La copia V3 existente está en Personalización.</p><div class="v4-row"><button class="v4-btn" onclick="v4ExportBackup()">Exportar V4</button><label class="v4-btn alt" for="v4-import-file">Importar V4</label><input id="v4-import-file" type="file" accept="application/json" hidden onchange="v4ImportBackup(event)"></div></article></div>
               </div>
               <div class="v4-modal" id="v4-game-modal" role="dialog" aria-modal="true" aria-label="Juego Driuk"><div class="v4-modal-card"><div class="v4-row between"><strong id="v4-game-title">Juego</strong><button class="v4-btn alt" onclick="v4CloseGame()">Cerrar juego</button></div><iframe id="v4-game-frame" title="Prototipo de juego Driuk" sandbox="allow-scripts" allow="fullscreen"></iframe></div></div>
-              <p class="v4-muted" style="margin:18px 2px 0">Driuk Gaming Hub 12.1.2 · Subsistema Driuk Infinity · Los prototipos locales y las funciones conectadas se señalan por separado. Publica siempre por HTTPS y conserva las reglas actuales de Firebase al integrar nuevas reglas.</p>
+              <p class="v4-muted" style="margin:18px 2px 0">Driuk Gaming Hub 12.1.3 · Subsistema Driuk Infinity · Los prototipos locales y las funciones conectadas se señalan por separado. Publica siempre por HTTPS y conserva las reglas actuales de Firebase al integrar nuevas reglas.</p>
             </section>
 
         </div>
@@ -2467,34 +2467,58 @@
             if (aviso) { aviso.textContent = ''; aviso.hidden = true; }
         }
 
+        let propuestaEnviando = false;
+        let ultimaPropuestaUid = '';
         async function enviarPropuesta() {
+            if (propuestaEnviando) return mostrarAvisoPropuesta('Ya hay una propuesta en curso. Espera la confirmación antes de volver a pulsar.', 'info');
             if (!usuarioActual) return mostrarAvisoPropuesta('Inicia sesión para enviar propuestas.', 'error');
-            const ahora = Date.now();
-            if (ahora - ultimaPropuestaTiempo < 5 * 60 * 1000) {
-                const restanteSec = Math.ceil((5 * 60 * 1000 - (ahora - ultimaPropuestaTiempo)) / 1000);
-                return mostrarAvisoPropuesta(`⏳ Debes esperar ${Math.ceil(restanteSec/60)} minutos para enviar otra propuesta.`, 'info');
-            }
+            const uid = String(usuarioActual.uid || '');
+            if (!uid) return mostrarAvisoPropuesta('No se pudo identificar la cuenta. Vuelve a iniciar sesión.', 'error');
             const input = document.getElementById('suggestion-input');
+            const button = document.getElementById('suggestion-send-button');
             const texto = input?.value.trim() || '';
             if (!texto) return mostrarAvisoPropuesta('Escribe tu propuesta.', 'error');
             if (texto.length > 300) return mostrarAvisoPropuesta('La propuesta no puede superar 300 caracteres.', 'error');
-            mostrarAvisoPropuesta('Enviando propuesta…', 'info');
+
+            const ahora = Date.now();
+            const cooldownKey = `driuk:proposal:last-success:${uid}`;
+            let ultimoGuardado = 0;
+            try { ultimoGuardado = Number(localStorage.getItem(cooldownKey)) || 0; } catch (_) {}
+            if (ultimoGuardado > ahora) ultimoGuardado = 0;
+            const ultimoEnvio = Math.max(ultimaPropuestaUid === uid ? ultimaPropuestaTiempo : 0, ultimoGuardado);
+            const restanteMs = 5 * 60 * 1000 - (ahora - ultimoEnvio);
+            if (restanteMs > 0) {
+                return mostrarAvisoPropuesta(`⏳ Ya se confirmó una propuesta recientemente. Espera ${Math.ceil(restanteMs / 60000)} minuto(s) antes de enviar otra desde esta cuenta y navegador.`, 'info');
+            }
+
+            propuestaEnviando = true;
+            const textoBoton = button?.textContent || 'Enviar (+15 PTS)';
+            if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); button.textContent = 'Enviando…'; }
+            if (input) input.disabled = true;
+            mostrarAvisoPropuesta('Enviando propuesta… No pulses varias veces.', 'info');
             try {
-                const userSnap = await db.ref('users/' + usuarioActual.uid).once('value');
-                const myName = String((userSnap.val() || {}).displayName || 'Usuario').slice(0,30);
+                const userSnap = await db.ref('users/' + uid).once('value');
+                const profileName = String((userSnap.val() || {}).displayName || 'Usuario');
+                const myName = String(window.DRIUK_REFACTOR?.canonicalName(profileName) || profileName).slice(0,30);
                 const suggestionRef = db.ref('suggestions').push();
-                await suggestionRef.set({uid:usuarioActual.uid, authorName:myName, texto, timestamp:Date.now()});
-                const result = await db.ref(`users/${usuarioActual.uid}/points`).transaction(current => (Number(current) || 0) + 15);
+                await suggestionRef.set({uid, authorName:myName, texto, timestamp:Date.now()});
+                const result = await db.ref(`users/${uid}/points`).transaction(current => (Number(current) || 0) + 15);
                 if (!result.committed) {
                     await suggestionRef.remove().catch(() => {});
                     throw new Error('No se pudieron asignar los puntos; se ha intentado retirar la propuesta sin recompensa.');
                 }
                 ultimaPropuestaTiempo = Date.now();
+                ultimaPropuestaUid = uid;
+                try { localStorage.setItem(cooldownKey, String(ultimaPropuestaTiempo)); } catch (_) {}
                 mostrarAvisoPropuesta('Propuesta enviada. +15 puntos confirmados por Firebase.', 'success');
                 if (input) input.value = '';
                 renderMisiones();
             } catch (err) {
                 mostrarAvisoPropuesta('No se pudo enviar la propuesta: ' + (err?.message || err), 'error');
+            } finally {
+                propuestaEnviando = false;
+                if (button) { button.disabled = false; button.removeAttribute('aria-busy'); button.textContent = textoBoton; }
+                if (input) input.disabled = false;
             }
         }
 
@@ -2507,7 +2531,9 @@
 
                 snap.forEach(child => {
                     const data = child.val() || {};
-                    container.innerHTML += `<div class="chat-msg" style="border-left-color:var(--gold-color);"><strong>${escapeHTML(data.authorName)}:</strong> ${escapeHTML(data.texto)}</div>`;
+                    const rawAuthor = String(data.authorName || 'Usuario');
+                    const authorName = String(window.DRIUK_REFACTOR?.canonicalName(rawAuthor) || rawAuthor);
+                    container.innerHTML += `<div class="chat-msg" style="border-left-color:var(--gold-color);"><strong>${escapeHTML(authorName)}:</strong> ${escapeHTML(data.texto)}</div>`;
                 });
             });
         }
@@ -5901,7 +5927,7 @@ window.hubv2SetReducedMotion=function(v){state.reducedMotion=!!v;document.docume
 window.hubv2SetPrivacy=function(v){state.privateProfile=!!v;save();hubToast('Preferencia local guardada. No modifica la visibilidad de Firebase.');};
 window.hubv2SaveProfileLocal=function(){state.bio=$('hubv2-bio')?.value.slice(0,180)||'';const raw=$('hubv2-banner-url')?.value.trim()||'';try{const u=new URL(raw);state.banner=u.protocol==='https:'?u.href:'';}catch(_){state.banner='';}save();hubToast('Biografía y banner guardados localmente.');};
 window.hubv2SetStatus=function(v){state.status=v;if(presenceRef)presenceRef.set({state:v==='invisible'?'offline':v,lastSeen:Date.now()}).catch(()=>{});save();hubToast('Estado guardado.');};
-window.hubv2RunWebLatency=async function(){const btn=$('hubv2-ping-button'),out=$('hubv2-ping-result');if(btn)btn.disabled=true;if(out)out.textContent='Midiendo…';try{const start=performance.now();await fetch(location.href.split('#')[0]+'?driuk_probe='+Date.now(),{method:'GET',cache:'no-store',mode:'same-origin'});const ms=Math.round(performance.now()-start);if(out)out.textContent=ms+' ms';}catch(e){if(out)out.textContent='No disponible';}finally{if(btn)btn.disabled=false;}};
+window.hubv2RunWebLatency=async function(){const btn=$('hubv2-ping-button'),out=$('hubv2-ping-result'),label=btn?.textContent||'Medir respuesta';if(btn){btn.disabled=true;btn.textContent='Midiendo…';}if(out)out.textContent='Midiendo respuesta HTTP…';let timer=null;try{const start=performance.now(),controller=new AbortController();timer=setTimeout(()=>controller.abort(),8000);await fetch(location.href.split('#')[0]+'?driuk_probe='+Date.now(),{method:'GET',cache:'no-store',mode:'same-origin',signal:controller.signal});const ms=Math.round(performance.now()-start);if(out)out.textContent=ms+' ms';}catch(e){if(out)out.textContent=e?.name==='AbortError'?'Tiempo de espera agotado':'No disponible';}finally{if(timer!==null)clearTimeout(timer);if(btn){btn.disabled=false;btn.textContent=label;}}};
 window.hubv2UpdateCrosshair=function(){const el=$('hubv2-crosshair');if(!el)return;el.style.setProperty('--cross-color',$('hubv2-cross-color').value);el.style.setProperty('--cross-length',$('hubv2-cross-length').value+'px');el.style.setProperty('--cross-gap',$('hubv2-cross-gap').value+'px');el.style.setProperty('--cross-thickness',$('hubv2-cross-thickness').value+'px');};
 window.hubv2CopyCrosshair=function(){const data={color:$('hubv2-cross-color').value,length:$('hubv2-cross-length').value,gap:$('hubv2-cross-gap').value,thickness:$('hubv2-cross-thickness').value};const text=JSON.stringify(data,null,2);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>hubToast('Configuración de mira copiada.')).catch(()=>hubToast(text));else hubToast(text);};
 window.hubv2SavePC=function(){state.pc={cpu:$('hubv2-pc-cpu').value.trim(),gpu:$('hubv2-pc-gpu').value.trim(),ram:$('hubv2-pc-ram').value,monitor:$('hubv2-pc-monitor').value.trim()};save();$('hubv2-pc-status').textContent='Setup guardado en este navegador.';};
@@ -7694,7 +7720,7 @@ function d12Notify(x){try{d10Notify(x);}catch(_){try{notify(x);}catch(__){}}}
 function d12Download(name,obj,type='application/json'){d11Download(name,typeof obj==='string'?obj:JSON.stringify(obj,null,2),type);}
 function d12Log(type,payload={}){if(window.DRIUK_REFACTOR&&!window.DRIUK_REFACTOR.allowEvent('d12:'+String(type)+'|'+JSON.stringify(payload||{}),2200))return false;d12Data.records.unshift({id:d12Id('event'),type,payload,at:new Date().toISOString()});d12Data.records=d12Data.records.slice(0,1500);d12Save();}
 function d12Notice(text,kind='info'){return d11Notice(text,kind);}
-function d12Header(app){return `<header class="d10-head"><div><div class="d10-eyebrow">INFINITY SINGULARITY · build 12.1.2</div><h2>${d12Esc(app?.icon||'🌌')} ${d12Esc(app?.name||'INFINITY SINGULARITY')}</h2><p>${d12Esc(app?.desc||'Sistema operativo gaming extensible · local-first')}</p></div><span class="d10-version">BUILD 12.1.2</span></header>`;}
+function d12Header(app){return `<header class="d10-head"><div><div class="d10-eyebrow">INFINITY SINGULARITY · build 12.1.3</div><h2>${d12Esc(app?.icon||'🌌')} ${d12Esc(app?.name||'INFINITY SINGULARITY')}</h2><p>${d12Esc(app?.desc||'Sistema operativo gaming extensible · local-first')}</p></div><span class="d10-version">BUILD 12.1.3</span></header>`;}
 function d12Card(title,desc,tag='LOCAL',open=''){return `<article class="d10-card"><div class="d10-card-top"><span>✦</span><small>${d12Esc(tag)}</small></div><b>${d12Esc(title)}</b><p>${d12Esc(desc)}</p>${open?`<button class="d5-btn" data-d12-open="${d12Esc(open)}">Abrir</button>`:''}</article>`;}
 function d12Stats(){return {modulos:d12Apps.length,areas:d12Sections.length,requisitos:d12Sections.reduce((n,s)=>n+s.items.length,0),juegos:d12Games.length,flujos:d12Workflows.length,sesiones:d12Data.runtimeSessions.length,snapshots:d12Data.snapshots.length,recursos:d12Data.assets.length,incidencias:d12Data.incidents.length};}
 function d12Dashboard(){const s=d12Stats();return `<div class="d10-grid stats">${[['Módulos nuevos',s.modulos],['Áreas nuevas',s.areas],['Requisitos',s.requisitos],['Juegos propuestos',s.juegos],['Flujos',s.flujos],['Sesiones locales',s.sesiones],['Estados guardados',s.snapshots],['Incidencias',s.incidencias]].map(x=>`<div class="d10-stat"><b>${x[1]}</b><span>${d12Esc(x[0])}</span></div>`).join('')}</div>${d12Notice('INFINITY SINGULARITY añade 74 grupos y 740 requisitos: el documento anuncia 600 ideas principales y luego incluye 140 adicionales en 14 grupos. Los prototipos locales funcionan en este navegador; servicios compartidos, publicación privada, sincronización y funciones de IA externa requieren backend/API.','warn')}<h3>Seis sistemas transversales</h3><div class="d10-grid">${d12Systems.map(s=>d12Card(s.name,s.goal,'SISTEMA','d12architecture')).join('')}</div><h3>Centro de ejecución y creación</h3><div class="d10-grid">${d12Card('Runtime Orchestrator','Crea y controla sesiones de prueba locales.','LOCAL','d12runtime')}${d12Card('Deterministic Engine','Genera secuencias reproducibles a partir de semillas.','LOCAL','d12deterministic')}${d12Card('World Graph Studio','Crea zonas y conexiones entre escenas.','LOCAL','d12worldgraph')}${d12Card('Physics Playground','Simula parámetros físicos sencillos.','LOCAL','d12physics')}${d12Card('Visual Logic Debugger','Diseña y revisa flujos de nodos sin ejecutar código arbitrario.','LOCAL','d12logicdebug')}${d12Card('Release Builder','Prepara manifiestos locales de publicación.','LOCAL','d12releasebuilder')}${d12Card('Package Integrity Center','Calcula hashes de archivos compatibles.','LOCAL','d12integrity')}${d12Card('Tournament Format Lab','Genera cuadros y ligas locales.','LOCAL','d12tournamentformats')}${d12Card('Digital Preservation Vault','Crea un inventario portable de proyectos.','LOCAL','d12preservation')}${d12Card('Roadmap 12.0','Consulta, filtra y exporta las 740 propuestas.','740 REQUISITOS','d12roadmap')}</div><div class="d10-toolbar"><button class="d5-btn primary" data-d12-action="backup-export">Exportar copia 12.0</button><button class="d5-btn" data-d12-open="d12observability">Ejecutar diagnóstico</button><button class="d5-btn" data-d12-open="d12games">Ver 40 conceptos de juegos</button></div><h3>Actividad técnica reciente</h3>${d12HistoryHTML(10)}`;}

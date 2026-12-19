@@ -1,4 +1,4 @@
-DRIUK GAMING HUB 12.1 — INFINITY REFINED
+DRIUK GAMING HUB 12.1.3 — INFINITY REFINED
 
 Esta entrega parte de 12.0 INFINITY SINGULARITY y aplica una refactorización no destructiva. Conserva los juegos/prototipos, módulos, chat y amigos Firebase, llamadas WebRTC 1:1, OS, Arcade/Play, Tools, Market, inventario, PWA y descargas del Optimizer.
 
@@ -14,6 +14,7 @@ DOCUMENTACIÓN
 - docs/REGRESSION_CHECKLIST_12.1.md: las tres pasadas de auditoría.
 - docs/SETUP_SPEC_12.1.md: datos conocidos de periféricos.
 - docs/RELEASES_UPLOAD_GUIDE_12.1.md: publicación de descargas del Optimizer.
+- docs/MICRO_PATCH_REPORT_12.1.3.md y docs/REGRESSION_CHECKLIST_12.1.3.md: alcance y pruebas de esta entrega.
 - docs/history/: roadmaps, changelogs, Firebase y documentación histórica conservada.
 
 DRIUK OPTIMIZER
@@ -26,5 +27,5 @@ LIMITACIÓN DE RENDIMIENTO
 La refactorización añade carga diferida, paginación, modo ligero y respeto a reduced motion. El objetivo de 45+ FPS debe medirse en la tablet escolar concreta; no puede certificarse desde el paquete sin ese dispositivo.
 
 
-MICROPARCHE 12.1.2
-La sección Propuestas usa mensajes inline accesibles en vez de alert() nativos. La tarjeta de Driuk Nexus identifica el contador como registros acumulados del catálogo histórico, no aplicaciones instaladas. El Service Worker utiliza el caché v1211.
+MICROPARCHE 12.1.3
+Propuestas incorpora bloqueo de envío simultáneo y conserva durante cinco minutos el último envío confirmado por cuenta y navegador. La normalización del autor es únicamente visual y no reescribe Firebase. Web Latency Check muestra un estado inicial explícito y corta la medición HTTP tras ocho segundos. El Service Worker utiliza el caché v1213. El límite de propuestas es local y no sustituye reglas de servidor Firebase.
