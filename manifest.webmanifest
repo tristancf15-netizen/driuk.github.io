@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 12.0 — INFINITY SINGULARITY",
-  "short_name": "Driuk Hub 12.0",
-  "description": "Plataforma gaming INFINITY SINGULARITY para crear, ejecutar, probar, publicar y conservar experiencias digitales.",
+  "name": "Driuk Gaming Hub 12.1 — INFINITY REFINED",
+  "short_name": "Driuk Hub 12.1",
+  "description": "Driuk Gaming Hub 12.1: refactor no destructivo con juegos preservados, estado coherente, inventario agrupado y controles de rendimiento.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

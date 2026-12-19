@@ -1,12 +1,12 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "12.0",
-  "codename": "INFINITY SINGULARITY",
+  "version": "12.1",
+  "codename": "INFINITY REFINED",
   "entry": "index.html",
   "hosting": "GitHub Pages",
-  "base_version": "11.0",
+  "base_version": "12.0",
   "games_embedded_in": "index.html",
-  "optimizer": "Driuk Optimizer remains a separate Windows application; original binaries preserved unchanged.",
+  "optimizer": "Driuk Optimizer remains a separate Windows application; downloadable from GitHub Releases.",
   "new_modules": 78,
   "total_registered_modules": 540,
   "new_roadmap_sections": 74,
@@ -14,7 +14,31 @@
   "new_game_concepts": 40,
   "integration_workflows": 20,
   "architecture_pillars": 6,
-  "archive": "Driuk_Gaming_Hub_12.0_GitHub_Pages.zip",
-  "release": "INFINITY SINGULARITY",
-  "notes": "Nuevos módulos y prototipos locales para creación, ejecución, pruebas, publicación, seguridad y preservación. Cuentas, colaboración, sincronización, distribución privada y servicios externos requieren backend/API; hardware avanzado y acciones Windows requieren app nativa. Conceptos de juegos no son juegos terminados."
+  "archive": "Driuk_Gaming_Hub_12.1_GitHub_Pages.zip",
+  "release": "INFINITY REFINED",
+  "notes": "Refactor no destructivo: se conservan los juegos y los módulos; se unifica identidad/build, origen de datos, agrupación del inventario, guardias idempotentes, historial/feed paginados, modo ligero y estructura de documentación. Los ejecutables del Optimizer se publican aparte como assets de GitHub Releases. Las llamadas WebRTC son 1:1 con señalización Firebase; TURN depende de configuración y red.",
+  "optimizer_assets_package": "Driuk_Optimizer_3.0.4_Release_Assets.zip",
+  "web_bundle_optimizer_executables": false,
+  "legacy_docs_directory": "docs/history/",
+  "documentation_report": "docs/REFACTOR_REPORT_12.1.md",
+  "regression_checklist": "docs/REGRESSION_CHECKLIST_12.1.md",
+  "setup_spec": "docs/SETUP_SPEC_12.1.md",
+  "new_refactor_layer": "driuk-refactor-12.1.js",
+  "module_count_semantics": "540 es el total acumulado de registros de módulos del catálogo histórico D9–D12, no el número de aplicaciones instaladas ni de botones visibles en Driuk OS. El contador visible de aplicaciones OS utiliza apps.length.",
+  "new_refactor": {
+    "inventory_stacking": "itemId + rarity, expandable instances, individual sale retained, duplicate batch sale",
+    "activity_idempotency_ms": 2500,
+    "chat_cooldown_ms": 3000,
+    "feed_page_size": 10,
+    "history_page_size": 20,
+    "os_legacy_versions": "grouped under Versiones previas; retained and accessible"
+  },
+  "documentation": [
+    "docs/REFACTOR_REPORT_12.1.md",
+    "docs/REGRESSION_CHECKLIST_12.1.md",
+    "docs/SETUP_SPEC_12.1.md",
+    "docs/RELEASES_UPLOAD_GUIDE_12.1.md",
+    "docs/history/",
+    "docs/firebase/"
+  ]
 }

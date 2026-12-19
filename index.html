@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="theme-color" content="#080808">
-    <meta name="application-name" content="Driuk Gaming Hub 12.0 — INFINITY SINGULARITY">
-    <meta name="description" content="Driuk Gaming Hub 12.0 INFINITY SINGULARITY: plataforma gaming para crear, ejecutar, probar, publicar y conservar experiencias digitales.">
+    <meta name="application-name" content="Driuk Gaming Hub 12.1 — INFINITY REFINED">
+    <meta name="description" content="Driuk Gaming Hub 12.1 — INFINITY REFINED: refactor no destructivo con juegos preservados, comunidad, herramientas y estado coherente.">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/driuk-icon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Driuk Gaming Hub 12.0 | INFINITY SINGULARITY</title>
+    <title>Driuk Gaming Hub 12.1 — INFINITY REFINED</title>
 
     <!-- Firebase SDK v9 Compatibility -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -560,7 +560,7 @@
     <div class="top-bar">
         <div class="top-left-group">
             <button class="toggle-sidebar-btn" onclick="toggleSidebar()">☰ Menú</button>
-            <div class="brand">DRIUK WEB</div><button id="driuk5-open-os" class="toggle-sidebar-btn" type="button" style="margin-left:8px;background:#171d29;border:1px solid #53627a;box-shadow:none;">🖥 Driuk OS 6.5</button>
+            <div class="brand">DRIUK WEB</div><button id="driuk5-open-os" class="toggle-sidebar-btn" type="button" style="margin-left:8px;background:#171d29;border:1px solid #53627a;box-shadow:none;">🖥 Driuk OS · subsistema</button>
         </div>
         <div class="user-nav">
             <button class="btn-auth" style="background:#222; border:1px solid #444;" onclick="toggleChatRight()">💬 Chat Lateral</button>
@@ -655,7 +655,7 @@
         <a href="#rocket-league-tournaments">Torneos RL</a>
         <a href="#community-feed-section">Comunidad</a>
         <a href="#driuk-progress-hub">Mi progreso</a>
-        <a href="#driuk-v4">Infinity 4.0</a>
+        <a href="#driuk-v4">Driuk Infinity</a>
     </nav>
 
 
@@ -663,7 +663,7 @@
     <!-- DRIUK HUB 3.0: dashboard personalizado -->
     <section id="hubv2-dashboard" class="hubv2-section" style="margin:20px auto;max-width:1200px;">
         <div class="hubv2-banner">
-            <span class="hubv2-badge">DRIUK GAMING HUB 4.0 · INFINITY / PLAY / SOCIAL / CREATE / COMPETE</span>
+            <span class="hubv2-badge">DRIUK GAMING HUB 12.1 · INFINITY / PLAY / SOCIAL / CREATE / COMPETE</span>
             <h3 id="hubv2-greeting">TU CENTRO GAMING</h3>
             <p class="hubv2-lead">Tu punto de partida para jugar, mejorar, competir y compartir. Tus favoritos, progreso y preferencias se guardan en este navegador; algunas funciones sociales usan Firebase.</p>
             <div class="hubv2-search-row">
@@ -676,7 +676,7 @@
                 <button class="hubv2-btn" type="button" onclick="hubv2ContinuePlaying()">▶ Continuar jugando</button>
                 <button class="hubv2-btn alt" type="button" onclick="document.getElementById('driuk-extra-games').scrollIntoView({behavior:'smooth'})">🎮 Explorar juegos</button>
                 <button class="hubv2-btn ghost" type="button" onclick="document.getElementById('hubv2-tools').scrollIntoView({behavior:'smooth'})">🛠️ Abrir herramientas</button>
-                <button class="hubv2-btn gold" type="button" onclick="document.getElementById('driuk-v4').scrollIntoView({behavior:'smooth'})">🌌 Abrir Driuk Infinity 4.0</button>
+                <button class="hubv2-btn gold" type="button" onclick="document.getElementById('driuk-v4').scrollIntoView({behavior:'smooth'})">🌌 Abrir Driuk Infinity</button>
             </div>
         </div>
         <div class="hubv2-stats">
@@ -782,17 +782,18 @@
                         <article class="driuk-tool-card">
                             <h4>🚀 Driuk Optimizer 3.0.4 — Instalador</h4>
                             <p>Versión instalable para Windows x64. Usa esta opción para instalar la aplicación en el equipo.</p>
-                            <div class="driuk-game-actions"><a class="driuk-download-btn" href="./Driuk_Optimizer_3.0.4.exe" download="Driuk_Optimizer_3.0.4.exe">⬇ DESCARGAR INSTALADOR</a></div>
+                            <div class="driuk-game-actions"><a class="driuk-download-btn" href="#optimizer-release-not-configured" data-optimizer-download="installer" aria-disabled="true">⬇ DESCARGAR INSTALADOR</a></div>
                             <div class="driuk-download-meta">Windows · EXE · Instalador</div>
                         </article>
                         <article class="driuk-tool-card">
                             <h4>🧰 Driuk Optimizer 3.0.4 — Portable</h4>
                             <p>Versión portable para ejecutar sin usar el instalador. Conserva el archivo en una carpeta propia.</p>
-                            <div class="driuk-game-actions"><a class="driuk-download-btn secondary" href="./optimizer/Driuk_Optimizer_Portable_3.0.4.exe" download="Driuk_Optimizer_Portable_3.0.4.exe">⬇ DESCARGAR PORTABLE</a></div>
+                            <div class="driuk-game-actions"><a class="driuk-download-btn secondary" href="#optimizer-release-not-configured" data-optimizer-download="portable" aria-disabled="true">⬇ DESCARGAR PORTABLE</a></div>
                             <div class="driuk-download-meta">Windows x64 · EXE · Portable</div>
                         </article>
                     </div>
                 </div>
+                <div class="driuk-download-note"><strong>Refactor 12.1:</strong> <a href="./docs/REFACTOR_REPORT_12.1.md" target="_blank" rel="noopener">Informe por archivo</a> · <a href="./docs/REGRESSION_CHECKLIST_12.1.md" target="_blank" rel="noopener">Checklist de regresión</a> · <a href="./docs/RELEASES_UPLOAD_GUIDE_12.1.md" target="_blank" rel="noopener">Descargas del Optimizer</a>.</div>
                 <div class="driuk-download-note"><strong>Sobre Driuk Optimizer:</strong> esta aplicación no forma parte de los juegos ni está incrustada en la página. Sus dos versiones siguen siendo descargas independientes para Windows x64. Los juegos, en cambio, vienen incorporados en el propio index.html.</div>
             </section>
 
@@ -1084,10 +1085,10 @@
             <!-- 💡 PROPUESTAS DE LA COMUNIDAD -->
             <section id="community-suggestions">
                 <h2>💡 PROPUESTAS & IDEAS DE LA COMUNIDAD</h2>
-                <p style="font-size:0.85em; color:#aaa;">¡Escribe tu propuesta para mejorar la web o el canal! Ganarás <strong style="color:var(--gold-color);">+15 PTS</strong> por propuesta (Límite: 1 propuesta cada 5 minutos).</p>
+                <p style="font-size:0.85em; color:#aaa;">Recompensa real: <strong style="color:var(--gold-color);">+15 PTS</strong> únicamente cuando Firebase confirma el envío. Límite: 1 propuesta cada 5 minutos.</p>
                 
                 <div style="display:flex; gap:8px; margin-bottom:15px;">
-                    <input type="text" id="suggestion-input" placeholder="Escribe tu propuesta breve..." class="sidebar-input">
+                    <input type="text" id="suggestion-input" maxlength="300" placeholder="Escribe tu propuesta breve..." class="sidebar-input">
                     <button class="btn-auth" onclick="enviarPropuesta()">Enviar (+15 PTS)</button>
                 </div>
 
@@ -1152,7 +1153,7 @@
                 <div class="grid-info">
                     <div class="info-card">
                         <h3>⌨️ Teclas con Menos Delay</h3>
-                        <p style="font-size:0.85em; color:#ccc;">Utiliza teclados con interruptores ópticos o magnéticos con **Rapid Trigger** (activación a 0.1mm). Binds recomendados para construir/editar cerca de `WASD`: **E, F, Q, C, V** y botones laterales del ratón.</p>
+                        <p style="font-size:0.85em; color:#ccc;">El setup documentado indica teclado magnético con actuación de 0,005 mm. Configura Rapid Trigger dentro del rango que permita tu teclado y comprueba que no provoque pulsaciones accidentales. Coloca las acciones frecuentes cerca de WASD y adapta las teclas a tu comodidad.</p>
                     </div>
 
                     <div class="info-card">
@@ -1162,7 +1163,7 @@
 
                     <div class="info-card">
                         <h3>⚡ Trucos para +FPS</h3>
-                        <p style="font-size:0.85em; color:#ccc;">1. Usa <strong>Modo Rendimiento (DirectX 12 Alpha)</strong>.<br>2. Desactiva "Texturas de Alta Resolución" e "Iluminación Global".<br>3. Pon las mallas en *Bajas* para máxima fluidez y menor Input Lag.</p>
+                        <p style="font-size:0.85em; color:#ccc;">1. En <strong>Modo de renderizado</strong>, prueba <strong>Performance (Menor fidelidad gráfica)</strong> cuando sea compatible con tu equipo; aplica el cambio y reinicia Fortnite.<br>2. Como punto de partida orientado al rendimiento, prueba <strong>Texturas: Bajas</strong> y <strong>Mallas: Bajas</strong>; ajusta la distancia de visión según la claridad que necesites.<br>3. Mantén la resolución 3D en 100% como referencia. Si las mediciones no alcanzan tu objetivo, reduce en pasos pequeños y compara siempre la misma escena.<br>4. Desactiva V-Sync si priorizas latencia; si aparece tearing, compara VRR o un límite de FPS adecuado a la frecuencia del monitor.<br><strong>No existe un ajuste universal:</strong> compara estabilidad, claridad y tiempos de fotograma en tu propio PC.</p><p class="d5-muted" style="font-size:.72em">Nota técnica actualizada: el modo Performance ya no debe describirse como «DirectX 12 Alpha». Consulta las fuentes oficiales de Epic enlazadas en la documentación 12.1.</p>
                     </div>
 
                     <div class="info-card">
@@ -1300,8 +1301,8 @@
                 <p class="hubv2-footer-note">Las preferencias y estadísticas locales se almacenan en el navegador de este dispositivo. Usa Exportar datos antes de cambiar de navegador o borrar sus datos.</p>
             </section>
 
-            <!-- DRIUK GAMING HUB 4.0: ampliación del ecosistema basado en la propuesta del usuario -->
-            <section id="driuk-v4" aria-label="Driuk Gaming Hub 5.0">
+            <!-- DRIUK INFINITY: subsistema integrado de Driuk Gaming Hub 12.1 -->
+            <section id="driuk-v4" aria-label="Driuk Infinity · subsistema integrado">
               <div class="v4-hero">
                 <div class="v4-kicker">Nueva generación · Ecosistema Driuk</div>
                 <h2>DRIUK INFINITY</h2>
@@ -1473,7 +1474,7 @@
                 <div class="v4-grid two" style="margin-top:12px"><article class="v4-card"><h3>🩺 Diagnóstico de este navegador</h3><div id="v4-health" class="v4-list"></div><button class="v4-btn alt" onclick="v4RunHealth()">Actualizar diagnóstico</button></article><article class="v4-card"><h3>🔐 Seguridad de producción</h3><ul class="v4-muted"><li>Roles de administrador verificados en servidor.</li><li>Reglas de Firebase por recurso y propietario.</li><li>Moderación, bloqueo y reportes con auditoría.</li><li>Rate limits y validación de archivos.</li><li>Secretos de IA y TURN únicamente en backend.</li><li>Copias de seguridad y procedimientos de recuperación.</li></ul></article><article class="v4-card"><h3>📊 Analítica</h3><p>Esta versión solo muestra métricas locales de uso. La analítica global debe usar eventos agregados y respetar el consentimiento y la privacidad.</p><div id="v4-admin-stats" class="v4-list"></div></article><article class="v4-card"><h3>💾 Respaldo y datos</h3><p>Exporta los datos de este módulo. La copia V3 existente está en Personalización.</p><div class="v4-row"><button class="v4-btn" onclick="v4ExportBackup()">Exportar V4</button><label class="v4-btn alt" for="v4-import-file">Importar V4</label><input id="v4-import-file" type="file" accept="application/json" hidden onchange="v4ImportBackup(event)"></div></article></div>
               </div>
               <div class="v4-modal" id="v4-game-modal" role="dialog" aria-modal="true" aria-label="Juego Driuk"><div class="v4-modal-card"><div class="v4-row between"><strong id="v4-game-title">Juego</strong><button class="v4-btn alt" onclick="v4CloseGame()">Cerrar juego</button></div><iframe id="v4-game-frame" title="Prototipo de juego Driuk" sandbox="allow-scripts" allow="fullscreen"></iframe></div></div>
-              <p class="v4-muted" style="margin:18px 2px 0">Driuk Gaming Hub 5.0 · Los prototipos locales y las funciones conectadas se señalan por separado. Publica siempre por HTTPS y conserva las reglas actuales de Firebase al integrar nuevas reglas.</p>
+              <p class="v4-muted" style="margin:18px 2px 0">Driuk Gaming Hub 12.1 · Subsistema Driuk Infinity · Los prototipos locales y las funciones conectadas se señalan por separado. Publica siempre por HTTPS y conserva las reglas actuales de Firebase al integrar nuevas reglas.</p>
             </section>
 
         </div>
@@ -1488,7 +1489,7 @@
                 <div class="chat-msg"><strong>Sistema:</strong> ¡Bienvenido al chat!</div>
             </div>
             <div class="chat-input-area">
-                <input type="text" id="chat-input" placeholder="Inicia sesión..." disabled onkeydown="if(event.key==='Enter') enviarMensajeFirebase()">
+                <input type="text" id="chat-input" maxlength="300" placeholder="Inicia sesión..." disabled onkeydown="if(event.key==='Enter') enviarMensajeFirebase()">
                 <button id="chat-btn" onclick="enviarMensajeFirebase()" disabled>Enviar</button>
             </div>
         </div>
@@ -2248,6 +2249,7 @@
             detachUserListeners();
             if (user) {
                 usuarioActual = user;
+                window.dispatchEvent(new CustomEvent('driuk:auth-state-changed', {detail:{uid:user.uid, authenticated:true}}));
                 if(loginBtn) loginBtn.style.display = 'none';
                 if(avatar) {
                     avatar.style.display = 'flex';
@@ -2275,6 +2277,7 @@
                 closeModal('incoming-call-modal');
                 pendingIncomingCall = null;
                 usuarioActual = null;
+                window.dispatchEvent(new CustomEvent('driuk:auth-state-changed', {detail:{uid:'', authenticated:false}}));
                 friendsMap = {};
                 const addButton = document.getElementById('friend-add-btn');
                 const handleInput = document.getElementById('friend-handle');
@@ -2362,7 +2365,7 @@
             if (sens.length > 120 || resolucion.length > 80 || crosshair.length > 120 || custom.length > 500) return alert('Uno de los campos supera su límite de longitud.');
             try {
                 const uSnap = await db.ref('users/' + usuarioActual.uid).once('value');
-                const authorName = String((uSnap.val() || {}).displayName || 'Usuario').slice(0,30);
+                const authorName = String(window.DRIUK_REFACTOR?.canonicalName((uSnap.val() || {}).displayName || 'Usuario') || (uSnap.val() || {}).displayName || 'Usuario').slice(0,30);
                 await db.ref('community_configs').push({uid:usuarioActual.uid, authorName, juego, sens, resolucion:resolucion || 'No especificada', crosshair:crosshair || 'Por defecto', custom:custom || 'Ninguno', timestamp:Date.now()});
                 alert('¡Configuración publicada correctamente en la comunidad!');
                 closeModal('publish-config-modal');
@@ -2854,7 +2857,7 @@
                 const uid = usuarioActual.uid;
                 const uSnap = await db.ref('users/' + uid).once('value');
                 const uData = uSnap.val() || {};
-                const myName = String(uData.displayName || uData.handle || 'Usuario').slice(0,30);
+                const myName = String(window.DRIUK_REFACTOR?.canonicalName(uData.displayName || uData.handle || 'Usuario') || uData.displayName || uData.handle || 'Usuario').slice(0,30);
                 const customClass = SAFE_EFFECT_CLASSES.has(uData.customClass) ? uData.customClass : '';
                 await db.ref('chat_global').push({uid, authorName:myName, customClass, mensaje:texto, timestamp:Date.now()});
                 ultimoMensajeTiempo = Date.now();
@@ -2891,7 +2894,7 @@
             if (!title || title.length > 100 || desc.length > 1000) return alert('El título es obligatorio (máximo 100 caracteres) y la descripción no puede superar 1.000.');
             try {
                 const userSnap = await db.ref('users/' + usuarioActual.uid).once('value');
-                const authorName = (userSnap.val() || {}).displayName || 'Usuario';
+                const authorName = window.DRIUK_REFACTOR?.canonicalName((userSnap.val() || {}).displayName || 'Usuario') || (userSnap.val() || {}).displayName || 'Usuario';
                 let mediaUrl = '';
                 if (fileInput?.files?.[0]) {
                     const file = fileInput.files[0];
@@ -2947,7 +2950,7 @@
                     else mediaHtml = `<p><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">Abrir contenido externo</a></p>`;
                 }
                 const card = document.createElement('div'); card.className = 'post-card';
-                card.innerHTML = `<strong style="color:var(--primary-red);">${escapeHTML(post.authorName || 'Usuario')}</strong><h4 style="margin:5px 0;">${escapeHTML(post.titulo || 'Publicación')}</h4><p style="font-size:0.85em;color:#ccc;margin:0;">${escapeHTML(post.descripcion || '')}</p>${mediaHtml}`;
+                card.innerHTML = `<strong style="color:var(--primary-red);">${escapeHTML(post.authorName || 'Usuario')}</strong><h4 style="margin:5px 0;">${escapeHTML(post.titulo || 'Publicación')}</h4>${window.DRIUK_REFACTOR ? window.DRIUK_REFACTOR.feedDescription(post.descripcion || '') : `<p style="font-size:0.85em;color:#ccc;margin:0;">${escapeHTML(post.descripcion || '')}</p>`}${mediaHtml}`;
                 container.appendChild(card);
             });
         }
@@ -3060,8 +3063,9 @@
             host.innerHTML = entries.map(([uid, profile]) => {
                 const safeUid = /^[A-Za-z0-9_-]{1,128}$/.test(uid) ? uid : '';
                 if (!safeUid) return '';
-                const name = escapeHTML(profile?.displayName || profile?.handle || 'Amigo');
-                const handle = escapeHTML(profile?.handle || '');
+                const rawName = profile?.displayName || profile?.handle || ('Usuario · '+safeUid.slice(0,8));
+                const name = escapeHTML(window.DRIUK_REFACTOR?.canonicalName(rawName) || rawName);
+                const handle = escapeHTML(profile?.handle ? '@'+String(profile.handle).replace(/^@/,'') : '@'+safeUid.slice(0,8));
                 return `<div class="friend-card">
                     <div class="friend-card-main"><strong>${name}</strong><small>${handle}</small></div>
                     <div class="friend-card-actions">
@@ -3081,8 +3085,8 @@
             host.innerHTML = pending.map(([senderUid, item]) => {
                 const safeUid = /^[A-Za-z0-9_-]{1,128}$/.test(senderUid) ? senderUid : '';
                 if (!safeUid) return '';
-                const senderName = escapeHTML(item.fromName || item.fromHandle || 'Usuario');
-                const handle = escapeHTML(item.fromHandle || '');
+                const senderName = escapeHTML(window.DRIUK_REFACTOR?.canonicalName(item.fromName || item.fromHandle || ('Cuenta · '+safeUid.slice(0,8))) || item.fromName || item.fromHandle || ('Cuenta · '+safeUid.slice(0,8)));
+                const handle = escapeHTML(item.fromHandle ? ('@' + String(item.fromHandle).replace(/^@/,'')) : ('@' + safeUid.slice(0,8)));
                 return `<div class="friend-request-card">
                     <strong>${senderName}</strong> <span>${handle}</span>
                     <div><button type="button" onclick="acceptFriendRequest('${safeUid}')">Aceptar</button>
@@ -3178,7 +3182,7 @@
             const profile = friendsMap[friendUid] || {};
             const title = document.getElementById('friend-chat-title');
             const host = document.getElementById('friend-chat-messages');
-            if (title) title.textContent = '💬 ' + (profile.displayName || profile.handle || 'Amigo');
+            if (title) title.textContent = '💬 ' + (profile.displayName || profile.handle || ('Usuario · ' + String(friendUid).slice(0,8)));
             if (host) host.innerHTML = '<p style="color:#91a5b1">Cargando mensajes…</p>';
             openModal('friend-chat-modal');
             try {
@@ -3204,7 +3208,7 @@
                 row.className = 'friend-chat-line' + (message.uid === usuarioActual?.uid ? ' mine' : '');
                 const meta = document.createElement('small');
                 const date = Number(message.timestamp) ? new Date(Number(message.timestamp)).toLocaleString('es-ES') : '';
-                meta.textContent = `${String(message.authorName || 'Usuario').slice(0,30)} · ${date}`;
+                meta.textContent = `${String(message.authorName || ('Usuario · ' + String(message.uid || '').slice(0,8))).slice(0,30)} · ${date}`;
                 const body = document.createElement('div');
                 body.textContent = String(message.text || '').slice(0,600);
                 row.append(meta, body);
@@ -3224,7 +3228,7 @@
                 const roomId = directRoomId(usuarioActual.uid, activeFriendChatUid);
                 await db.ref(`friendChats/${roomId}/messages`).push({
                     uid: usuarioActual.uid,
-                    authorName: String(myProfile.displayName || 'Usuario').slice(0,30),
+                    authorName: String(window.DRIUK_REFACTOR?.canonicalName(myProfile.displayName || myProfile.handle || 'Usuario') || myProfile.displayName || myProfile.handle || 'Usuario').slice(0,30),
                     text: textValue,
                     timestamp: Date.now()
                 });
@@ -3277,7 +3281,7 @@
             }
             if (activeCall) return alert('Ya tienes una llamada en curso.');
             callTargetUid = friendUid;
-            const name = friendsMap[friendUid].displayName || friendsMap[friendUid].handle || 'Amigo';
+            const name = friendsMap[friendUid].displayName || friendsMap[friendUid].handle || ('Usuario · ' + String(friendUid).slice(0,8));
             document.getElementById('call-title').textContent = '📞 Llamar a ' + name;
             document.getElementById('call-start-actions').hidden = false;
             document.getElementById('call-active-actions').hidden = true;
@@ -3382,7 +3386,7 @@
                 await callRef.set({
                     callerUid:myUid, calleeUid:callTargetUid,
                     callerName:String(profile.displayName || 'Usuario').slice(0,30),
-                    calleeName:String(target.displayName || target.handle || 'Amigo').slice(0,30),
+                    calleeName:String(target.displayName || target.handle || ('Usuario · ' + String(callTargetUid).slice(0,8))).slice(0,30),
                     status:'ringing', createdAt:Date.now()
                 });
                 // Publica la oferta WebRTC antes de enviar la invitación: evita que
@@ -3397,7 +3401,7 @@
                 });
                 document.getElementById('call-start-actions').hidden = true;
                 document.getElementById('call-active-actions').hidden = false;
-                document.getElementById('call-title').textContent = '📞 Llamando a ' + (target.displayName || 'tu amigo');
+                document.getElementById('call-title').textContent = '📞 Llamando a ' + (target.displayName || target.handle || ('Usuario · ' + String(callTargetUid).slice(0,8)));
                 setCallStatus('Llamando… espera a que tu amigo acepte.');
                 watchRemoteCandidates(`calls/${callId}/calleeCandidates`);
                 const answerRef = callRef.child('answer');
@@ -3454,7 +3458,7 @@
                 await callRef.child('answer').set(pc.localDescription.toJSON());
                 await callRef.child('status').set('connecting');
                 await db.ref(`callInvites/${usuarioActual.uid}/${callId}`).update({status:'accepted'});
-                document.getElementById('call-title').textContent = '📞 Llamada de ' + (incoming.invite.callerName || 'tu amigo');
+                document.getElementById('call-title').textContent = '📞 Llamada de ' + (incoming.invite.callerName || ('Usuario · ' + String(incoming.invite.callerUid || '').slice(0,8)));
                 document.getElementById('call-start-actions').hidden = true;
                 document.getElementById('call-active-actions').hidden = false;
                 openModal('call-modal');
@@ -5343,175 +5347,182 @@
                 "W2tleV09Y2xhbXAocFtrZXldKzEsMSw5OSk7cC5maXQ9Y2xhbXAocC5maXQtMywwLDEwMCk7c3RhdGUudHJhaW5lZFJvdW5kPXN0YXRlLnJvdW5kO3N0YXRl",
                 "LnBsYXllck1vcmFsZT1jbGFtcChzdGF0ZS5wbGF5ZXJNb3JhbGUrMSwwLDEwMCk7c2F2ZSgpOyQoJ21vZGFsUm9vdCcpLmlubmVySFRNTD0nJztyZW5kZXJB",
                 "bGwoKTt0b2FzdCgnRW50cmVuYW1pZW50byBjb21wbGV0YWRvOiArMSBhdHJpYnV0by4nKTt9CmZ1bmN0aW9uIHNvcnRlZFRhYmxlKCl7cmV0dXJuIFsuLi5z",
-                "dGF0ZS5jbHVic10uc29ydCgoYSxiKT0+Yi5wdHMtYS5wdHN8fChiLmdmLWIuZ2EpLShhLmdmLWEuZ2EpfHxiLmdmLWEuZ2YpO30KZnVuY3Rpb24gcmVuZGVy",
-                "QWxsKCl7aWYoIXN0YXRlKXJldHVybjskKCd0b3BSb3VuZCcpLnRleHRDb250ZW50PSdKT1JOQURBICcrTWF0aC5taW4oc3RhdGUucm91bmQrMSwxOCk7bGV0",
-                "IHllYXI9MjAyNisoc3RhdGUuc2Vhc29ufHwxKS0xO2xldCB5ZWFyTGFiZWw9JCgnc2Vhc29uWWVhckxhYmVsJyk7aWYoeWVhckxhYmVsKXllYXJMYWJlbC50",
-                "ZXh0Q29udGVudD1gJHt5ZWFyfSAvICR7eWVhcisxfWA7aWYoIXN0YXRlLmxvYW5TaWduZWQmJiFzdGF0ZS5zdGFydGVkKXskKCdoZXJvVGl0bGUnKS50ZXh0",
-                "Q29udGVudD0nVW5hIG9wb3J0dW5pZGFkIHF1ZSBuYWRpZSBlc3BlcmFiYS4nOyQoJ2hlcm9UZXh0JykudGV4dENvbnRlbnQ9J0VsIG1lcmNhZG8gc2UgY2ll",
-                "cnJhIGVzdGEgbm9jaGUuIFB1ZXJ0byBOb3J0ZSBuZWNlc2l0YSB1biBkZWxhbnRlcm8gYmFyYXRvIHkgdMO6IHRpZW5lcyBhbGdvIHF1ZSBkZW1vc3RyYXIu",
-                "JzskKCdoZXJvQWN0aW9uJykudGV4dENvbnRlbnQ9J1JldmlzYXIgbGEgb2ZlcnRhJzt9ZWxzZSBpZihzdGF0ZS5lbmRlZCl7JCgnaGVyb1RpdGxlJykudGV4",
-                "dENvbnRlbnQ9J0xhIHRlbXBvcmFkYSB5YSB0aWVuZSBkdWXDsW8uJzskKCdoZXJvVGV4dCcpLnRleHRDb250ZW50PSdMYSBjbGFzaWZpY2FjacOzbiBmaW5h",
-                "bCBlc3TDoSBkZWNpZGlkYS4gUmV2aXNhIGxhcyBlc3RhZMOtc3RpY2FzIGRlIHR1IGNlc2nDs24uJzskKCdoZXJvQWN0aW9uJykudGV4dENvbnRlbnQ9J1Zl",
-                "ciByZXN1bWVuJzt9ZWxzZXtsZXQgYXJjPXN0YXRlLnN0b3J5QXJjfHxjcmVhdGVTZWFzb25TdG9yeShzdGF0ZS5zZWFzb258fDEpOyQoJ2hlcm9FeWVicm93",
-                "JykudGV4dENvbnRlbnQ9YFRFTVBPUkFEQSAke3N0YXRlLnNlYXNvbn0gwrcgJHthcmMudGl0bGUudG9VcHBlckNhc2UoKX1gOyQoJ2hlcm9UaXRsZScpLnRl",
-                "eHRDb250ZW50PWFyYy5oZWFkbGluZTskKCdoZXJvVGV4dCcpLnRleHRDb250ZW50PXN0YXRlLnJvdW5kPDU/YXJjLm9wZW5pbmc6c3RhdGUucm91bmQ8MTI/",
-                "YXJjLnByZXNzdXJlOmFyYy5maW5hbGU7JCgnaGVyb0FjdGlvbicpLnRleHRDb250ZW50PSdQcmVwYXJhciBlbCBwcsOzeGltbyBwYXJ0aWRvJzt9CiAkKCdo",
-                "ZXJvQWN0aW9uJykub25jbGljaz1zdGFydE9yQ29udGludWU7CiBsZXQgcG9zPXNvcnRlZFRhYmxlKCkuZmluZEluZGV4KGM9PmMuaWQ9PT0wKSsxO2xldCBw",
-                "PWN1cnJlbnRQbGF5ZXIoKTskKCdtZXRyaWNzJykuaW5uZXJIVE1MPWA8ZGl2IGNsYXNzPSJtZXRyaWMiPjxzbWFsbD5QT1NJQ0nDk048L3NtYWxsPjxzdHJv",
-                "bmc+IyR7cG9zfTwvc3Ryb25nPjxlbT5kZSAxMCBlcXVpcG9zPC9lbT48L2Rpdj48ZGl2IGNsYXNzPSJtZXRyaWMiPjxzbWFsbD5QVU5UT1M8L3NtYWxsPjxz",
-                "dHJvbmc+JHtzdGF0ZS5jbHVic1swXS5wdHN9PC9zdHJvbmc+PGVtPiR7c3RhdGUuY2x1YnNbMF0ucGxheWVkfSBwYXJ0aWRvczwvZW0+PC9kaXY+PGRpdiBj",
-                "bGFzcz0ibWV0cmljIj48c21hbGw+R09MRVMgREUgSVZBUjwvc21hbGw+PHN0cm9uZz4ke3AuZ29hbHN9PC9zdHJvbmc+PGVtPiR7cC5oZWFkZXJzfSBkZSBj",
-                "YWJlemE8L2VtPjwvZGl2PjxkaXYgY2xhc3M9Im1ldHJpYyI+PHNtYWxsPk1PUkFMPC9zbWFsbD48c3Ryb25nPiR7c3RhdGUuZmFuTW9vZH0lPC9zdHJvbmc+",
-                "PGVtPmFtYmllbnRlIGVuIGxhIGdyYWRhPC9lbT48L2Rpdj5gOwogbGV0IGV2PW5leHRFdmVudCgpO2lmKGV2KXtsZXQgb3BwPWV2LnR5cGU9PT0nY3VwJz9z",
-                "dGF0ZS5jbHVicy5maWx0ZXIoYz0+Yy5pZCE9PTApLnNvcnQoKGEsYik9PmIucHRzLWEucHRzKVtNYXRoLm1pbihzdGF0ZS5jdXAuc3RhZ2U9PT0wPzY6c3Rh",
-                "dGUuY3VwLnN0YWdlPT09MT8yOjAsOCldOm9wcG9uZW50T2YoZXYuZml4dHVyZSk7JCgnZml4dHVyZVR5cGUnKS50ZXh0Q29udGVudD1ldi5sYWJlbC50b1Vw",
-                "cGVyQ2FzZSgpOyQoJ25leHRGaXh0dXJlJykuaW5uZXJIVE1MPWA8ZGl2IGNsYXNzPSJjbHViIj48ZGl2IGNsYXNzPSJjcmVzdCAke2V2LnR5cGU9PT0nbGVh",
-                "Z3VlJyYmZXYuZml4dHVyZS5ob21lPT09MD8naG9tZSc6Jyd9Ij4ke2NsdWJTaG9ydFswXX08L2Rpdj48c3Bhbj5QdWVydG8gTm9ydGUgRkM8L3NwYW4+PC9k",
-                "aXY+PGRpdiBjbGFzcz0idmVyc3VzIj48Yj5WUzwvYj48c3Bhbj4ke2V2LnR5cGU9PT0nY3VwJz8nRUxJTUlOQVRPUklBJzonOTAgTUlOJ308L3NwYW4+PC9k",
-                "aXY+PGRpdiBjbGFzcz0iY2x1YiI+PHNwYW4+JHtvcHAubmFtZX08L3NwYW4+PGRpdiBjbGFzcz0iY3Jlc3QiPiR7b3BwLnNob3J0fTwvZGl2PjwvZGl2PmA7",
-                "JCgncGxheU1hdGNoQnRuJykuZGlzYWJsZWQ9IXN0YXRlLnN0YXJ0ZWQ7JCgncGxheU1hdGNoQnRuJykudGV4dENvbnRlbnQ9c3RhdGUuc3RhcnRlZD8nSnVn",
-                "YXIgcGFydGlkbyc6J0NpZXJyYSBsYSBjZXNpw7NuIHBhcmEgZW1wZXphcic7fWVsc2V7JCgnbmV4dEZpeHR1cmUnKS50ZXh0Q29udGVudD0nVGVtcG9yYWRh",
-                "IGZpbmFsaXphZGEnOyQoJ3BsYXlNYXRjaEJ0bicpLmRpc2FibGVkPXRydWU7fQogJCgnYm9hcmRHb2FsJykudGV4dENvbnRlbnQ9cG9zPD0zPydDbGFzaWZp",
-                "Y2FjacOzbiBjb250aW5lbnRhbCc6J0FjYWJhciBlbnRyZSBsb3MgNiBwcmltZXJvcyc7JCgnY29hY2hDb25maWRlbmNlJykudGV4dENvbnRlbnQ9KHN0YXRl",
-                "LmNvYWNoLmNvbmZpZGVuY2U8MzU/J0JhamEnOnN0YXRlLmNvYWNoLmNvbmZpZGVuY2U8NjU/J01lZGlhJzonQWx0YScpKycgwrcgJytzdGF0ZS5jb2FjaC5j",
-                "b25maWRlbmNlKycgLyAxMDAnOwogJCgncGxheWVyQmFycycpLmlubmVySFRNTD1bWydKdWVnbyBhw6lyZW8nLHAuaGVhZGluZ10sWydTYWx0bycscC5qdW1w",
-                "XSxbJ0RlZmluaWNpw7NuJyxwLmZpbmlzaF0sWydWZWxvY2lkYWQnLHAucGFjZV1dLm1hcCgoW24sdl0pPT5gPGRpdiBjbGFzcz0ic3RhdC1saW5lIj48c3Bh",
-                "bj4ke259PC9zcGFuPjxiPiR7dn08L2I+PC9kaXY+PGRpdiBjbGFzcz0iYmFyIj48aSBzdHlsZT0id2lkdGg6JHt2fSUiPjwvaT48L2Rpdj5gKS5qb2luKCcn",
-                "KTskKCdwbGF5ZXJTdGF0cycpLmlubmVySFRNTD1gPGRpdiBjbGFzcz0ic21hbGwtc3RhdCI+PHNtYWxsPkdPTEVTPC9zbWFsbD48Yj4ke3AuZ29hbHN9PC9i",
-                "PjwvZGl2PjxkaXYgY2xhc3M9InNtYWxsLXN0YXQiPjxzbWFsbD5NSU5VVE9TPC9zbWFsbD48Yj4ke3AubWludXRlc308L2I+PC9kaXY+PGRpdiBjbGFzcz0i",
-                "c21hbGwtc3RhdCI+PHNtYWxsPk1PUkFMPC9zbWFsbD48Yj4ke3AubW9yYWxlfSU8L2I+PC9kaXY+YDsKICQoJ3JvbGVUYWcnKS50ZXh0Q29udGVudD1wLnN0",
-                "YXJ0ZXI/J0RFTEFOVEVSTyBUSVRVTEFSJzonVEVSQ0VSIERFTEFOVEVSTyc7JCgnbmV3c0ZlZWQnKS5pbm5lckhUTUw9c3RhdGUubmV3cy5zbGljZSgwLDUp",
-                "Lm1hcChuPT5gPGRpdiBjbGFzcz0iZmVlZC1pdGVtIj48ZGl2IGNsYXNzPSJmZWVkLWljb24iPiR7bi5pY29ufTwvZGl2PjxwPjxzbWFsbD5KT1JOQURBICR7",
-                "bi5kYXkrMX08L3NtYWxsPiR7bi50ZXh0fTwvcD48L2Rpdj5gKS5qb2luKCcnKXx8JzxwIGNsYXNzPSJtdXRlZCI+VG9kYXbDrWEgbm8gaGF5IG5vdGljaWFz",
-                "LjwvcD4nOwogJCgnZHJlc3NpbmdSb29tJykuaW5uZXJIVE1MPWA8ZGl2IGNsYXNzPSJmb3JtLXJvdyI+PHNwYW4+RW50cmVuYWRvcjwvc3Bhbj48Yj4ke3N0",
-                "YXRlLmNvYWNoLm5hbWV9PC9iPjwvZGl2PjxkaXYgY2xhc3M9ImZvcm0tcm93Ij48c3Bhbj5JZGVhIGRlIGp1ZWdvPC9zcGFuPjxiPiR7c3RhdGUuY29hY2gu",
-                "c3R5bGV9PC9iPjwvZGl2PjxkaXYgY2xhc3M9ImZvcm0tcm93Ij48c3Bhbj5Fc3RhZG8gZGVsIG51ZXZlPC9zcGFuPjxiPiR7cC5pbmp1cnk+MD8nTGVzaW9u",
-                "YWRvJzpwLm1vcmFsZT43MD8nQ29uIGNvbmZpYW56YSc6cC5tb3JhbGU+NDU/J0VzcGVyYW5kbyBzdSBvcG9ydHVuaWRhZCc6J0Rlc21vdGl2YWRvJ308L2I+",
-                "PC9kaXY+YDsKICQoJ2NvbnRpbmVudGFsUHJvZ3Jlc3MnKS5pbm5lckhUTUw9YDxkaXYgY2xhc3M9ImZvcm0tcm93Ij48c3Bhbj5QdW50b3MgZGVsIFB1ZXJ0",
-                "byBOb3J0ZTwvc3Bhbj48Yj4ke3N0YXRlLmNsdWJzWzBdLnB0c308L2I+PC9kaXY+PGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPkRpc3RhbmNpYSBhbCAz",
-                "LsK6PC9zcGFuPjxiPiR7TWF0aC5tYXgoMCwoc29ydGVkVGFibGUoKVsyXT8ucHRzfHwwKS1zdGF0ZS5jbHVic1swXS5wdHMpfSBwdHM8L2I+PC9kaXY+PGRp",
-                "diBjbGFzcz0iYmFyIj48aSBzdHlsZT0id2lkdGg6JHtjbGFtcChzdGF0ZS5jbHVic1swXS5wdHMvNDUqMTAwLDAsMTAwKX0lIj48L2k+PC9kaXY+YDsKIHJl",
-                "bmRlclNxdWFkKCk7cmVuZGVyTWFya2V0KCk7cmVuZGVyVGFibGUoKTtyZW5kZXJTdGF0cygpO3JlbmRlclByZXNzKCk7fQpmdW5jdGlvbiByZW5kZXJTcXVh",
-                "ZCgpe2xldCBjPSQoJ3NxdWFkR3JpZCcpO2lmKCFjKXJldHVybjskKCdzcXVhZENvdW50JykudGV4dENvbnRlbnQ9c3RhdGUuc3F1YWQubGVuZ3RoKycgSlVH",
-                "QURPUkVTJztjLmlubmVySFRNTD1zdGF0ZS5zcXVhZC5tYXAocD0+YDxkaXYgY2xhc3M9InNxdWFkLXBsYXllciI+PGhlYWRlcj48ZGl2PjxoMz4ke3AubmFt",
-                "ZX08L2gzPjxwPiR7cC5wb3N9IMK3ICR7cC5hZ2V9IGHDsW9zIMK3ICR7cC5yb2xlfTwvcD48L2Rpdj48ZGl2IGNsYXNzPSJyYXRpbmciPiR7cC5yYXRpbmd9",
-                "PC9kaXY+PC9oZWFkZXI+PGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPkVzdGFkbzwvc3Bhbj48Yj4ke3AuaW5qdXJ5PjA/YExlc2lvbmFkbyDCtyAke3Au",
-                "aW5qdXJ5fSBqLmA6cC5zdGFydGVyPydUaXR1bGFyJzonU3VwbGVudGUnfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJmb3JtLXJvdyI+PHNwYW4+Rm9ybWEgLyBt",
-                "b3JhbDwvc3Bhbj48Yj4ke3AubW9yYWxlfHw3MH0lPC9iPjwvZGl2PiR7cC5pZD09PSdpdmFuJz9gPGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPkdvbGVz",
-                "PC9zcGFuPjxiPiR7cC5nb2Fsc308L2I+PC9kaXY+YDonJ308L2Rpdj5gKS5qb2luKCcnKTskKCdjb2FjaFN0eWxlJykudGV4dENvbnRlbnQ9c3RhdGUuY29h",
-                "Y2guc3R5bGUudG9VcHBlckNhc2UoKTskKCdjb2FjaEluZm8nKS5pbm5lckhUTUw9YDxkaXYgY2xhc3M9InBsYXllci1jYXJkIj48ZGl2IGNsYXNzPSJwbGF5",
-                "ZXItbnVtYmVyIiBzdHlsZT0iZm9udC1zaXplOjI0cHgiPiR7c3RhdGUuY29hY2guY2hhbmdlZD8nTUEnOidTVid9PC9kaXY+PGRpdiBjbGFzcz0icGxheWVy",
-                "LWluZm8iPjxoMz4ke3N0YXRlLmNvYWNoLm5hbWV9PC9oMz48cD4ke3N0YXRlLmNvYWNoLnBoaWxvc29waHl9PC9wPjxkaXYgY2xhc3M9InRhZ3MiPjxzcGFu",
-                "IGNsYXNzPSJ0YWcgJHtzdGF0ZS5jb2FjaC5jaGFuZ2VkPydnb29kJzond2Fybid9Ij4ke3N0YXRlLmNvYWNoLmNoYW5nZWQ/J051ZXZvIHByb3llY3RvJzon",
-                "RW4gZWwgY2FyZ28nfTwvc3Bhbj48c3BhbiBjbGFzcz0idGFnIj5Db25maWFuemEgJHtzdGF0ZS5jb2FjaC5jb25maWRlbmNlfS8xMDA8L3NwYW4+PC9kaXY+",
-                "PC9kaXY+PC9kaXY+YDt9CmZ1bmN0aW9uIHJlbmRlck1hcmtldCgpe2lmKCEkKCdtYXJrZXRPZmZlcicpKXJldHVybjskKCdtYXJrZXRTdGF0dXMnKS50ZXh0",
-                "Q29udGVudD1zdGF0ZS53aW5kb3dPcGVuPydWRU5UQU5BICcrKHN0YXRlLmxvYW5TaWduZWQ/J0NFUlJBREEnOidBQklFUlRBJyk6J0NFUlJBRE8nOyQoJ21h",
-                "cmtldE1ldHJpY3MnKS5pbm5lckhUTUw9YDxkaXYgY2xhc3M9Im1ldHJpYyI+PHNtYWxsPlBSRVNVUFVFU1RPPC9zbWFsbD48c3Ryb25nPiR7bW9uZXkoc3Rh",
-                "dGUuYnVkZ2V0KX08L3N0cm9uZz48L2Rpdj48ZGl2IGNsYXNzPSJtZXRyaWMiPjxzbWFsbD5TQUxBUklPUzwvc21hbGw+PHN0cm9uZz4ke21vbmV5KHN0YXRl",
-                "LndhZ2VzKX08L3N0cm9uZz48L2Rpdj48ZGl2IGNsYXNzPSJtZXRyaWMiPjxzbWFsbD5Mw41NSVRFPC9zbWFsbD48c3Ryb25nPiR7bW9uZXkoc3RhdGUud2Fn",
-                "ZUNhcCl9PC9zdHJvbmc+PC9kaXY+PGRpdiBjbGFzcz0ibWV0cmljIj48c21hbGw+TUFSR0VOPC9zbWFsbD48c3Ryb25nPiR7bW9uZXkoc3RhdGUud2FnZUNh",
-                "cC1zdGF0ZS53YWdlcyl9PC9zdHJvbmc+PC9kaXY+YDsKICQoJ21hcmtldE9mZmVyJykuaW5uZXJIVE1MPXN0YXRlLmxvYW5TaWduZWQ/YDxkaXYgY2xhc3M9",
-                "Im1hcmtldC1jYXJkIj48ZGl2PjxoMz5JdmFyIFNvbGVyIMK3IERDIMK3IDIzIGHDsW9zPC9oMz48cD5EZXBvcnRpdm8gTGluZGUgwrcgQ2VzacOzbiBoYXN0",
-                "YSBmaW5hbCBkZSB0ZW1wb3JhZGEgwrcgJHtzdGF0ZS5sb2FuT2ZmZXIuc2hhcmV9JSBkZWwgc2FsYXJpbyBhIGNhcmdvIGRlbCBQdWVydG8gTm9ydGU8L3A+",
-                "PHNwYW4gY2xhc3M9InBpbGwgZ3JlZW4iPkNFU0nDk04gQ09ORklSTUFEQTwvc3Bhbj48L2Rpdj48ZGl2IGNsYXNzPSJyYXRpbmciPjY3PC9kaXY+PC9kaXY+",
-                "PGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPlRhcmlmYSBkZSBjZXNpw7NuIHBhZ2FkYTwvc3Bhbj48Yj4ke21vbmV5KHN0YXRlLmxvYW5PZmZlci5mZWUp",
-                "fTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJmb3JtLXJvdyI+PHNwYW4+U2FsYXJpbyBzZW1hbmFsIHBhcmEgZWwgY2x1Yjwvc3Bhbj48Yj4ke21vbmV5KHN0YXRl",
-                "LmxvYW5PZmZlci53YWdlKnN0YXRlLmxvYW5PZmZlci5zaGFyZS8xMDApfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJmb3JtLXJvdyI+PHNwYW4+U2l0dWFjacOz",
-                "biBpbnZlcm5hbDwvc3Bhbj48Yj4ke3N0YXRlLmxvYW5FeGl0VHJpZWQ/J0ludGVudG8gZGUgc2FsaWRhIGZhbGxpZG8nOidTaW4gbW92aW1pZW50b3MnfTwv",
-                "Yj48L2Rpdj5gOmA8ZGl2IGNsYXNzPSJtYXJrZXQtY2FyZCI+PGRpdj48aDM+SXZhciBTb2xlciDCtyBEQyDCtyAyMyBhw7FvczwvaDM+PHA+RGVwb3J0aXZv",
-                "IExpbmRlIMK3IFRlcmNlciBkZWxhbnRlcm8gwrcgSnVlZ28gYcOpcmVvIDg4IMK3IFZlbG9jaWRhZCA0MzwvcD48c3BhbiBjbGFzcz0icGlsbCB3YXJuIj5P",
-                "RkVSVEEgREUgw5pMVElNQSBIT1JBPC9zcGFuPjwvZGl2PjxkaXYgY2xhc3M9InJhdGluZyI+Njc8L2Rpdj48L2Rpdj48YnV0dG9uIGNsYXNzPSJidG4iIG9u",
-                "Y2xpY2s9Im9wZW5Mb2FuT2ZmZXIoKSI+TmVnb2NpYXIgbGEgY2VzacOzbjwvYnV0dG9uPmA7CiAkKCdtYXJrZXROZXdzJykuaW5uZXJIVE1MPXN0YXRlLm5l",
-                "d3Muc2xpY2UoMCw0KS5tYXAobj0+YDxkaXYgY2xhc3M9ImZlZWQtaXRlbSI+PGRpdiBjbGFzcz0iZmVlZC1pY29uIj4ke24uaWNvbn08L2Rpdj48cD4ke24u",
-                "dGV4dH08L3A+PC9kaXY+YCkuam9pbignJyl8fCc8cCBjbGFzcz0ibXV0ZWQiPkVsIGRpcmVjdG9yIGRlcG9ydGl2byBlc3BlcmEgdW5hIGRlY2lzacOzbi48",
-                "L3A+JzskKCdmaW5hbmNpYWxSdWxlcycpLmlubmVySFRNTD1gPGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPlByZXN1cHVlc3RvIGRpc3BvbmlibGU8L3Nw",
-                "YW4+PGI+JHttb25leShzdGF0ZS5idWRnZXQpfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJmb3JtLXJvdyI+PHNwYW4+TWFzYSBzYWxhcmlhbDwvc3Bhbj48Yj4k",
-                "e21vbmV5KHN0YXRlLndhZ2VzKX0gLyAke21vbmV5KHN0YXRlLndhZ2VDYXApfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJiYXIiPjxpIHN0eWxlPSJ3aWR0aDok",
-                "e2NsYW1wKHN0YXRlLndhZ2VzL3N0YXRlLndhZ2VDYXAqMTAwLDAsMTAwKX0lIj48L2k+PC9kaXY+PGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPk1hcmdl",
-                "biBzZW1hbmFsPC9zcGFuPjxiPiR7bW9uZXkoTWF0aC5tYXgoMCxzdGF0ZS53YWdlQ2FwLXN0YXRlLndhZ2VzKSl9PC9iPjwvZGl2PjxwIGNsYXNzPSJtdXRl",
-                "ZCIgc3R5bGU9ImZvbnQtc2l6ZToxMXB4Ij5FbCBwcmVzdXB1ZXN0byB5IGVsIGzDrW1pdGUgc2FsYXJpYWwgc29uIGluZGVwZW5kaWVudGVzOiB1bmEgb3Bl",
-                "cmFjacOzbiBwdWVkZSBzZXIgYXNlcXVpYmxlIGVuIHVuIGFzcGVjdG8geSBibG9xdWVhZGEgcG9yIGVsIG90cm8uPC9wPmA7fQpmdW5jdGlvbiByZW5kZXJU",
-                "YWJsZSgpe2lmKCEkKCdsZWFndWVUYWJsZScpKXJldHVybjtsZXQgcm93cz1zb3J0ZWRUYWJsZSgpOyQoJ2xlYWd1ZVRhYmxlJykuaW5uZXJIVE1MPWA8dGhl",
-                "YWQ+PHRyPjx0aD4jPC90aD48dGg+Q0xVQjwvdGg+PHRoIGNsYXNzPSJudW0iPlBKPC90aD48dGggY2xhc3M9Im51bSI+RzwvdGg+PHRoIGNsYXNzPSJudW0i",
-                "PkU8L3RoPjx0aCBjbGFzcz0ibnVtIj5QPC90aD48dGggY2xhc3M9Im51bSI+R0Y8L3RoPjx0aCBjbGFzcz0ibnVtIj5HQzwvdGg+PHRoIGNsYXNzPSJudW0i",
-                "PlBUUzwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT4ke3Jvd3MubWFwKChjLGkpPT5gPHRyIGNsYXNzPSIke2MuaWQ9PT0wPyd5b3UnOicnfSI+PHRkIGNsYXNz",
-                "PSJyYW5rIj4ke2krMX08L3RkPjx0ZCBjbGFzcz0iY2x1Ym5hbWUiPiR7Yy5uYW1lfTwvdGQ+PHRkIGNsYXNzPSJudW0iPiR7Yy5wbGF5ZWR9PC90ZD48dGQg",
-                "Y2xhc3M9Im51bSI+JHtjLnd9PC90ZD48dGQgY2xhc3M9Im51bSI+JHtjLmR9PC90ZD48dGQgY2xhc3M9Im51bSI+JHtjLmx9PC90ZD48dGQgY2xhc3M9Im51",
-                "bSI+JHtjLmdmfTwvdGQ+PHRkIGNsYXNzPSJudW0iPiR7Yy5nYX08L3RkPjx0ZCBjbGFzcz0ibnVtIj48Yj4ke2MucHRzfTwvYj48L3RkPjwvdHI+YCkuam9p",
-                "bignJyl9PC90Ym9keT5gOwogJCgnY2FsZW5kYXInKS5pbm5lckhUTUw9c3RhdGUuaGlzdG9yeS5zbGljZSgwLDgpLm1hcChoPT5gPGRpdiBjbGFzcz0iZm9y",
-                "bS1yb3ciPjxzcGFuPiR7aC5jb21wPT09J2N1cCc/J0NvcGEgQm9yZWFsJzonSm9ybmFkYSAnK2gucm91bmR9IMK3ICR7aC5vcHBvbmVudH08L3NwYW4+PGI+",
-                "JHtoLnNjb3JlfSA8c3BhbiBjbGFzcz0icGlsbCAke2gucmVzdWx0PT09J3ZpY3RvcmlhJz8nZ3JlZW4nOmgucmVzdWx0PT09J2RlcnJvdGEnPydyZWQnOicn",
-                "fSI+JHtoLnJlc3VsdH08L3NwYW4+PC9iPjwvZGl2PmApLmpvaW4oJycpfHwnPHAgY2xhc3M9Im11dGVkIiBzdHlsZT0iZm9udC1zaXplOjEycHgiPkHDum4g",
-                "bm8gc2UgaGEgZGlzcHV0YWRvIG5pbmfDum4gZW5jdWVudHJvLjwvcD4nOwp9CmZ1bmN0aW9uIHJlbmRlclN0YXRzKCl7aWYoISQoJ3NlYXNvblN0YXRzJykp",
-                "cmV0dXJuO2xldCBwPWN1cnJlbnRQbGF5ZXIoKTskKCdzZWFzb25TdGF0cycpLmlubmVySFRNTD1gPGRpdiBjbGFzcz0ic21hbGwtZ3JpZCI+PGRpdiBjbGFz",
-                "cz0ic21hbGwtc3RhdCI+PHNtYWxsPkdPTEVTPC9zbWFsbD48Yj4ke3AuZ29hbHN9PC9iPjwvZGl2PjxkaXYgY2xhc3M9InNtYWxsLXN0YXQiPjxzbWFsbD5E",
-                "RSBDQUJFWkE8L3NtYWxsPjxiPiR7cC5oZWFkZXJzfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJzbWFsbC1zdGF0Ij48c21hbGw+QUNST0LDgVRJQ09TPC9zbWFs",
-                "bD48Yj4ke3AuYWNyb2JhdGljfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJzbWFsbC1zdGF0Ij48c21hbGw+RU4gREVTQ1VFTlRPPC9zbWFsbD48Yj4ke3AubGF0",
-                "ZX08L2I+PC9kaXY+PGRpdiBjbGFzcz0ic21hbGwtc3RhdCI+PHNtYWxsPkVOIExJR0E8L3NtYWxsPjxiPiR7cC5sZWFndWVHb2Fsc308L2I+PC9kaXY+PGRp",
-                "diBjbGFzcz0ic21hbGwtc3RhdCI+PHNtYWxsPkVOIENPUEE8L3NtYWxsPjxiPiR7cC5jdXBHb2Fsc308L2I+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0iZm9y",
-                "bS1yb3ciPjxzcGFuPk1pbnV0b3MgZGlzcHV0YWRvczwvc3Bhbj48Yj4ke3AubWludXRlc308L2I+PC9kaXY+PGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFu",
-                "Pk1lZGlhIGRlIG1vcmFsPC9zcGFuPjxiPiR7cC5tb3JhbGV9LzEwMDwvYj48L2Rpdj5gOyQoJ3Jlc3VsdHNIaXN0b3J5JykuaW5uZXJIVE1MPXN0YXRlLmhp",
-                "c3Rvcnkuc2xpY2UoMCw4KS5tYXAoaD0+YDxkaXYgY2xhc3M9ImZlZWQtaXRlbSI+PGRpdiBjbGFzcz0iZmVlZC1pY29uIj4ke2gucmVzdWx0PT09J3ZpY3Rv",
-                "cmlhJz8n4payJzpoLnJlc3VsdD09PSdkZXJyb3RhJz8n4pa8Jzon77ydJ308L2Rpdj48cD48c21hbGw+JHtoLmNvbXA9PT0nY3VwJz8nQ09QQSBCT1JFQUwn",
-                "OidKT1JOQURBICcraC5yb3VuZH08L3NtYWxsPiR7aC5vcHBvbmVudH0gwrcgJHtoLnNjb3JlfTwvcD48L2Rpdj5gKS5qb2luKCcnKXx8JzxwIGNsYXNzPSJt",
-                "dXRlZCI+U2luIHJlc3VsdGFkb3MgdG9kYXbDrWEuPC9wPic7fQpmdW5jdGlvbiByZW5kZXJQcmVzcygpe2lmKCEkKCdwcmVzc0ZlZWQnKSlyZXR1cm47bGV0",
-                "IG1vb2Q9c3RhdGUuZmFuTW9vZD43NT8nw41ET0xPJzpzdGF0ZS5mYW5Nb29kPjU1PydSRVNQRVRPJzpzdGF0ZS5mYW5Nb29kPjM1PydFWFBFQ1RBQ0nDk04n",
-                "OidFU0NFUFRJQ0lTTU8nOyQoJ21vb2RQaWxsJykudGV4dENvbnRlbnQ9bW9vZDskKCdyZXB1dGF0aW9uTWV0cmljcycpLmlubmVySFRNTD1gPGRpdiBjbGFz",
-                "cz0ibWV0cmljIj48c21hbGw+QUZJQ0nDk048L3NtYWxsPjxzdHJvbmc+JHtzdGF0ZS5mYW5Nb29kfTwvc3Ryb25nPjxlbT4vIDEwMDwvZW0+PC9kaXY+PGRp",
-                "diBjbGFzcz0ibWV0cmljIj48c21hbGw+UFJFTlNBPC9zbWFsbD48c3Ryb25nPiR7c3RhdGUubWVkaWFSZXB9PC9zdHJvbmc+PGVtPi8gMTAwPC9lbT48L2Rp",
-                "dj48ZGl2IGNsYXNzPSJtZXRyaWMiPjxzbWFsbD5NT1JBTCBJVkFSPC9zbWFsbD48c3Ryb25nPiR7Y3VycmVudFBsYXllcigpLm1vcmFsZX08L3N0cm9uZz48",
-                "ZW0+LyAxMDA8L2VtPjwvZGl2PjxkaXYgY2xhc3M9Im1ldHJpYyI+PHNtYWxsPkRJUkVDVElWQTwvc21hbGw+PHN0cm9uZz4ke3N0YXRlLmJvYXJkVHJ1c3R9",
-                "PC9zdHJvbmc+PGVtPi8gMTAwPC9lbT48L2Rpdj5gOyQoJ3ByZXNzRmVlZCcpLmlubmVySFRNTD1zdGF0ZS5wcmVzcy5tYXAobj0+YDxkaXYgY2xhc3M9ImZl",
-                "ZWQtaXRlbSI+PGRpdiBjbGFzcz0iZmVlZC1pY29uIj4ke24uaWNvbn08L2Rpdj48cD48c21hbGw+Sk9STkFEQSAke24uZGF5KzF9IMK3IFBSRU5TQTwvc21h",
-                "bGw+JHtuLnRleHR9PC9wPjwvZGl2PmApLmpvaW4oJycpfHwnPHAgY2xhc3M9Im11dGVkIj5MYSBwcmVuc2EgdG9kYXbDrWEgbm8gdGllbmUgdW5hIG9waW5p",
-                "w7NuIGZvcm1hZGEuPC9wPic7JCgnZmFuTW9vZCcpLmlubmVySFRNTD1gPGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPlJlYWNjacOzbiBkZSBsYSBncmFk",
-                "YTwvc3Bhbj48Yj4ke21vb2R9PC9iPjwvZGl2PjxkaXYgY2xhc3M9ImJhciI+PGkgc3R5bGU9IndpZHRoOiR7c3RhdGUuZmFuTW9vZH0lIj48L2k+PC9kaXY+",
-                "PHAgY2xhc3M9Im11dGVkIiBzdHlsZT0iZm9udC1zaXplOjExcHgiPkxhIGFmaWNpw7NuIHJlc3BvbmRlIGEgbG9zIHJlc3VsdGFkb3MsIGxvcyBnb2xlcyBp",
-                "bXBvcnRhbnRlcyB5IGxhIGFjdGl0dWQgZGVsIGVxdWlwby4gTGFzIGJ1ZW5hcyBhY3R1YWNpb25lcyBwdWVkZW4gY2FtYmlhciB1bmEgcmVjZXBjacOzbiBo",
-                "b3N0aWwgZW4gcmVjb25vY2ltaWVudG8uPC9wPmA7JCgnc29jaWFsRmVlZCcpLmlubmVySFRNTD1zdGF0ZS5zb2NpYWwubWFwKG49PmA8ZGl2IGNsYXNzPSJm",
-                "ZWVkLWl0ZW0iPjxkaXYgY2xhc3M9ImZlZWQtaWNvbiI+4peJPC9kaXY+PHA+PHNtYWxsPlJFREVTIMK3IEpPUk5BREEgJHtuLmRheSsxfTwvc21hbGw+JHtu",
-                "LnRleHR9PC9wPjwvZGl2PmApLmpvaW4oJycpfHwnPHAgY2xhc3M9Im11dGVkIj5ObyBoYXkgcHVibGljYWNpb25lcy48L3A+Jzt9CmZ1bmN0aW9uIGZpbmlz",
-                "aFNlYXNvbigpewogc3RhdGUuZW5kZWQ9dHJ1ZTtzdGF0ZS5jdXJyZW50TWF0Y2g9bnVsbDtzdGF0ZS5waGFzZT0nZW5kZWQnOwogbGV0IHJhbms9c29ydGVk",
-                "VGFibGUoKS5maW5kSW5kZXgoYz0+Yy5pZD09PTApKzE7CiBsZXQgcD1jdXJyZW50UGxheWVyKCk7CiBpZighc3RhdGUuc2Vhc29uU3VtbWFyeVJlY29yZGVk",
-                "KXsKICBzdGF0ZS5jYXJlZXJIaXN0b3J5PXN0YXRlLmNhcmVlckhpc3Rvcnl8fFtdOwogIHN0YXRlLmNhcmVlckhpc3RvcnkudW5zaGlmdCh7c2Vhc29uOnN0",
-                "YXRlLnNlYXNvbnx8MSxyYW5rLGdvYWxzOnAuZ29hbHN8fDAsaGVhZGVyczpwLmhlYWRlcnN8fDAsbGF0ZTpwLmxhdGV8fDAscG9pbnRzOnN0YXRlLmNsdWJz",
-                "WzBdLnB0c3x8MH0pOwogIHN0YXRlLnNlYXNvblN1bW1hcnlSZWNvcmRlZD10cnVlOwogfQogbGV0IHRpdGxlPXJhbms9PT0xPyfCoVB1ZXJ0byBOb3J0ZSwg",
-                "Y2FtcGXDs24hJzpyYW5rPD0zPyfCoVB1ZXJ0byBOb3J0ZSBhbGNhbnphIEV1cm9wYSEnOnJhbms8PTY/J1RlbXBvcmFkYSBub3RhYmxlJzonVW5hIHRlbXBv",
-                "cmFkYSBwYXJhIGFwcmVuZGVyJzsKICQoJ2VuZFBvc2l0aW9uJykudGV4dENvbnRlbnQ9JyMnK3Jhbms7CiAkKCdlbmRUaXRsZScpLnRleHRDb250ZW50PXRp",
-                "dGxlOwogJCgnZW5kVGV4dCcpLnRleHRDb250ZW50PWBUZW1wb3JhZGEgJHtzdGF0ZS5zZWFzb258fDF9OiBQdWVydG8gTm9ydGUgdGVybWluYSAke3Jhbms9",
-                "PT0xPydjYW1wZcOzbic6YGVuIGVsIHB1ZXN0byAke3Jhbmt9YH0gZGUgbGEgTGlnYSBkZSBsb3MgQ2Fib3MuIEl2YXIgc3VtYSAke3AuZ29hbHN9IGdvbGVz",
-                "LCAke3AuaGVhZGVyc30gZGUgY2FiZXphIHkgJHtwLmxhdGV9IHRhbnRvcyBkZWNpc2l2b3MuIExhIGhpc3RvcmlhIGRlICR7c3RhdGUuc3RvcnlBcmM/LnRp",
-                "dGxlfHwnZXN0YSB0ZW1wb3JhZGEnfSBzZSBjaWVycmEgYXF1w60sIHBlcm8gbGEgY2FycmVyYSBubyB0ZXJtaW5hLmA7CiAkKCdlbmRTdGF0cycpLmlubmVy",
-                "SFRNTD1gPGRpdiBjbGFzcz0ic21hbGwtc3RhdCI+PHNtYWxsPkdPTEVTIERFIENBUlJFUkE8L3NtYWxsPjxiPiR7cC5nb2Fsc308L2I+PC9kaXY+PGRpdiBj",
-                "bGFzcz0ic21hbGwtc3RhdCI+PHNtYWxsPkpVRUdPIEHDiVJFTzwvc21hbGw+PGI+JHtwLmhlYWRlcnN9PC9iPjwvZGl2PjxkaXYgY2xhc3M9InNtYWxsLXN0",
-                "YXQiPjxzbWFsbD5UQU5UT1MgRU4gREVTQ1VFTlRPPC9zbWFsbD48Yj4ke3AubGF0ZX08L2I+PC9kaXY+YDsKIHNhdmUoKTtzaG93UGFnZSgnZW5kJyk7Cn0K",
-                "ZnVuY3Rpb24gbmV3U2Vhc29uKCl7CiBpZighc3RhdGUuZW5kZWQpcmV0dXJuOwogY29uc3QgcHJldmlvdXM9c3RhdGU7CiBjb25zdCBuZXh0PWJsYW5rU3Rh",
-                "dGUoKTsKIG5leHQuc2Vhc29uPShwcmV2aW91cy5zZWFzb258fDEpKzE7CiBuZXh0LnNxdWFkPXByZXZpb3VzLnNxdWFkfHxtYWtlU3F1YWQoKTsKIG5leHQu",
-                "c3F1YWQuZm9yRWFjaChwPT57cC5maXQ9Y2xhbXAoKHAuZml0fHw3MCkrcmFuZCg4LDE4KSwzNSwxMDApO3AuaW5qdXJ5PU1hdGgubWF4KDAsKHAuaW5qdXJ5",
-                "fHwwKS0xKTtwLmFnZT0ocC5hZ2V8fDIyKSsxO30pOwogY29uc3QgaXZhcj1uZXh0LnNxdWFkLmZpbmQocD0+cC5pZD09PSdpdmFuJyk7CiBpZihpdmFyKXtp",
-                "dmFyLnN0YXJ0ZXI9dHJ1ZTtpdmFyLnJvbGU9J0RlbGFudGVybyByZWZlcmVudGUnO2l2YXIubW9yYWxlPWNsYW1wKChpdmFyLm1vcmFsZXx8NjApK3JhbmQo",
-                "LTMsNiksMjUsMTAwKTt9CiBuZXh0LmNsdWJzPWNsdWJOYW1lcy5tYXAoKG5hbWUsaSk9Pih7aWQ6aSxuYW1lLHNob3J0OmNsdWJTaG9ydFtpXSxzdHJlbmd0",
-                "aDpiYXNlU3RyZW5ndGhbaV0rcmFuZCgtNSw1KSsoaT09PTA/cmFuZCgtMiwzKTowKSxwdHM6MCx3OjAsZDowLGw6MCxnZjowLGdhOjAscGxheWVkOjB9KSk7",
-                "CiBuZXh0LmNsdWI9bmV4dC5jbHVic1swXTsKIG5leHQuZml4dHVyZXM9Z2VuZXJhdGVGaXh0dXJlcyhuZXh0LmNsdWJzKTsKIG5leHQuY29hY2g9cGljayhT",
-                "VE9SWV9NQU5BR0VSUyk7CiBuZXh0LmNvYWNoLmNvbmZpZGVuY2U9cmFuZCg0Miw3Mik7bmV4dC5jb2FjaC5jaGFuZ2VkPWZhbHNlOwogbmV4dC5zdGFydGVk",
-                "PXRydWU7bmV4dC5sb2FuU2lnbmVkPXRydWU7bmV4dC5waGFzZT0nc2Vhc29uJztuZXh0LndpbmRvd09wZW49dHJ1ZTsKIG5leHQuYnVkZ2V0PXJhbmQoOTAw",
-                "MDAsMzAwMDAwKTtuZXh0LndhZ2VDYXA9cmFuZCgyMDUwMDAsMzEwMDAwKTtuZXh0LndhZ2VzPU1hdGgubWluKG5leHQud2FnZUNhcC01MDAwLHJhbmQoMTYw",
-                "MDAwLDI0NTAwMCkpOwogbmV4dC5sb2FuT2ZmZXI9e2ZlZTowLHNoYXJlOjAsd2FnZTowfTsKIG5leHQucGxheWVyTW9yYWxlPWl2YXI/Lm1vcmFsZXx8NjA7",
-                "bmV4dC5mYW5Nb29kPXJhbmQoMzAsNzUpO25leHQubWVkaWFSZXA9cmFuZCgyNSw2NSk7bmV4dC5ib2FyZFRydXN0PXJhbmQoNDAsNzgpOwogbmV4dC5jYXJl",
-                "ZXJIaXN0b3J5PXByZXZpb3VzLmNhcmVlckhpc3Rvcnl8fFtdOwogbmV4dC5oaXN0b3J5PShwcmV2aW91cy5oaXN0b3J5fHxbXSkuc2xpY2UoMCwxMik7CiBu",
-                "ZXh0LnN0YXRzPXByZXZpb3VzLnN0YXRzfHxuZXh0LnN0YXRzOwogbmV4dC5zdG9yeUFyYz1jcmVhdGVTZWFzb25TdG9yeShuZXh0LnNlYXNvbik7bmV4dC5z",
-                "dG9yeUJlYXRzPXt9O25leHQuc3RvcnlSYW5kb21UaGlzU2Vhc29uPTA7CiBuZXh0Lm5ld3M9W107bmV4dC5wcmVzcz1bXTtuZXh0LnNvY2lhbD1bXTsKIG5l",
-                "eHQuY3VwPXtzdGFnZTowLHBsYXllZDowLHdpbnM6MCxlbGltaW5hdGVkOmZhbHNlLGNoYW1waW9uOmZhbHNlfTsKIG5leHQucGVuZGluZ0N1cD1mYWxzZTtu",
-                "ZXh0LnJvdW5kPTA7bmV4dC5jdXJyZW50TWF0Y2g9bnVsbDtuZXh0LmVuZGVkPWZhbHNlO25leHQuc2Vhc29uU3VtbWFyeVJlY29yZGVkPWZhbHNlOwogbmV4",
-                "dC5sb2FuRXhpdFRyaWVkPWZhbHNlO25leHQudHJhaW5lZFJvdW5kPTA7bmV4dC5sYXN0UmVzdWx0PW51bGw7CiBzdGF0ZT1uZXh0OwogYWRkTmV3cygn4pqR",
-                "JyxgQ29taWVuemEgbGEgdGVtcG9yYWRhICR7c3RhdGUuc2Vhc29ufS4gJHtzdGF0ZS5zdG9yeUFyYy5vcGVuaW5nfWAsJ2V2ZW50Jyk7CiBhZGRTb2NpYWwo",
-                "YE51ZXZhIHRlbXBvcmFkYSwgbnVldmEgaGlzdG9yaWE6ICR7c3RhdGUuc3RvcnlBcmMudGl0bGV9LiDCv0hhc3RhIGTDs25kZSBsbGVnYXLDoSBQdWVydG8g",
-                "Tm9ydGU/YCk7CiBzYXZlKCk7c2hvd1BhZ2UoJ2Rhc2hib2FyZCcpO3RvYXN0KGBUZW1wb3JhZGEgJHtzdGF0ZS5zZWFzb259OiBlbXBpZXphIHVuIG51ZXZv",
-                "IGNhcMOtdHVsby5gKTsKfQpmdW5jdGlvbiBpbml0KCl7bG9hZCgpO2lmKCFzdGF0ZS5maXh0dXJlc3x8IXN0YXRlLmZpeHR1cmVzLmxlbmd0aClzdGF0ZS5m",
-                "aXh0dXJlcz1nZW5lcmF0ZUZpeHR1cmVzKHN0YXRlLmNsdWJzKTtpZihzdGF0ZS5lbmRlZCl7c2hvd1BhZ2UoJ2VuZCcpO2ZpbmlzaFNlYXNvbigpO31lbHNl",
-                "e2lmKHN0YXRlLmN1cnJlbnRNYXRjaCYmIXN0YXRlLmN1cnJlbnRNYXRjaC5maW5pc2hlZCl7c2hvd1BhZ2UoJ21hdGNoJyk7cmVuZGVyTWF0Y2goKTt9ZWxz",
-                "ZXtzaG93UGFnZSgnZGFzaGJvYXJkJyk7fX1pZighc3RhdGUuc3RhcnRlZCYmIXN0YXRlLmxvYW5TaWduZWQpe3NldFRpbWVvdXQoKCk9Pm9wZW5Mb2FuT2Zm",
-                "ZXIoKSwzNTApO31yZW5kZXJBbGwoKTt9CmluaXQoKTsKPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPgo=",
+                "dGF0ZS5jbHVic10uc29ydCgoYSxiKT0+KE51bWJlcihiLnBsYXllZHx8MCktTnVtYmVyKGEucGxheWVkfHwwKSl8fChiLnB0cy1hLnB0cyl8fCgoYi5nZi1i",
+                "LmdhKS0oYS5nZi1hLmdhKSl8fChiLmdmLWEuZ2YpfHxTdHJpbmcoYS5uYW1lfHwnJykubG9jYWxlQ29tcGFyZShTdHJpbmcoYi5uYW1lfHwnJyksJ2VzJykp",
+                "O30KZnVuY3Rpb24gcmVuZGVyQWxsKCl7aWYoIXN0YXRlKXJldHVybjskKCd0b3BSb3VuZCcpLnRleHRDb250ZW50PSdKT1JOQURBICcrTWF0aC5taW4oc3Rh",
+                "dGUucm91bmQrMSwxOCk7bGV0IHllYXI9MjAyNisoc3RhdGUuc2Vhc29ufHwxKS0xO2xldCB5ZWFyTGFiZWw9JCgnc2Vhc29uWWVhckxhYmVsJyk7aWYoeWVh",
+                "ckxhYmVsKXllYXJMYWJlbC50ZXh0Q29udGVudD1gJHt5ZWFyfSAvICR7eWVhcisxfWA7aWYoIXN0YXRlLmxvYW5TaWduZWQmJiFzdGF0ZS5zdGFydGVkKXsk",
+                "KCdoZXJvVGl0bGUnKS50ZXh0Q29udGVudD0nVW5hIG9wb3J0dW5pZGFkIHF1ZSBuYWRpZSBlc3BlcmFiYS4nOyQoJ2hlcm9UZXh0JykudGV4dENvbnRlbnQ9",
+                "J0VsIG1lcmNhZG8gc2UgY2llcnJhIGVzdGEgbm9jaGUuIFB1ZXJ0byBOb3J0ZSBuZWNlc2l0YSB1biBkZWxhbnRlcm8gYmFyYXRvIHkgdMO6IHRpZW5lcyBh",
+                "bGdvIHF1ZSBkZW1vc3RyYXIuJzskKCdoZXJvQWN0aW9uJykudGV4dENvbnRlbnQ9J1JldmlzYXIgbGEgb2ZlcnRhJzt9ZWxzZSBpZihzdGF0ZS5lbmRlZCl7",
+                "JCgnaGVyb1RpdGxlJykudGV4dENvbnRlbnQ9J0xhIHRlbXBvcmFkYSB5YSB0aWVuZSBkdWXDsW8uJzskKCdoZXJvVGV4dCcpLnRleHRDb250ZW50PSdMYSBj",
+                "bGFzaWZpY2FjacOzbiBmaW5hbCBlc3TDoSBkZWNpZGlkYS4gUmV2aXNhIGxhcyBlc3RhZMOtc3RpY2FzIGRlIHR1IGNlc2nDs24uJzskKCdoZXJvQWN0aW9u",
+                "JykudGV4dENvbnRlbnQ9J1ZlciByZXN1bWVuJzt9ZWxzZXtsZXQgYXJjPXN0YXRlLnN0b3J5QXJjfHxjcmVhdGVTZWFzb25TdG9yeShzdGF0ZS5zZWFzb258",
+                "fDEpOyQoJ2hlcm9FeWVicm93JykudGV4dENvbnRlbnQ9YFRFTVBPUkFEQSAke3N0YXRlLnNlYXNvbn0gwrcgJHthcmMudGl0bGUudG9VcHBlckNhc2UoKX1g",
+                "OyQoJ2hlcm9UaXRsZScpLnRleHRDb250ZW50PWFyYy5oZWFkbGluZTskKCdoZXJvVGV4dCcpLnRleHRDb250ZW50PXN0YXRlLnJvdW5kPDU/YXJjLm9wZW5p",
+                "bmc6c3RhdGUucm91bmQ8MTI/YXJjLnByZXNzdXJlOmFyYy5maW5hbGU7JCgnaGVyb0FjdGlvbicpLnRleHRDb250ZW50PSdQcmVwYXJhciBlbCBwcsOzeGlt",
+                "byBwYXJ0aWRvJzt9CiAkKCdoZXJvQWN0aW9uJykub25jbGljaz1zdGFydE9yQ29udGludWU7CiBsZXQgcG9zPXNvcnRlZFRhYmxlKCkuZmluZEluZGV4KGM9",
+                "PmMuaWQ9PT0wKSsxO2xldCBoYXNQbGF5ZWQ9TnVtYmVyKHN0YXRlLmNsdWJzWzBdPy5wbGF5ZWR8fDApPjA7bGV0IHA9Y3VycmVudFBsYXllcigpOyQoJ21l",
+                "dHJpY3MnKS5pbm5lckhUTUw9YDxkaXYgY2xhc3M9Im1ldHJpYyI+PHNtYWxsPlBPU0lDScOTTjwvc21hbGw+PHN0cm9uZz4ke2hhc1BsYXllZD8nIycrcG9z",
+                "OifigJQnfTwvc3Ryb25nPjxlbT4ke2hhc1BsYXllZD8nZGUgMTAgZXF1aXBvcyc6J1BlbmRpZW50ZSBkZSBKb3JuYWRhIDEnfTwvZW0+PC9kaXY+PGRpdiBj",
+                "bGFzcz0ibWV0cmljIj48c21hbGw+UFVOVE9TPC9zbWFsbD48c3Ryb25nPiR7c3RhdGUuY2x1YnNbMF0ucHRzfTwvc3Ryb25nPjxlbT4ke3N0YXRlLmNsdWJz",
+                "WzBdLnBsYXllZH0gcGFydGlkb3M8L2VtPjwvZGl2PjxkaXYgY2xhc3M9Im1ldHJpYyI+PHNtYWxsPkdPTEVTIERFIElWQVI8L3NtYWxsPjxzdHJvbmc+JHtw",
+                "LmdvYWxzfTwvc3Ryb25nPjxlbT4ke3AuaGVhZGVyc30gZGUgY2FiZXphPC9lbT48L2Rpdj48ZGl2IGNsYXNzPSJtZXRyaWMiPjxzbWFsbD5NT1JBTDwvc21h",
+                "bGw+PHN0cm9uZz4ke3N0YXRlLmZhbk1vb2R9JTwvc3Ryb25nPjxlbT5hbWJpZW50ZSBlbiBsYSBncmFkYTwvZW0+PC9kaXY+YDsKIGxldCBldj1uZXh0RXZl",
+                "bnQoKTtpZihldil7bGV0IG9wcD1ldi50eXBlPT09J2N1cCc/c3RhdGUuY2x1YnMuZmlsdGVyKGM9PmMuaWQhPT0wKS5zb3J0KChhLGIpPT5iLnB0cy1hLnB0",
+                "cylbTWF0aC5taW4oc3RhdGUuY3VwLnN0YWdlPT09MD82OnN0YXRlLmN1cC5zdGFnZT09PTE/MjowLDgpXTpvcHBvbmVudE9mKGV2LmZpeHR1cmUpOyQoJ2Zp",
+                "eHR1cmVUeXBlJykudGV4dENvbnRlbnQ9ZXYubGFiZWwudG9VcHBlckNhc2UoKTskKCduZXh0Rml4dHVyZScpLmlubmVySFRNTD1gPGRpdiBjbGFzcz0iY2x1",
+                "YiI+PGRpdiBjbGFzcz0iY3Jlc3QgJHtldi50eXBlPT09J2xlYWd1ZScmJmV2LmZpeHR1cmUuaG9tZT09PTA/J2hvbWUnOicnfSI+JHtjbHViU2hvcnRbMF19",
+                "PC9kaXY+PHNwYW4+UHVlcnRvIE5vcnRlIEZDPC9zcGFuPjwvZGl2PjxkaXYgY2xhc3M9InZlcnN1cyI+PGI+VlM8L2I+PHNwYW4+JHtldi50eXBlPT09J2N1",
+                "cCc/J0VMSU1JTkFUT1JJQSc6JzkwIE1JTid9PC9zcGFuPjwvZGl2PjxkaXYgY2xhc3M9ImNsdWIiPjxzcGFuPiR7b3BwLm5hbWV9PC9zcGFuPjxkaXYgY2xh",
+                "c3M9ImNyZXN0Ij4ke29wcC5zaG9ydH08L2Rpdj48L2Rpdj5gOyQoJ3BsYXlNYXRjaEJ0bicpLmRpc2FibGVkPSFzdGF0ZS5zdGFydGVkOyQoJ3BsYXlNYXRj",
+                "aEJ0bicpLnRleHRDb250ZW50PXN0YXRlLnN0YXJ0ZWQ/J0p1Z2FyIHBhcnRpZG8nOidDaWVycmEgbGEgY2VzacOzbiBwYXJhIGVtcGV6YXInO31lbHNleyQo",
+                "J25leHRGaXh0dXJlJykudGV4dENvbnRlbnQ9J1RlbXBvcmFkYSBmaW5hbGl6YWRhJzskKCdwbGF5TWF0Y2hCdG4nKS5kaXNhYmxlZD10cnVlO30KICQoJ2Jv",
+                "YXJkR29hbCcpLnRleHRDb250ZW50PSFoYXNQbGF5ZWQ/J0V2YWx1YWNpw7NuIHRyYXMgZWwgcHJpbWVyIHBhcnRpZG8nOihwb3M8PTM/J0NsYXNpZmljYWNp",
+                "w7NuIGNvbnRpbmVudGFsJzonQWNhYmFyIGVudHJlIGxvcyA2IHByaW1lcm9zJyk7JCgnY29hY2hDb25maWRlbmNlJykudGV4dENvbnRlbnQ9KHN0YXRlLmNv",
+                "YWNoLmNvbmZpZGVuY2U8MzU/J0JhamEnOnN0YXRlLmNvYWNoLmNvbmZpZGVuY2U8NjU/J01lZGlhJzonQWx0YScpKycgwrcgJytzdGF0ZS5jb2FjaC5jb25m",
+                "aWRlbmNlKycgLyAxMDAnOwogJCgncGxheWVyQmFycycpLmlubmVySFRNTD1bWydKdWVnbyBhw6lyZW8nLHAuaGVhZGluZ10sWydTYWx0bycscC5qdW1wXSxb",
+                "J0RlZmluaWNpw7NuJyxwLmZpbmlzaF0sWydWZWxvY2lkYWQnLHAucGFjZV1dLm1hcCgoW24sdl0pPT5gPGRpdiBjbGFzcz0ic3RhdC1saW5lIj48c3Bhbj4k",
+                "e259PC9zcGFuPjxiPiR7dn08L2I+PC9kaXY+PGRpdiBjbGFzcz0iYmFyIj48aSBzdHlsZT0id2lkdGg6JHt2fSUiPjwvaT48L2Rpdj5gKS5qb2luKCcnKTsk",
+                "KCdwbGF5ZXJTdGF0cycpLmlubmVySFRNTD1gPGRpdiBjbGFzcz0ic21hbGwtc3RhdCI+PHNtYWxsPkdPTEVTPC9zbWFsbD48Yj4ke3AuZ29hbHN9PC9iPjwv",
+                "ZGl2PjxkaXYgY2xhc3M9InNtYWxsLXN0YXQiPjxzbWFsbD5NSU5VVE9TPC9zbWFsbD48Yj4ke3AubWludXRlc308L2I+PC9kaXY+PGRpdiBjbGFzcz0ic21h",
+                "bGwtc3RhdCI+PHNtYWxsPk1PUkFMPC9zbWFsbD48Yj4ke3AubW9yYWxlfSU8L2I+PC9kaXY+YDsKICQoJ3JvbGVUYWcnKS50ZXh0Q29udGVudD1wLnN0YXJ0",
+                "ZXI/J0RFTEFOVEVSTyBUSVRVTEFSJzonVEVSQ0VSIERFTEFOVEVSTyc7JCgnbmV3c0ZlZWQnKS5pbm5lckhUTUw9c3RhdGUubmV3cy5zbGljZSgwLDUpLm1h",
+                "cChuPT5gPGRpdiBjbGFzcz0iZmVlZC1pdGVtIj48ZGl2IGNsYXNzPSJmZWVkLWljb24iPiR7bi5pY29ufTwvZGl2PjxwPjxzbWFsbD5KT1JOQURBICR7bi5k",
+                "YXkrMX08L3NtYWxsPiR7bi50ZXh0fTwvcD48L2Rpdj5gKS5qb2luKCcnKXx8JzxwIGNsYXNzPSJtdXRlZCI+VG9kYXbDrWEgbm8gaGF5IG5vdGljaWFzLjwv",
+                "cD4nOwogJCgnZHJlc3NpbmdSb29tJykuaW5uZXJIVE1MPWA8ZGl2IGNsYXNzPSJmb3JtLXJvdyI+PHNwYW4+RW50cmVuYWRvcjwvc3Bhbj48Yj4ke3N0YXRl",
+                "LmNvYWNoLm5hbWV9PC9iPjwvZGl2PjxkaXYgY2xhc3M9ImZvcm0tcm93Ij48c3Bhbj5JZGVhIGRlIGp1ZWdvPC9zcGFuPjxiPiR7c3RhdGUuY29hY2guc3R5",
+                "bGV9PC9iPjwvZGl2PjxkaXYgY2xhc3M9ImZvcm0tcm93Ij48c3Bhbj5Fc3RhZG8gZGVsIG51ZXZlPC9zcGFuPjxiPiR7cC5pbmp1cnk+MD8nTGVzaW9uYWRv",
+                "JzpwLm1vcmFsZT43MD8nQ29uIGNvbmZpYW56YSc6cC5tb3JhbGU+NDU/J0VzcGVyYW5kbyBzdSBvcG9ydHVuaWRhZCc6J0Rlc21vdGl2YWRvJ308L2I+PC9k",
+                "aXY+YDsKICQoJ2NvbnRpbmVudGFsUHJvZ3Jlc3MnKS5pbm5lckhUTUw9YDxkaXYgY2xhc3M9ImZvcm0tcm93Ij48c3Bhbj5QdW50b3MgZGVsIFB1ZXJ0byBO",
+                "b3J0ZTwvc3Bhbj48Yj4ke3N0YXRlLmNsdWJzWzBdLnB0c308L2I+PC9kaXY+PGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPkRpc3RhbmNpYSBhbCAzLsK6",
+                "PC9zcGFuPjxiPiR7TWF0aC5tYXgoMCwoc29ydGVkVGFibGUoKVsyXT8ucHRzfHwwKS1zdGF0ZS5jbHVic1swXS5wdHMpfSBwdHM8L2I+PC9kaXY+PGRpdiBj",
+                "bGFzcz0iYmFyIj48aSBzdHlsZT0id2lkdGg6JHtjbGFtcChzdGF0ZS5jbHVic1swXS5wdHMvNDUqMTAwLDAsMTAwKX0lIj48L2k+PC9kaXY+YDsKIHJlbmRl",
+                "clNxdWFkKCk7cmVuZGVyTWFya2V0KCk7cmVuZGVyVGFibGUoKTtyZW5kZXJTdGF0cygpO3JlbmRlclByZXNzKCk7fQpmdW5jdGlvbiByZW5kZXJTcXVhZCgp",
+                "e2xldCBjPSQoJ3NxdWFkR3JpZCcpO2lmKCFjKXJldHVybjskKCdzcXVhZENvdW50JykudGV4dENvbnRlbnQ9c3RhdGUuc3F1YWQubGVuZ3RoKycgSlVHQURP",
+                "UkVTJztjLmlubmVySFRNTD1zdGF0ZS5zcXVhZC5tYXAocD0+YDxkaXYgY2xhc3M9InNxdWFkLXBsYXllciI+PGhlYWRlcj48ZGl2PjxoMz4ke3AubmFtZX08",
+                "L2gzPjxwPiR7cC5wb3N9IMK3ICR7cC5hZ2V9IGHDsW9zIMK3ICR7cC5yb2xlfTwvcD48L2Rpdj48ZGl2IGNsYXNzPSJyYXRpbmciPiR7cC5yYXRpbmd9PC9k",
+                "aXY+PC9oZWFkZXI+PGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPkVzdGFkbzwvc3Bhbj48Yj4ke3AuaW5qdXJ5PjA/YExlc2lvbmFkbyDCtyAke3AuaW5q",
+                "dXJ5fSBqLmA6cC5zdGFydGVyPydUaXR1bGFyJzonU3VwbGVudGUnfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJmb3JtLXJvdyI+PHNwYW4+Rm9ybWEgLyBtb3Jh",
+                "bDwvc3Bhbj48Yj4ke3AubW9yYWxlfHw3MH0lPC9iPjwvZGl2PiR7cC5pZD09PSdpdmFuJz9gPGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPkdvbGVzPC9z",
+                "cGFuPjxiPiR7cC5nb2Fsc308L2I+PC9kaXY+YDonJ308L2Rpdj5gKS5qb2luKCcnKTskKCdjb2FjaFN0eWxlJykudGV4dENvbnRlbnQ9c3RhdGUuY29hY2gu",
+                "c3R5bGUudG9VcHBlckNhc2UoKTskKCdjb2FjaEluZm8nKS5pbm5lckhUTUw9YDxkaXYgY2xhc3M9InBsYXllci1jYXJkIj48ZGl2IGNsYXNzPSJwbGF5ZXIt",
+                "bnVtYmVyIiBzdHlsZT0iZm9udC1zaXplOjI0cHgiPiR7c3RhdGUuY29hY2guY2hhbmdlZD8nTUEnOidTVid9PC9kaXY+PGRpdiBjbGFzcz0icGxheWVyLWlu",
+                "Zm8iPjxoMz4ke3N0YXRlLmNvYWNoLm5hbWV9PC9oMz48cD4ke3N0YXRlLmNvYWNoLnBoaWxvc29waHl9PC9wPjxkaXYgY2xhc3M9InRhZ3MiPjxzcGFuIGNs",
+                "YXNzPSJ0YWcgJHtzdGF0ZS5jb2FjaC5jaGFuZ2VkPydnb29kJzond2Fybid9Ij4ke3N0YXRlLmNvYWNoLmNoYW5nZWQ/J051ZXZvIHByb3llY3RvJzonRW4g",
+                "ZWwgY2FyZ28nfTwvc3Bhbj48c3BhbiBjbGFzcz0idGFnIj5Db25maWFuemEgJHtzdGF0ZS5jb2FjaC5jb25maWRlbmNlfS8xMDA8L3NwYW4+PC9kaXY+PC9k",
+                "aXY+PC9kaXY+YDt9CmZ1bmN0aW9uIHJlbmRlck1hcmtldCgpe2lmKCEkKCdtYXJrZXRPZmZlcicpKXJldHVybjskKCdtYXJrZXRTdGF0dXMnKS50ZXh0Q29u",
+                "dGVudD1zdGF0ZS53aW5kb3dPcGVuPydWRU5UQU5BICcrKHN0YXRlLmxvYW5TaWduZWQ/J0NFUlJBREEnOidBQklFUlRBJyk6J0NFUlJBRE8nOyQoJ21hcmtl",
+                "dE1ldHJpY3MnKS5pbm5lckhUTUw9YDxkaXYgY2xhc3M9Im1ldHJpYyI+PHNtYWxsPlBSRVNVUFVFU1RPPC9zbWFsbD48c3Ryb25nPiR7bW9uZXkoc3RhdGUu",
+                "YnVkZ2V0KX08L3N0cm9uZz48L2Rpdj48ZGl2IGNsYXNzPSJtZXRyaWMiPjxzbWFsbD5TQUxBUklPUzwvc21hbGw+PHN0cm9uZz4ke21vbmV5KHN0YXRlLndh",
+                "Z2VzKX08L3N0cm9uZz48L2Rpdj48ZGl2IGNsYXNzPSJtZXRyaWMiPjxzbWFsbD5Mw41NSVRFPC9zbWFsbD48c3Ryb25nPiR7bW9uZXkoc3RhdGUud2FnZUNh",
+                "cCl9PC9zdHJvbmc+PC9kaXY+PGRpdiBjbGFzcz0ibWV0cmljIj48c21hbGw+TUFSR0VOPC9zbWFsbD48c3Ryb25nPiR7bW9uZXkoc3RhdGUud2FnZUNhcC1z",
+                "dGF0ZS53YWdlcyl9PC9zdHJvbmc+PC9kaXY+YDsKICQoJ21hcmtldE9mZmVyJykuaW5uZXJIVE1MPXN0YXRlLmxvYW5TaWduZWQ/YDxkaXYgY2xhc3M9Im1h",
+                "cmtldC1jYXJkIj48ZGl2PjxoMz5JdmFyIFNvbGVyIMK3IERDIMK3IDIzIGHDsW9zPC9oMz48cD5EZXBvcnRpdm8gTGluZGUgwrcgQ2VzacOzbiBoYXN0YSBm",
+                "aW5hbCBkZSB0ZW1wb3JhZGEgwrcgJHtzdGF0ZS5sb2FuT2ZmZXIuc2hhcmV9JSBkZWwgc2FsYXJpbyBhIGNhcmdvIGRlbCBQdWVydG8gTm9ydGU8L3A+PHNw",
+                "YW4gY2xhc3M9InBpbGwgZ3JlZW4iPkNFU0nDk04gQ09ORklSTUFEQTwvc3Bhbj48L2Rpdj48ZGl2IGNsYXNzPSJyYXRpbmciPjY3PC9kaXY+PC9kaXY+PGRp",
+                "diBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPlRhcmlmYSBkZSBjZXNpw7NuIHBhZ2FkYTwvc3Bhbj48Yj4ke21vbmV5KHN0YXRlLmxvYW5PZmZlci5mZWUpfTwv",
+                "Yj48L2Rpdj48ZGl2IGNsYXNzPSJmb3JtLXJvdyI+PHNwYW4+U2FsYXJpbyBzZW1hbmFsIHBhcmEgZWwgY2x1Yjwvc3Bhbj48Yj4ke21vbmV5KHN0YXRlLmxv",
+                "YW5PZmZlci53YWdlKnN0YXRlLmxvYW5PZmZlci5zaGFyZS8xMDApfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJmb3JtLXJvdyI+PHNwYW4+U2l0dWFjacOzbiBp",
+                "bnZlcm5hbDwvc3Bhbj48Yj4ke3N0YXRlLmxvYW5FeGl0VHJpZWQ/J0ludGVudG8gZGUgc2FsaWRhIGZhbGxpZG8nOidTaW4gbW92aW1pZW50b3MnfTwvYj48",
+                "L2Rpdj5gOmA8ZGl2IGNsYXNzPSJtYXJrZXQtY2FyZCI+PGRpdj48aDM+SXZhciBTb2xlciDCtyBEQyDCtyAyMyBhw7FvczwvaDM+PHA+RGVwb3J0aXZvIExp",
+                "bmRlIMK3IFRlcmNlciBkZWxhbnRlcm8gwrcgSnVlZ28gYcOpcmVvIDg4IMK3IFZlbG9jaWRhZCA0MzwvcD48c3BhbiBjbGFzcz0icGlsbCB3YXJuIj5PRkVS",
+                "VEEgREUgw5pMVElNQSBIT1JBPC9zcGFuPjwvZGl2PjxkaXYgY2xhc3M9InJhdGluZyI+Njc8L2Rpdj48L2Rpdj48YnV0dG9uIGNsYXNzPSJidG4iIG9uY2xp",
+                "Y2s9Im9wZW5Mb2FuT2ZmZXIoKSI+TmVnb2NpYXIgbGEgY2VzacOzbjwvYnV0dG9uPmA7CiAkKCdtYXJrZXROZXdzJykuaW5uZXJIVE1MPXN0YXRlLm5ld3Mu",
+                "c2xpY2UoMCw0KS5tYXAobj0+YDxkaXYgY2xhc3M9ImZlZWQtaXRlbSI+PGRpdiBjbGFzcz0iZmVlZC1pY29uIj4ke24uaWNvbn08L2Rpdj48cD4ke24udGV4",
+                "dH08L3A+PC9kaXY+YCkuam9pbignJyl8fCc8cCBjbGFzcz0ibXV0ZWQiPkVsIGRpcmVjdG9yIGRlcG9ydGl2byBlc3BlcmEgdW5hIGRlY2lzacOzbi48L3A+",
+                "JzskKCdmaW5hbmNpYWxSdWxlcycpLmlubmVySFRNTD1gPGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPlByZXN1cHVlc3RvIGRpc3BvbmlibGU8L3NwYW4+",
+                "PGI+JHttb25leShzdGF0ZS5idWRnZXQpfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJmb3JtLXJvdyI+PHNwYW4+TWFzYSBzYWxhcmlhbDwvc3Bhbj48Yj4ke21v",
+                "bmV5KHN0YXRlLndhZ2VzKX0gLyAke21vbmV5KHN0YXRlLndhZ2VDYXApfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJiYXIiPjxpIHN0eWxlPSJ3aWR0aDoke2Ns",
+                "YW1wKHN0YXRlLndhZ2VzL3N0YXRlLndhZ2VDYXAqMTAwLDAsMTAwKX0lIj48L2k+PC9kaXY+PGRpdiBjbGFzcz0iZm9ybS1yb3ciPjxzcGFuPk1hcmdlbiBz",
+                "ZW1hbmFsPC9zcGFuPjxiPiR7bW9uZXkoTWF0aC5tYXgoMCxzdGF0ZS53YWdlQ2FwLXN0YXRlLndhZ2VzKSl9PC9iPjwvZGl2PjxwIGNsYXNzPSJtdXRlZCIg",
+                "c3R5bGU9ImZvbnQtc2l6ZToxMXB4Ij5FbCBwcmVzdXB1ZXN0byB5IGVsIGzDrW1pdGUgc2FsYXJpYWwgc29uIGluZGVwZW5kaWVudGVzOiB1bmEgb3BlcmFj",
+                "acOzbiBwdWVkZSBzZXIgYXNlcXVpYmxlIGVuIHVuIGFzcGVjdG8geSBibG9xdWVhZGEgcG9yIGVsIG90cm8uPC9wPmA7fQpmdW5jdGlvbiByZW5kZXJUYWJs",
+                "ZSgpe2lmKCEkKCdsZWFndWVUYWJsZScpKXJldHVybjtsZXQgcm93cz1zb3J0ZWRUYWJsZSgpOyQoJ2xlYWd1ZVRhYmxlJykuaW5uZXJIVE1MPWA8dGhlYWQ+",
+                "PHRyPjx0aD4jPC90aD48dGg+Q0xVQjwvdGg+PHRoIGNsYXNzPSJudW0iPlBKPC90aD48dGggY2xhc3M9Im51bSI+RzwvdGg+PHRoIGNsYXNzPSJudW0iPkU8",
+                "L3RoPjx0aCBjbGFzcz0ibnVtIj5QPC90aD48dGggY2xhc3M9Im51bSI+R0Y8L3RoPjx0aCBjbGFzcz0ibnVtIj5HQzwvdGg+PHRoIGNsYXNzPSJudW0iPlBU",
+                "UzwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT4ke3Jvd3MubWFwKChjLGkpPT57Y29uc3QgcGxheWVkPU51bWJlcihjLnBsYXllZHx8MCk+MDtjb25zdCByYW5r",
+                "PXBsYXllZD9yb3dzLnNsaWNlKDAsaSkuZmlsdGVyKHg9Pk51bWJlcih4LnBsYXllZHx8MCk+MCkubGVuZ3RoKzE6J+KAlCc7cmV0dXJuIGA8dHIgY2xhc3M9",
+                "IiR7Yy5pZD09PTA/J3lvdSc6Jyd9Ij48dGQgY2xhc3M9InJhbmsiPiR7cmFua308L3RkPjx0ZCBjbGFzcz0iY2x1Ym5hbWUiPiR7Yy5uYW1lfTwvdGQ+YDx0",
+                "ZCBjbGFzcz0ibnVtIj4ke2MucGxheWVkfTwvdGQ+PHRkIGNsYXNzPSJudW0iPiR7Yy53fTwvdGQ+PHRkIGNsYXNzPSJudW0iPiR7Yy5kfTwvdGQ+PHRkIGNs",
+                "YXNzPSJudW0iPiR7Yy5sfTwvdGQ+PHRkIGNsYXNzPSJudW0iPiR7Yy5nZn08L3RkPjx0ZCBjbGFzcz0ibnVtIj4ke2MuZ2F9PC90ZD48dGQgY2xhc3M9Im51",
+                "bSI+PGI+JHtjLnB0c308L2I+PC90ZD48L3RyPmB9KS5qb2luKCcnKX08L3Rib2R5PjxjYXB0aW9uIGNsYXNzPSJ0YWJsZS1ub3RlIiBzdHlsZT0iY2FwdGlv",
+                "bi1zaWRlOmJvdHRvbTt0ZXh0LWFsaWduOmxlZnQ7cGFkZGluZzo5cHg7Y29sb3I6IzkxYTFhMTtmb250LXNpemU6MTBweCI+T3JkZW46IHBhcnRpZG9zIGRp",
+                "c3B1dGFkb3MsIHB1bnRvcywgZGlmZXJlbmNpYSBkZSBnb2xlcywgZ29sZXMgYSBmYXZvciB5IG5vbWJyZSBhbGZhYsOpdGljby4gTG9zIGVxdWlwb3MgY29u",
+                "IDAgUEogdG9kYXbDrWEgbm8gdGllbmVuIHBvc2ljacOzbi48L2NhcHRpb24+YDsKICQoJ2NhbGVuZGFyJykuaW5uZXJIVE1MPXN0YXRlLmhpc3Rvcnkuc2xp",
+                "Y2UoMCw4KS5tYXAoaD0+YDxkaXYgY2xhc3M9ImZvcm0tcm93Ij48c3Bhbj4ke2guY29tcD09PSdjdXAnPydDb3BhIEJvcmVhbCc6J0pvcm5hZGEgJytoLnJv",
+                "dW5kfSDCtyAke2gub3Bwb25lbnR9PC9zcGFuPjxiPiR7aC5zY29yZX0gPHNwYW4gY2xhc3M9InBpbGwgJHtoLnJlc3VsdD09PSd2aWN0b3JpYSc/J2dyZWVu",
+                "JzpoLnJlc3VsdD09PSdkZXJyb3RhJz8ncmVkJzonJ30iPiR7aC5yZXN1bHR9PC9zcGFuPjwvYj48L2Rpdj5gKS5qb2luKCcnKXx8JzxwIGNsYXNzPSJtdXRl",
+                "ZCIgc3R5bGU9ImZvbnQtc2l6ZToxMnB4Ij5Bw7puIG5vIHNlIGhhIGRpc3B1dGFkbyBuaW5nw7puIGVuY3VlbnRyby48L3A+JzsKfQpmdW5jdGlvbiByZW5k",
+                "ZXJTdGF0cygpe2lmKCEkKCdzZWFzb25TdGF0cycpKXJldHVybjtsZXQgcD1jdXJyZW50UGxheWVyKCk7JCgnc2Vhc29uU3RhdHMnKS5pbm5lckhUTUw9YDxk",
+                "aXYgY2xhc3M9InNtYWxsLWdyaWQiPjxkaXYgY2xhc3M9InNtYWxsLXN0YXQiPjxzbWFsbD5HT0xFUzwvc21hbGw+PGI+JHtwLmdvYWxzfTwvYj48L2Rpdj48",
+                "ZGl2IGNsYXNzPSJzbWFsbC1zdGF0Ij48c21hbGw+REUgQ0FCRVpBPC9zbWFsbD48Yj4ke3AuaGVhZGVyc308L2I+PC9kaXY+PGRpdiBjbGFzcz0ic21hbGwt",
+                "c3RhdCI+PHNtYWxsPkFDUk9Cw4FUSUNPUzwvc21hbGw+PGI+JHtwLmFjcm9iYXRpY308L2I+PC9kaXY+PGRpdiBjbGFzcz0ic21hbGwtc3RhdCI+PHNtYWxs",
+                "PkVOIERFU0NVRU5UTzwvc21hbGw+PGI+JHtwLmxhdGV9PC9iPjwvZGl2PjxkaXYgY2xhc3M9InNtYWxsLXN0YXQiPjxzbWFsbD5FTiBMSUdBPC9zbWFsbD48",
+                "Yj4ke3AubGVhZ3VlR29hbHN9PC9iPjwvZGl2PjxkaXYgY2xhc3M9InNtYWxsLXN0YXQiPjxzbWFsbD5FTiBDT1BBPC9zbWFsbD48Yj4ke3AuY3VwR29hbHN9",
+                "PC9iPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9ImZvcm0tcm93Ij48c3Bhbj5NaW51dG9zIGRpc3B1dGFkb3M8L3NwYW4+PGI+JHtwLm1pbnV0ZXN9PC9iPjwv",
+                "ZGl2PjxkaXYgY2xhc3M9ImZvcm0tcm93Ij48c3Bhbj5NZWRpYSBkZSBtb3JhbDwvc3Bhbj48Yj4ke3AubW9yYWxlfS8xMDA8L2I+PC9kaXY+YDskKCdyZXN1",
+                "bHRzSGlzdG9yeScpLmlubmVySFRNTD1zdGF0ZS5oaXN0b3J5LnNsaWNlKDAsOCkubWFwKGg9PmA8ZGl2IGNsYXNzPSJmZWVkLWl0ZW0iPjxkaXYgY2xhc3M9",
+                "ImZlZWQtaWNvbiI+JHtoLnJlc3VsdD09PSd2aWN0b3JpYSc/J+KWsic6aC5yZXN1bHQ9PT0nZGVycm90YSc/J+KWvCc6J++8nSd9PC9kaXY+PHA+PHNtYWxs",
+                "PiR7aC5jb21wPT09J2N1cCc/J0NPUEEgQk9SRUFMJzonSk9STkFEQSAnK2gucm91bmR9PC9zbWFsbD4ke2gub3Bwb25lbnR9IMK3ICR7aC5zY29yZX08L3A+",
+                "PC9kaXY+YCkuam9pbignJyl8fCc8cCBjbGFzcz0ibXV0ZWQiPlNpbiByZXN1bHRhZG9zIHRvZGF2w61hLjwvcD4nO30KZnVuY3Rpb24gcmVuZGVyUHJlc3Mo",
+                "KXtpZighJCgncHJlc3NGZWVkJykpcmV0dXJuO2xldCBtb29kPXN0YXRlLmZhbk1vb2Q+NzU/J8ONRE9MTyc6c3RhdGUuZmFuTW9vZD41NT8nUkVTUEVUTyc6",
+                "c3RhdGUuZmFuTW9vZD4zNT8nRVhQRUNUQUNJw5NOJzonRVNDRVBUSUNJU01PJzskKCdtb29kUGlsbCcpLnRleHRDb250ZW50PW1vb2Q7JCgncmVwdXRhdGlv",
+                "bk1ldHJpY3MnKS5pbm5lckhUTUw9YDxkaXYgY2xhc3M9Im1ldHJpYyI+PHNtYWxsPkFGSUNJw5NOPC9zbWFsbD48c3Ryb25nPiR7c3RhdGUuZmFuTW9vZH08",
+                "L3N0cm9uZz48ZW0+LyAxMDA8L2VtPjwvZGl2PjxkaXYgY2xhc3M9Im1ldHJpYyI+PHNtYWxsPlBSRU5TQTwvc21hbGw+PHN0cm9uZz4ke3N0YXRlLm1lZGlh",
+                "UmVwfTwvc3Ryb25nPjxlbT4vIDEwMDwvZW0+PC9kaXY+PGRpdiBjbGFzcz0ibWV0cmljIj48c21hbGw+TU9SQUwgSVZBUjwvc21hbGw+PHN0cm9uZz4ke2N1",
+                "cnJlbnRQbGF5ZXIoKS5tb3JhbGV9PC9zdHJvbmc+PGVtPi8gMTAwPC9lbT48L2Rpdj48ZGl2IGNsYXNzPSJtZXRyaWMiPjxzbWFsbD5ESVJFQ1RJVkE8L3Nt",
+                "YWxsPjxzdHJvbmc+JHtzdGF0ZS5ib2FyZFRydXN0fTwvc3Ryb25nPjxlbT4vIDEwMDwvZW0+PC9kaXY+YDskKCdwcmVzc0ZlZWQnKS5pbm5lckhUTUw9c3Rh",
+                "dGUucHJlc3MubWFwKG49PmA8ZGl2IGNsYXNzPSJmZWVkLWl0ZW0iPjxkaXYgY2xhc3M9ImZlZWQtaWNvbiI+JHtuLmljb259PC9kaXY+PHA+PHNtYWxsPkpP",
+                "Uk5BREEgJHtuLmRheSsxfSDCtyBQUkVOU0E8L3NtYWxsPiR7bi50ZXh0fTwvcD48L2Rpdj5gKS5qb2luKCcnKXx8JzxwIGNsYXNzPSJtdXRlZCI+TGEgcHJl",
+                "bnNhIHRvZGF2w61hIG5vIHRpZW5lIHVuYSBvcGluacOzbiBmb3JtYWRhLjwvcD4nOyQoJ2Zhbk1vb2QnKS5pbm5lckhUTUw9YDxkaXYgY2xhc3M9ImZvcm0t",
+                "cm93Ij48c3Bhbj5SZWFjY2nDs24gZGUgbGEgZ3JhZGE8L3NwYW4+PGI+JHttb29kfTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJiYXIiPjxpIHN0eWxlPSJ3aWR0",
+                "aDoke3N0YXRlLmZhbk1vb2R9JSI+PC9pPjwvZGl2PjxwIGNsYXNzPSJtdXRlZCIgc3R5bGU9ImZvbnQtc2l6ZToxMXB4Ij5MYSBhZmljacOzbiByZXNwb25k",
+                "ZSBhIGxvcyByZXN1bHRhZG9zLCBsb3MgZ29sZXMgaW1wb3J0YW50ZXMgeSBsYSBhY3RpdHVkIGRlbCBlcXVpcG8uIExhcyBidWVuYXMgYWN0dWFjaW9uZXMg",
+                "cHVlZGVuIGNhbWJpYXIgdW5hIHJlY2VwY2nDs24gaG9zdGlsIGVuIHJlY29ub2NpbWllbnRvLjwvcD5gOyQoJ3NvY2lhbEZlZWQnKS5pbm5lckhUTUw9c3Rh",
+                "dGUuc29jaWFsLm1hcChuPT5gPGRpdiBjbGFzcz0iZmVlZC1pdGVtIj48ZGl2IGNsYXNzPSJmZWVkLWljb24iPuKXiTwvZGl2PjxwPjxzbWFsbD5SRURFUyDC",
+                "tyBKT1JOQURBICR7bi5kYXkrMX08L3NtYWxsPiR7bi50ZXh0fTwvcD48L2Rpdj5gKS5qb2luKCcnKXx8JzxwIGNsYXNzPSJtdXRlZCI+Tm8gaGF5IHB1Ymxp",
+                "Y2FjaW9uZXMuPC9wPic7fQpmdW5jdGlvbiBmaW5pc2hTZWFzb24oKXsKIHN0YXRlLmVuZGVkPXRydWU7c3RhdGUuY3VycmVudE1hdGNoPW51bGw7c3RhdGUu",
+                "cGhhc2U9J2VuZGVkJzsKIGxldCByYW5rPXNvcnRlZFRhYmxlKCkuZmluZEluZGV4KGM9PmMuaWQ9PT0wKSsxOwogbGV0IHA9Y3VycmVudFBsYXllcigpOwog",
+                "aWYoIXN0YXRlLnNlYXNvblN1bW1hcnlSZWNvcmRlZCl7CiAgc3RhdGUuY2FyZWVySGlzdG9yeT1zdGF0ZS5jYXJlZXJIaXN0b3J5fHxbXTsKICBzdGF0ZS5j",
+                "YXJlZXJIaXN0b3J5LnVuc2hpZnQoe3NlYXNvbjpzdGF0ZS5zZWFzb258fDEscmFuayxnb2FsczpwLmdvYWxzfHwwLGhlYWRlcnM6cC5oZWFkZXJzfHwwLGxh",
+                "dGU6cC5sYXRlfHwwLHBvaW50czpzdGF0ZS5jbHVic1swXS5wdHN8fDB9KTsKICBzdGF0ZS5zZWFzb25TdW1tYXJ5UmVjb3JkZWQ9dHJ1ZTsKIH0KIGxldCB0",
+                "aXRsZT1yYW5rPT09MT8nwqFQdWVydG8gTm9ydGUsIGNhbXBlw7NuISc6cmFuazw9Mz8nwqFQdWVydG8gTm9ydGUgYWxjYW56YSBFdXJvcGEhJzpyYW5rPD02",
+                "PydUZW1wb3JhZGEgbm90YWJsZSc6J1VuYSB0ZW1wb3JhZGEgcGFyYSBhcHJlbmRlcic7CiAkKCdlbmRQb3NpdGlvbicpLnRleHRDb250ZW50PScjJytyYW5r",
+                "OwogJCgnZW5kVGl0bGUnKS50ZXh0Q29udGVudD10aXRsZTsKICQoJ2VuZFRleHQnKS50ZXh0Q29udGVudD1gVGVtcG9yYWRhICR7c3RhdGUuc2Vhc29ufHwx",
+                "fTogUHVlcnRvIE5vcnRlIHRlcm1pbmEgJHtyYW5rPT09MT8nY2FtcGXDs24nOmBlbiBlbCBwdWVzdG8gJHtyYW5rfWB9IGRlIGxhIExpZ2EgZGUgbG9zIENh",
+                "Ym9zLiBJdmFyIHN1bWEgJHtwLmdvYWxzfSBnb2xlcywgJHtwLmhlYWRlcnN9IGRlIGNhYmV6YSB5ICR7cC5sYXRlfSB0YW50b3MgZGVjaXNpdm9zLiBMYSBo",
+                "aXN0b3JpYSBkZSAke3N0YXRlLnN0b3J5QXJjPy50aXRsZXx8J2VzdGEgdGVtcG9yYWRhJ30gc2UgY2llcnJhIGFxdcOtLCBwZXJvIGxhIGNhcnJlcmEgbm8g",
+                "dGVybWluYS5gOwogJCgnZW5kU3RhdHMnKS5pbm5lckhUTUw9YDxkaXYgY2xhc3M9InNtYWxsLXN0YXQiPjxzbWFsbD5HT0xFUyBERSBDQVJSRVJBPC9zbWFs",
+                "bD48Yj4ke3AuZ29hbHN9PC9iPjwvZGl2PjxkaXYgY2xhc3M9InNtYWxsLXN0YXQiPjxzbWFsbD5KVUVHTyBBw4lSRU88L3NtYWxsPjxiPiR7cC5oZWFkZXJz",
+                "fTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJzbWFsbC1zdGF0Ij48c21hbGw+VEFOVE9TIEVOIERFU0NVRU5UTzwvc21hbGw+PGI+JHtwLmxhdGV9PC9iPjwvZGl2",
+                "PmA7CiBzYXZlKCk7c2hvd1BhZ2UoJ2VuZCcpOwp9CmZ1bmN0aW9uIG5ld1NlYXNvbigpewogaWYoIXN0YXRlLmVuZGVkKXJldHVybjsKIGNvbnN0IHByZXZp",
+                "b3VzPXN0YXRlOwogY29uc3QgbmV4dD1ibGFua1N0YXRlKCk7CiBuZXh0LnNlYXNvbj0ocHJldmlvdXMuc2Vhc29ufHwxKSsxOwogbmV4dC5zcXVhZD1wcmV2",
+                "aW91cy5zcXVhZHx8bWFrZVNxdWFkKCk7CiBuZXh0LnNxdWFkLmZvckVhY2gocD0+e3AuZml0PWNsYW1wKChwLmZpdHx8NzApK3JhbmQoOCwxOCksMzUsMTAw",
+                "KTtwLmluanVyeT1NYXRoLm1heCgwLChwLmluanVyeXx8MCktMSk7cC5hZ2U9KHAuYWdlfHwyMikrMTt9KTsKIGNvbnN0IGl2YXI9bmV4dC5zcXVhZC5maW5k",
+                "KHA9PnAuaWQ9PT0naXZhbicpOwogaWYoaXZhcil7aXZhci5zdGFydGVyPXRydWU7aXZhci5yb2xlPSdEZWxhbnRlcm8gcmVmZXJlbnRlJztpdmFyLm1vcmFs",
+                "ZT1jbGFtcCgoaXZhci5tb3JhbGV8fDYwKStyYW5kKC0zLDYpLDI1LDEwMCk7fQogbmV4dC5jbHVicz1jbHViTmFtZXMubWFwKChuYW1lLGkpPT4oe2lkOmks",
+                "bmFtZSxzaG9ydDpjbHViU2hvcnRbaV0sc3RyZW5ndGg6YmFzZVN0cmVuZ3RoW2ldK3JhbmQoLTUsNSkrKGk9PT0wP3JhbmQoLTIsMyk6MCkscHRzOjAsdzow",
+                "LGQ6MCxsOjAsZ2Y6MCxnYTowLHBsYXllZDowfSkpOwogbmV4dC5jbHViPW5leHQuY2x1YnNbMF07CiBuZXh0LmZpeHR1cmVzPWdlbmVyYXRlRml4dHVyZXMo",
+                "bmV4dC5jbHVicyk7CiBuZXh0LmNvYWNoPXBpY2soU1RPUllfTUFOQUdFUlMpOwogbmV4dC5jb2FjaC5jb25maWRlbmNlPXJhbmQoNDIsNzIpO25leHQuY29h",
+                "Y2guY2hhbmdlZD1mYWxzZTsKIG5leHQuc3RhcnRlZD10cnVlO25leHQubG9hblNpZ25lZD10cnVlO25leHQucGhhc2U9J3NlYXNvbic7bmV4dC53aW5kb3dP",
+                "cGVuPXRydWU7CiBuZXh0LmJ1ZGdldD1yYW5kKDkwMDAwLDMwMDAwMCk7bmV4dC53YWdlQ2FwPXJhbmQoMjA1MDAwLDMxMDAwMCk7bmV4dC53YWdlcz1NYXRo",
+                "Lm1pbihuZXh0LndhZ2VDYXAtNTAwMCxyYW5kKDE2MDAwMCwyNDUwMDApKTsKIG5leHQubG9hbk9mZmVyPXtmZWU6MCxzaGFyZTowLHdhZ2U6MH07CiBuZXh0",
+                "LnBsYXllck1vcmFsZT1pdmFyPy5tb3JhbGV8fDYwO25leHQuZmFuTW9vZD1yYW5kKDMwLDc1KTtuZXh0Lm1lZGlhUmVwPXJhbmQoMjUsNjUpO25leHQuYm9h",
+                "cmRUcnVzdD1yYW5kKDQwLDc4KTsKIG5leHQuY2FyZWVySGlzdG9yeT1wcmV2aW91cy5jYXJlZXJIaXN0b3J5fHxbXTsKIG5leHQuaGlzdG9yeT0ocHJldmlv",
+                "dXMuaGlzdG9yeXx8W10pLnNsaWNlKDAsMTIpOwogbmV4dC5zdGF0cz1wcmV2aW91cy5zdGF0c3x8bmV4dC5zdGF0czsKIG5leHQuc3RvcnlBcmM9Y3JlYXRl",
+                "U2Vhc29uU3RvcnkobmV4dC5zZWFzb24pO25leHQuc3RvcnlCZWF0cz17fTtuZXh0LnN0b3J5UmFuZG9tVGhpc1NlYXNvbj0wOwogbmV4dC5uZXdzPVtdO25l",
+                "eHQucHJlc3M9W107bmV4dC5zb2NpYWw9W107CiBuZXh0LmN1cD17c3RhZ2U6MCxwbGF5ZWQ6MCx3aW5zOjAsZWxpbWluYXRlZDpmYWxzZSxjaGFtcGlvbjpm",
+                "YWxzZX07CiBuZXh0LnBlbmRpbmdDdXA9ZmFsc2U7bmV4dC5yb3VuZD0wO25leHQuY3VycmVudE1hdGNoPW51bGw7bmV4dC5lbmRlZD1mYWxzZTtuZXh0LnNl",
+                "YXNvblN1bW1hcnlSZWNvcmRlZD1mYWxzZTsKIG5leHQubG9hbkV4aXRUcmllZD1mYWxzZTtuZXh0LnRyYWluZWRSb3VuZD0wO25leHQubGFzdFJlc3VsdD1u",
+                "dWxsOwogc3RhdGU9bmV4dDsKIGFkZE5ld3MoJ+KakScsYENvbWllbnphIGxhIHRlbXBvcmFkYSAke3N0YXRlLnNlYXNvbn0uICR7c3RhdGUuc3RvcnlBcmMu",
+                "b3BlbmluZ31gLCdldmVudCcpOwogYWRkU29jaWFsKGBOdWV2YSB0ZW1wb3JhZGEsIG51ZXZhIGhpc3RvcmlhOiAke3N0YXRlLnN0b3J5QXJjLnRpdGxlfS4g",
+                "wr9IYXN0YSBkw7NuZGUgbGxlZ2Fyw6EgUHVlcnRvIE5vcnRlP2ApOwogc2F2ZSgpO3Nob3dQYWdlKCdkYXNoYm9hcmQnKTt0b2FzdChgVGVtcG9yYWRhICR7",
+                "c3RhdGUuc2Vhc29ufTogZW1waWV6YSB1biBudWV2byBjYXDDrXR1bG8uYCk7Cn0KZnVuY3Rpb24gaW5pdCgpe2xvYWQoKTtpZighc3RhdGUuZml4dHVyZXN8",
+                "fCFzdGF0ZS5maXh0dXJlcy5sZW5ndGgpc3RhdGUuZml4dHVyZXM9Z2VuZXJhdGVGaXh0dXJlcyhzdGF0ZS5jbHVicyk7aWYoc3RhdGUuZW5kZWQpe3Nob3dQ",
+                "YWdlKCdlbmQnKTtmaW5pc2hTZWFzb24oKTt9ZWxzZXtpZihzdGF0ZS5jdXJyZW50TWF0Y2gmJiFzdGF0ZS5jdXJyZW50TWF0Y2guZmluaXNoZWQpe3Nob3dQ",
+                "YWdlKCdtYXRjaCcpO3JlbmRlck1hdGNoKCk7fWVsc2V7c2hvd1BhZ2UoJ2Rhc2hib2FyZCcpO319aWYoIXN0YXRlLnN0YXJ0ZWQmJiFzdGF0ZS5sb2FuU2ln",
+                "bmVkKXtzZXRUaW1lb3V0KCgpPT5vcGVuTG9hbk9mZmVyKCksMzUwKTt9cmVuZGVyQWxsKCk7fQppbml0KCk7Cjwvc2NyaXB0Pgo8L2JvZHk+CjwvaHRtbD4K",
             ].join('')
         };
 
@@ -5791,7 +5802,7 @@ function completeMission(id){const m=state.missions.items.find(x=>x.id===id);if(
 function level(){return Math.floor(state.xp/100)+1;}
 function progress(){return state.xp%100;}
 const gameTitles={litoral:'LITORAL 89',vertice:'VÉRTICE',ultimo:'Último Minuto',racing:'Driuk Racing',aimchallenge:'Driuk Aim Challenge',football:'Driuk Football',survival:'Driuk Survival',tactics:'Driuk Tactics',galaxy:'Driuk Galaxy',city:'Driuk City',kingdoms:'Driuk Kingdoms',mystery:'Driuk Mystery',runner:'Driuk Runner',basketball:'Driuk Basketball',detective:'Driuk Detective',party:'Driuk Party Games'};
-function recordLaunch(id,title){state.launches=(state.launches||0)+1;state.lastPlayed=id;state.lastPlayedTitle=title||gameTitles[id]||id;state.history.unshift({id,title:state.lastPlayedTitle,at:Date.now()});state.history=state.history.slice(0,25);state.goal=(state.goal||0)+1;if(state.lastAwardDay[id]!==DAY()){state.lastAwardDay[id]=DAY();state.xp+=10;state.coins+=1;}completeMission('play');if(state.launches===1)awardAchievement('first-game','Primer juego','Has iniciado tu primer juego del Hub.');if(state.launches>=10)awardAchievement('ten-launches','Jugador habitual','Has iniciado diez partidas.');save();}
+function recordLaunch(id,title){if(window.DRIUK_REFACTOR&&!window.DRIUK_REFACTOR.allowEvent('game-launch:'+String(id||'unknown'),2500))return false;state.launches=(state.launches||0)+1;state.lastPlayed=id;state.lastPlayedTitle=title||gameTitles[id]||id;state.history.unshift({id,title:state.lastPlayedTitle,at:Date.now()});state.history=state.history.slice(0,25);state.goal=(state.goal||0)+1;if(state.lastAwardDay[id]!==DAY()){state.lastAwardDay[id]=DAY();state.xp+=10;state.coins+=1;}completeMission('play');if(state.launches===1)awardAchievement('first-game','Primer juego','Has iniciado tu primer juego del Hub.');if(state.launches>=10)awardAchievement('ten-launches','Jugador habitual','Has iniciado diez partidas.');save();}
 window.driukV3Bridge={
  getSnapshot:()=>({xp:state.xp||0,coins:state.coins||0,launches:state.launches||0,history:(state.history||[]).slice(),favorites:(state.favorites||[]).slice(),achievements:(state.achievements||[]).slice(),cosmetics:(state.cosmetics||[]).slice(),teams:(state.teams||[]).slice(),tournaments:(state.tournaments||[]).slice(),events:(state.events||[]).slice(),lastPlayed:state.lastPlayed||'',lastPlayedTitle:state.lastPlayedTitle||''}),
  awardXP:(amount,reason)=>addXP(amount,reason||'Actividad Driuk 4.0'),
@@ -5809,8 +5820,8 @@ function renderAll(){
  const miss=$('hubv2-daily-mission');if(miss){const left=state.missions.items.filter(m=>!m.done).length;miss.textContent=`Misiones pendientes: ${left} / ${state.missions.items.length}`;}
  renderFavorites();renderMissions();renderAchievements();renderCosmetics();renderCompetitive();renderHighlights();renderEvents();renderPoll();
  document.querySelectorAll('[data-hub-fav]').forEach(btn=>{const on=state.favorites.includes(btn.dataset.hubFav);btn.textContent=on?'★ Favorito':'☆ Favorito';btn.classList.toggle('gold',on);});
- const greeting=$('hubv2-greeting');if(greeting){let name='JUGADOR';try{if(typeof usuarioActual!=='undefined'&&usuarioActual?.displayName)name=usuarioActual.displayName;else if(typeof usuarioActual!=='undefined'&&usuarioActual?.email)name=usuarioActual.email.split('@')[0];}catch(_){}greeting.textContent='BIENVENIDO, '+name.toLocaleUpperCase('es-ES');}
- const account=$('hubv2-account-status');if(account){let signed=false;try{signed=typeof usuarioActual!=='undefined'&&!!usuarioActual;}catch(_){}account.textContent=signed?'Sesión iniciada: amigos, mensajes y llamadas usan Firebase.':'Modo invitado: progreso, favoritos y herramientas locales disponibles.';}
+ const greeting=$('hubv2-greeting');if(greeting){let name='JUGADOR';try{name=window.DRIUK_PROFILE?.displayName||(typeof usuarioActual!=='undefined'&&usuarioActual?.displayName)|| (typeof usuarioActual!=='undefined'&&usuarioActual?.email?usuarioActual.email.split('@')[0]:'JUGADOR');}catch(_){}greeting.textContent='BIENVENIDO, '+String(name).toLocaleUpperCase('es-ES');}
+ const account=$('hubv2-account-status');if(account){account.textContent=window.DRIUK_REFACTOR&&window.DRIUK_PROFILE?(window.DRIUK_PROFILE.uid?'Firebase Auth activa; amigos/chat en Firebase RTDB; favoritos y progreso locales; llamadas 1:1 por WebRTC con TURN según red.':'Modo invitado: favoritos, progreso y herramientas locales; Firebase no autenticado.'):(typeof usuarioActual!=='undefined'&&usuarioActual?'Autenticación Firebase activa; los módulos locales siguen guardándose en este navegador.':'Modo invitado: favoritos, progreso y herramientas locales.');}
  const status=$('hubv2-user-status');if(status)status.value=state.status||'online';const priv=$('hubv2-private-profile');if(priv)priv.checked=!!state.privateProfile;const motion=$('hubv2-reduced-motion');if(motion)motion.checked=!!state.reducedMotion;const theme=$('hubv2-theme');if(theme)theme.value=state.theme||'red';
 }
 function renderMissions(){const host=$('hubv2-missions');if(!host)return;dailyMissions();host.innerHTML=state.missions.items.map(m=>`<div class="hubv2-list-item"><div><b>${safe(m.title)}</b><small>${safe(m.desc)} · ${m.xp} XP</small></div><button class="hubv2-btn ${m.done?'ghost':'alt'}" ${m.done?'disabled':''} data-hub-mission="${safe(m.id)}">${m.done?'Completada':'Ver objetivo'}</button></div>`).join('');}
@@ -5973,9 +5984,9 @@ renderStartup();
 })();
 </script>
 
-<div id="driuk5-os" hidden aria-label="Driuk OS 6.5">
+<div id="driuk5-os" hidden aria-label="Driuk OS · subsistema integrado">
   <div class="d5-topbar"><div class="d5-brand">DRIUK <b>INFINITY</b> <span style="color:#9db0c5;font-weight:500;letter-spacing:.04em">/ OS 6.0</span></div><div class="d5-top-actions"><button type="button" id="d55-focus-toggle" class="d55-focus-toggle" data-v55-action="focus-toggle" title="Activar/desactivar Driuk Focus">◐ Focus</button><button type="button" id="d55-command-open" title="Buscador de comandos · Ctrl+K">⌕ Ctrl+K</button><span class="d5-network-label" id="d5-netstate">Comprobando conexión…</span><span id="d5-clock">--:--</span><button type="button" data-d5-action="close-os" aria-label="Cerrar Driuk OS">✕ Salir</button></div></div>
-  <main class="d5-workspace"><div class="d5-wallpaper"></div><div id="d5-desktop-icons" class="d5-desktop-grid"></div><div class="d5-desktop-hint">Driuk OS 6.5 · Arrastra y redimensiona las ventanas a los bordes para ajustarlas. Ctrl+K abre comandos. Los datos locales permanecen en este dispositivo.</div><div id="d5-windows"></div><div id="d5-startmenu" class="d5-startmenu" hidden><h3>Aplicaciones Driuk</h3><input class="d5-input" id="d5-app-search" placeholder="Buscar aplicación…"><div id="d5-startapps" class="d5-startapps"></div></div></main>
+  <main class="d5-workspace"><div class="d5-wallpaper"></div><div id="d5-desktop-icons" class="d5-desktop-grid"></div><div class="d5-desktop-hint">Driuk OS · subsistema integrado. Arrastra y redimensiona las ventanas a los bordes para ajustarlas. Ctrl+K abre comandos. Los datos locales permanecen en este dispositivo.</div><div id="d5-windows"></div><div id="d5-startmenu" class="d5-startmenu" hidden><h3>Aplicaciones Driuk</h3><input class="d5-input" id="d5-app-search" placeholder="Buscar aplicación…"><div id="d5-startapps" class="d5-startapps"></div></div></main>
   <footer class="d5-taskbar"><button class="d5-start" type="button" data-d5-action="start-menu">◈ Inicio</button><div class="d5-tasklist" id="d5-tasklist"></div><span class="d5-clock" id="d5-date"></span></footer><div id="d5-command-palette" hidden><div class="d55-command-box"><div style="font-weight:900;margin:0 0 8px">Driuk Command Palette <span style="float:right;color:#9eb0c4;font-size:11px">ESC para cerrar</span></div><input id="d55-command-input" class="d5-input" placeholder="Buscar aplicación o comando…"><div id="d55-command-results" class="d55-command-results"></div></div></div><div id="d5-notify" hidden style="position:absolute;z-index:200;right:18px;bottom:68px;max-width:min(420px,90vw);padding:11px 15px;border:1px solid #54e2d0;background:#0d2430;color:#eaffff;border-radius:10px;box-shadow:0 12px 40px #0009;font-size:12px"></div>
 </div>
 
@@ -6115,7 +6126,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){not
 function notify(msg){if(data?.v55?.focusMode)return;const n=$('d5-notify');if(n){n.textContent=msg;n.hidden=false;clearTimeout(notify.t);notify.t=setTimeout(()=>n.hidden=true,2800);}}
 function bridge(){return window.driukV3Bridge||{getSnapshot:()=>({xp:0,coins:0,launches:0,history:[],favorites:[],achievements:[]}),awardXP:()=>{},recordLaunch:()=>{},notify:()=>{}};}
 function snapshot(){try{return bridge().getSnapshot();}catch(_){return {xp:0,coins:0,launches:0,history:[],favorites:[],achievements:[]};}}
-function award(n,why){try{bridge().awardXP(n,'Driuk Infinity 6.5 · '+why);}catch(_){}data.timeline.unshift({title:why,detail:'+'+n+' XP local/Nexus',at:new Date().toISOString()});data.timeline=data.timeline.slice(0,100);save();}
+function award(n,why){try{bridge().awardXP(n,'Driuk Infinity · '+why);}catch(_){}data.timeline.unshift({title:why,detail:'+'+n+' XP local/Nexus',at:new Date().toISOString()});data.timeline=data.timeline.slice(0,100);save();}
 function download(name,content,type='application/json'){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200);}
 function head(title,desc){return `<div class="d5-app-head"><h2>${title}</h2><p>${desc}</p></div>`;}
 function card(title,body){return `<article class="d5-card"><h3>${title}</h3>${body}</article>`;}
@@ -6123,7 +6134,7 @@ function list(items,empty='Todavía no hay elementos.'){return `<div class="d5-l
 function v4(){return snapshot();}
 function appHTML(id){const snap=v4();const gameRows=[['LITORAL 89','litoral','Mundo abierto'],['VÉRTICE','vertice','Aventura'],['Último Minuto','ultimo','Carrera narrativa'],['Driuk Racing','racing','Arcade'],['Aim Challenge','aimchallenge','Entrenamiento'],['Driuk Football','football','Deportes'],['Driuk Survival','survival','Supervivencia'],['Driuk Tactics','tactics','Estrategia'],...newGames.map(g=>[g[1],g[0],g[3]])];
  switch(id){
- case 'nexus':return head('Driuk Nexus','Tu centro personal. Integra el progreso del Hub 4.0 con las nuevas actividades locales.')+`<div class="d5-grid">${card('Nivel y experiencia',`<div class="d5-stat">${Math.floor((snap.xp||0)/100)+1}</div><p>${snap.xp||0} XP · ${snap.coins||0} monedas</p>`)}${card('Juegos iniciados',`<div class="d5-stat">${snap.launches||0}</div><p>Según el registro local del Hub 4.0.</p>`)}${card('Hitos Infinity 5.0',`<div class="d5-stat">${data.timeline.length}</div><p>Eventos en tu cronología local.</p>`)}${card('Aplicaciones',`<div class="d5-stat">${apps.length}</div><p>Herramientas disponibles en Driuk OS.</p>`)}</div><div class="d5-card" style="margin-top:10px"><h3>Acceso rápido</h3><div class="d5-actions"><button class="d5-btn primary" data-d5-open="launcher">Abrir Launcher</button><button class="d5-btn" data-d5-open="arcade">Arcade Network</button><button class="d5-btn" data-d5-open="world">Visitar Driuk World</button><button class="d5-btn" data-d5-open="cloud">Crear copia de seguridad</button></div></div><div class="d5-card" style="margin-top:10px"><h3>Actividad reciente</h3>${list(data.timeline.slice(0,8).map(x=>({title:x.title,subtitle:new Date(x.at).toLocaleString('es-ES')})),'Aún no has registrado hitos en Driuk Infinity 6.5.')}</div>`;
+ case 'nexus':return head('Driuk Nexus','Tu centro personal. Integra el progreso del ecosistema Driuk con las nuevas actividades locales.')+`<div class="d5-grid">${card('Nivel y experiencia',`<div class="d5-stat">${Math.floor((snap.xp||0)/100)+1}</div><p>${snap.xp||0} XP · ${snap.coins||0} monedas</p>`)}${card('Juegos iniciados',`<div class="d5-stat">${snap.launches||0}</div><p>Según el registro local del Hub.</p>`)}${card('Hitos Infinity',`<div class="d5-stat">${data.timeline.length}</div><p>Eventos en tu cronología local.</p>`)}${card('Aplicaciones',`<div class="d5-stat">${apps.length}</div><p>Herramientas disponibles en Driuk OS.</p>`)}</div><div class="d5-card" style="margin-top:10px"><h3>Acceso rápido</h3><div class="d5-actions"><button class="d5-btn primary" data-d5-open="launcher">Abrir Launcher</button><button class="d5-btn" data-d5-open="arcade">Arcade Network</button><button class="d5-btn" data-d5-open="world">Visitar Driuk World</button><button class="d5-btn" data-d5-open="cloud">Crear copia de seguridad</button></div></div><div class="d5-card" style="margin-top:10px"><h3>Actividad reciente</h3>${list(data.timeline.slice(0,8).map(x=>({title:x.title,subtitle:new Date(x.at).toLocaleString('es-ES')})),'Aún no has registrado hitos en Driuk Infinity.')}</div>`;
  case 'launcher':return head('Driuk Launcher 3.0','Biblioteca ampliada, colecciones y acceso a los juegos integrados.')+`<input class="d5-input" id="d5-game-search" placeholder="Buscar por nombre o género…"><div class="d5-actions"><button class="d5-btn" data-d5-action="recommend">🎲 Recomiéndame un juego</button><button class="d5-btn" data-d5-action="collection-add">＋ Crear colección</button></div><div id="d5-game-catalog" class="d5-grid" style="margin-top:10px">${gameRows.map(([name,game,desc])=>card(name,`<p>${esc(desc)}</p><div class="d5-actions"><button class="d5-btn primary" data-d5-launch="${game}">Abrir</button><button class="d5-btn ghost" data-d5-fav="${game}">${data.favorites.includes(game)?'★':'☆'} Favorito</button></div>`)).join('')}</div><div class="d5-card" style="margin-top:10px"><h3>Mis colecciones</h3>${list(data.collections.map(x=>({title:x.name,subtitle:(x.games||[]).length+' juegos'})),'Crea colecciones para organizar tus juegos.')}</div><div class="d5-footer-note">Los prototipos V5 se abren en la aplicación Nuevos juegos. Los juegos V4 se abren con el reproductor integrado original.</div>`;
  case 'arcade':return head('Driuk Arcade Network 2.0','30 títulos en el catálogo. Los marcados como jugables tienen un prototipo local; las fichas restantes están en diseño.')+`<div class="d5-note">Los récords de esta sección se guardan en este navegador y no son clasificaciones verificadas.</div><div class="d5-arcade-grid" id="d5-arcade-list">${arcadeGames.map((g,i)=>`<button class="d5-arcade-card" data-d5-arcade="${i}">${esc(g[0])}<small>${g[1]==='Jugable'?'● Prototipo jugable':g[1]==='Prototype'?'◐ Prototipo':'○ En diseño'}</small></button>`).join('')}</div><div class="d5-card" style="margin-top:12px"><h3 id="d5-arcade-title">Selecciona un minijuego</h3><p id="d5-arcade-status" class="d5-muted">Los prototipos jugables aparecerán aquí.</p><div id="d5-arcade-game"></div></div>`;
  case 'originals':return head('Nuevos juegos Driuk','56 conceptos originales con prototipos interactivos locales dentro del portal.')+`<div class="d5-grid">${newGames.map(g=>card(`${g[2]} ${g[1]}`,`<p>${g[3]}</p><div class="d5-actions"><button class="d5-btn primary" data-d5-proto="${g[0]}">Jugar prototipo</button></div>`)).join('')}</div><div class="d5-card" style="margin-top:12px"><h3 id="d5-proto-title">Selecciona una experiencia</h3><div id="d5-proto-status" class="d5-muted">Cada prototipo guarda su puntuación local.</div><div id="d5-proto-controls" class="d5-actions"></div><div class="d5-stat" id="d5-proto-score">0</div></div>`;
@@ -6138,7 +6149,7 @@ function appHTML(id){const snap=v4();const gameRows=[['LITORAL 89','litoral','Mu
  case 'career':return head('Driuk Career','Archivo complementario para tus carreras de Último Minuto. El juego original mantiene su propio guardado.')+`<div class="d5-card"><h3>Registrar temporada</h3><div class="d5-form"><input id="d5-career-club" class="d5-input" placeholder="Club"><input id="d5-career-season" class="d5-input" placeholder="Temporada / año"><input id="d5-career-result" class="d5-input" placeholder="Resultado o acontecimiento"><button class="d5-btn primary" data-d5-action="career-add">Guardar registro</button></div></div><div class="d5-card" style="margin-top:10px"><h3>Archivo de carreras</h3><div id="d5-career-list">${list(data.timeline.filter(x=>x.type==='career'))}</div></div><div class="d5-note">No modifica directamente los datos internos de Último Minuto ni crea sincronización entre cuentas.</div>`;
  case 'creator':return head('Creator Hub 4.0','Organizador editorial y de colaboraciones.')+`<div class="d5-grid"><div class="d5-card"><h3>Nueva idea de contenido</h3><input id="d5-creator-title" class="d5-input" placeholder="Título o idea"><select id="d5-creator-kind" class="d5-select"><option>Vídeo</option><option>Clip</option><option>Directo</option><option>Colaboración</option><option>Guía</option></select><input id="d5-creator-date" type="date" class="d5-input"><button class="d5-btn primary" data-d5-action="creator-add">Añadir al calendario</button></div><div class="d5-card"><h3>Plantilla de guion</h3><button class="d5-btn" data-d5-action="creator-outline">Crear esquema</button><textarea id="d5-creator-output" class="d5-textarea" placeholder="Esquema editable…"></textarea></div></div><div class="d5-card" style="margin-top:10px"><h3>Calendario editorial</h3><div id="d5-creator-list">${list(data.posts)}</div></div>`;
  case 'tools':return head('Driuk Tools 4.0','Calculadoras y registros. Los datos de rendimiento externo deben importarse o introducirse manualmente.')+`<div class="d5-grid"><div class="d5-card"><h3>eDPI</h3><input id="d5-dpi" class="d5-input" type="number" value="800" placeholder="DPI"><input id="d5-sens" class="d5-input" type="number" step="0.01" value="1" placeholder="Sensibilidad"><button class="d5-btn" data-d5-action="calc-edpi">Calcular</button><p id="d5-edpi-result" class="d5-status"></p></div><div class="d5-card"><h3>FOV / relación</h3><input id="d5-width" class="d5-input" type="number" value="1920" placeholder="Ancho"><input id="d5-height" class="d5-input" type="number" value="1080" placeholder="Alto"><button class="d5-btn" data-d5-action="calc-ratio">Calcular relación</button><p id="d5-ratio-result" class="d5-status"></p></div><div class="d5-card"><h3>Bitrate y almacenamiento</h3><input id="d5-bitrate" class="d5-input" type="number" value="20" placeholder="Mbps"><input id="d5-minutes" class="d5-input" type="number" value="60" placeholder="Minutos"><button class="d5-btn" data-d5-action="calc-storage">Calcular</button><p id="d5-storage-result" class="d5-status"></p></div><div class="d5-card"><h3>Registro de sesión</h3><input id="d5-session-game" class="d5-input" placeholder="Juego"><input id="d5-session-fps" class="d5-input" type="number" placeholder="FPS medios (manual)"><button class="d5-btn" data-d5-action="session-add">Guardar muestra</button><p class="d5-status">No mide FPS de otros procesos.</p></div></div><div class="d5-card" style="margin-top:10px"><h3>Comparación de componentes</h3><input id="d5-hw-a" class="d5-input" placeholder="Configuración A"><input id="d5-hw-b" class="d5-input" placeholder="Configuración B"><button class="d5-btn" data-d5-action="hw-compare">Comparar descripciones</button><p id="d5-hw-result" class="d5-status"></p></div>`;
- case 'optimizer':return head('Driuk Optimizer Center','Centro de soporte del programa para Windows, independiente de los juegos web.')+`<div class="d5-grid">${card('Instalador Windows x64','<p>Aplicación independiente. Descarga desde el repositorio oficial.</p><div class="d5-actions"><a class="d5-btn primary" href="./Driuk_Optimizer_3.0.4.exe" download>Descargar instalador</a></div>')}${card('Versión portable','<p>Ejecutable portable independiente.</p><div class="d5-actions"><a class="d5-btn" href="./optimizer/Driuk_Optimizer_Portable_3.0.4.exe" download>Descargar portable</a></div>')}${card('Diagnóstico','<p>Importa un informe JSON generado por la aplicación para organizarlo aquí.</p><input type="file" id="d5-optimizer-report" class="d5-input" accept="application/json,.json">')}${card('Publicación','<p>Consulta el changelog y la documentación incluida en el ZIP.</p><a class="d5-btn" href="./README_GITHUB_PAGES.txt" target="_blank">Ver documentación</a>')}</div><div class="d5-note">La web no modifica Windows ni aplica ajustes del Optimizer. Las descargas deben verificarse con el hash SHA-256 publicado por el administrador.</div>`;
+ case 'optimizer':return head('Driuk Optimizer Center','Centro de soporte del programa para Windows, independiente de los juegos web.')+`<div class="d5-grid">${card('Instalador Windows x64','<p>Aplicación independiente. Descarga desde el repositorio oficial.</p><div class="d5-actions"><a class="d5-btn primary" href="#optimizer-release-not-configured" data-optimizer-download="installer" aria-disabled="true">Descargar instalador</a></div>')}${card('Versión portable','<p>Ejecutable portable independiente.</p><div class="d5-actions"><a class="d5-btn" href="#optimizer-release-not-configured" data-optimizer-download="portable" aria-disabled="true">Descargar portable</a></div>')}${card('Diagnóstico','<p>Importa un informe JSON generado por la aplicación para organizarlo aquí.</p><input type="file" id="d5-optimizer-report" class="d5-input" accept="application/json,.json">')}${card('Publicación','<p>Consulta el changelog y la documentación incluida en el ZIP.</p><a class="d5-btn" href="./README_GITHUB_PAGES.txt" target="_blank">Ver documentación</a>')}</div><div class="d5-note">La web no modifica Windows ni aplica ajustes del Optimizer. Las descargas deben verificarse con el hash SHA-256 publicado por el administrador.</div>`;
  case 'academy':return head('Driuk Academy 2.0','Rutas de aprendizaje y seguimiento personal.')+`<div class="d5-grid">${[['CS2','Configuración, entrenamiento y análisis'],['Fortnite','Construcción, práctica y edición'],['eFootball','Táctica y gestión de partido'],['Rocket League','Control, rotaciones y precisión'],['Creator','Guion, grabación y edición'],['Hardware','Componentes y diagnóstico'],['Game Dev','Diseño de niveles y lógica'],['Editing','Organización y edición de clips']].map(([n,d])=>card(n,`<p>${d}</p><div class="d5-actions"><button class="d5-btn" data-d5-course="${n}">Completar módulo 1</button></div><span class="d5-chip">${data.courses[n]||0} módulos</span>`)).join('')}</div>`;
  case 'news':return head('Driuk News 2.0 · Radar','Panel editorial manual. No recopila noticias automáticamente sin una fuente conectada.')+`<div class="d5-card"><h3>Añadir noticia o guía</h3><input id="d5-news-title" class="d5-input" placeholder="Titular"><select id="d5-news-cat" class="d5-select"><option>Gaming</option><option>Hardware</option><option>Esports</option><option>Driuk</option><option>Guía</option></select><textarea id="d5-news-desc" class="d5-textarea" placeholder="Resumen"></textarea><input id="d5-news-url" class="d5-input" placeholder="URL HTTPS opcional"><button class="d5-btn primary" data-d5-action="news-add">Guardar entrada</button></div><div class="d5-card" style="margin-top:10px"><h3>Radar</h3><div id="d5-news-list">${list(data.news)}</div></div>`;
  case 'market':return head('Marketplace 2.0','Catálogo cosmético de demostración. Las compras y el inventario se mantienen locales; no hay pagos ni intercambio real.')+`<div class="d5-grid">${[['frame','Marco Neon','Marco brillante',20],['banner','Banner Aurora','Fondo de perfil',35],['badge','Insignia Explorador','Insignia de colección',15],['theme','Tema Midnight','Tema visual',25],['avatar','Avatar Pixel','Avatar decorativo',30],['effect','Efecto Pulse','Efecto de perfil',40]].map(x=>card(x[1],`<p>${x[2]}</p><span class="d5-chip">${x[3]} monedas</span><button class="d5-btn gold" data-d5-buy="${x[0]}" data-d5-price="${x[3]}">Añadir a colección local</button>`)).join('')}</div><div class="d5-card" style="margin-top:10px"><h3>Inventario local</h3>${list(data.collections.filter(x=>x.kind==='item').map(x=>({title:x.name,subtitle:'Cosmético local'})))}</div>`;
@@ -6201,7 +6212,7 @@ function appHTML(id){const snap=v4();const gameRows=[['LITORAL 89','litoral','Mu
  case 'developer6':return head('Driuk Developer','Herramientas de diagnóstico y documentación para integrar juegos y proyectos en Driuk.')+`<div class="d5-grid">${card('Diagnóstico local',`<div id="v60-dev-diagnostics" class="d5-list"></div><button class="d5-btn" data-v60-action="dev-refresh">Actualizar diagnóstico</button>`)}${card('Integración de juegos',`<p>Los juegos estáticos pueden integrarse dentro de index.html o servirse como recurso local con rutas relativas. Mantén identificadores únicos, controles accesibles y guardado separado por juego.</p><button class="d5-btn" data-v60-action="dev-template">Descargar plantilla JSON</button>`)}</div><div class="d5-note">No hay API pública ni permisos administrativos nuevos en esta versión. Los endpoints remotos deben implementarse en servidor y protegerse con reglas de acceso.</div>`;
  case 'roadmap6':return head('Driuk Online Roadmap','Panel transparente del alcance: distingue lo que funciona en el navegador de los servicios que aún requieren infraestructura.')+`<div class="d5-grid">${card('Disponible localmente en 6.0',`<ul><li>Driuk OS, Launcher y ventanas redimensionables.</li><li>Perfil, progreso, logros y retos locales.</li><li>Game Studio 4.0 y Replay Studio 3.0 EDL.</li><li>Arcade 6.0, proyectos, calendario, cursos y herramientas.</li><li>Copias exportables e importables compatibles con V5/V5.5.</li></ul>`)}${card('Fase online pendiente',`<ul><li>Cuentas y autenticación entre dispositivos.</li><li>Cloud sync y copias remotas.</li><li>Multiplayer sincronizado y voz WebRTC.</li><li>Social, mensajes, clubes públicos y perfiles públicos.</li><li>Workshop/Marketplace compartido, rankings y torneos verificados.</li><li>IA generativa segura, noticias automáticas y administración remota.</li></ul>`)}</div><div class="d5-card" style="margin-top:10px"><h3>Principios de la plataforma</h3><p>Sin claves privadas dentro de GitHub Pages; sin fingir sincronización online; sin presentar puntuaciones locales como resultados oficiales; todas las funciones deben poder probarse y documentarse.</p><span class="d5-chip">GitHub Pages compatible</span><span class="d5-chip">Local-first</span><span class="d5-chip">Backend pendiente para servicios compartidos</span></div>`;
 
- default:return head('Aplicación Driuk','Módulo de Driuk Infinity 6.5.')+`<div class="d5-note">Esta función se encuentra en fase de diseño o requiere un servicio backend para operar entre cuentas.</div>`;
+ default:return head('Aplicación Driuk','Módulo del subsistema Driuk Infinity.')+`<div class="d5-note">Esta función se encuentra en fase de diseño o requiere un servicio backend para operar entre cuentas.</div>`;
  }
 }
 function openOS(){ $('driuk5-os').hidden=false;document.body.style.overflow='hidden';renderIcons();updateClock();}
@@ -6210,7 +6221,7 @@ function renderIcons(){const host=$('d5-desktop-icons');const pin=['nexus','laun
 function renderStartApps(filter=''){const host=$('d5-startapps');if(!host)return;host.innerHTML=apps.filter(a=>(a.name+' '+a.group+' '+a.desc).toLowerCase().includes(filter.toLowerCase())).map(a=>`<button data-d5-open="${a.id}"><span style="font-size:19px">${a.icon}</span><span><b>${a.name}</b><small style="display:block;color:#9eb1c5">${a.group}</small></span></button>`).join('');}
 function focusWindow(w){z++;w.style.zIndex=z;}
 function createWindow(id){const app=apps.find(a=>a.id===id);if(!app)return;const existing=windows.get(id);if(existing){existing.classList.remove('d5-min');focusWindow(existing);renderTaskbar();return;}const w=document.createElement('section');w.className='d5-window';w.dataset.d5Window=id;w.style.zIndex=++z;w.innerHTML=`<div class="d5-window-head"><div class="d5-window-title"><span>${app.icon}</span>${esc(app.name)}</div><div class="d5-window-controls"><button data-d5-action="min-window" title="Minimizar">—</button><button data-d5-action="max-window" title="Maximizar/restaurar">□</button><button data-d5-action="close-window" title="Cerrar">×</button></div></div><div class="d5-window-body">${appHTML(id)}</div>`;$('d5-windows').appendChild(w);windows.set(id,w);data.lastApp=id;data.launchCount++;log(`Abrió ${app.name}`,'app');save();renderTaskbar();if(id==='status'||id==='admin')refreshStatus(w);if(id==='gamezone6')v60InitGameZone(w);if(id==='studio4')v60RenderStudio(w);if(id==='replay3')v60RenderReplay(w);if(id==='profile6')v60RenderProfileSummary(w);if(id==='achievements6')v60RenderAchievements(w);if(id==='questboard6')v60RenderQuests(w);if(id==='city6')v60RenderCity(w);if(id==='academy3')v60RenderAcademy(w);if(id==='creator5')v60RenderCreator(w);if(id==='events6')v60RenderEvents(w);if(id==='music2')v60RenderMusic(w);if(id==='datalab2')v60RenderData(w);}
-function log(title,detail,type='activity'){data.timeline.unshift({title,detail,at:new Date().toISOString(),type});data.timeline=data.timeline.slice(0,150);save();}
+function log(title,detail,type='activity'){if(window.DRIUK_REFACTOR&&!window.DRIUK_REFACTOR.allowEvent('activity:'+String(type)+'|'+String(title)+'|'+String(detail||''),2200))return false;data.timeline.unshift({title,detail,at:new Date().toISOString(),type});data.timeline=data.timeline.slice(0,150);save();}
 function renderTaskbar(){const host=$('d5-tasklist');host.innerHTML=[...windows.entries()].map(([id,w])=>{const a=apps.find(x=>x.id===id);return `<button class="d5-task" data-d5-task="${id}">${a.icon} ${a.name}${w.classList.contains('d5-min')?' · minimizada':''}</button>`}).join('');}
 function closeWindow(w){if(!w)return;windows.delete(w.dataset.d5Window);w.remove();renderTaskbar();}
 function renderListById(id,arr){const host=$(id);if(host)host.innerHTML=list(arr);}
@@ -6513,7 +6524,7 @@ const v65Apps=[
 {id:'replay65',name:'Replay Studio 4.0',icon:'🎞️',group:'Create',desc:'Previsualización local, recortes y timeline EDL multipista.'}
 ];
 apps.push(...v65Apps);
-function v65Record(title,detail=''){const item={title,detail,at:new Date().toISOString()};data.v65.activity.unshift(item);data.v65.activity=data.v65.activity.slice(0,100);log(title,detail,'v65');save();}
+function v65Record(title,detail=''){if(window.DRIUK_REFACTOR&&!window.DRIUK_REFACTOR.allowEvent('v65:'+String(title)+'|'+String(detail||''),2200))return false;const item={title,detail,at:new Date().toISOString()};data.v65.activity.unshift(item);data.v65.activity=data.v65.activity.slice(0,100);log(title,detail,'v65');save();}
 function v65DownloadJSON(name,obj){download(name,JSON.stringify(obj,null,2));}
 function v65Date(v){return v?new Date(v+'T12:00:00').toLocaleDateString('es-ES'):'Sin fecha';}
 function v65Status(x){return x==='done'?'Completado':x==='active'?'En curso':'Pendiente';}
@@ -6705,7 +6716,7 @@ apps.push(
  {id:'creator66',name:'Creator Hub 6.6',icon:'📹',group:'Creator',desc:'Producción, tareas, publicaciones y portfolio local.'}
 );
 
-function v66Record(title,detail){data.v66.activity.unshift({title:String(title).slice(0,100),detail:String(detail||'').slice(0,240),at:new Date().toISOString()});data.v66.activity=data.v66.activity.slice(0,100);try{log('6.6 · '+title,detail,'creator');}catch(_){save();}}
+function v66Record(title,detail){if(window.DRIUK_REFACTOR&&!window.DRIUK_REFACTOR.allowEvent('v66:'+String(title)+'|'+String(detail||''),2200))return false;data.v66.activity.unshift({title:String(title).slice(0,100),detail:String(detail||'').slice(0,240),at:new Date().toISOString()});data.v66.activity=data.v66.activity.slice(0,100);try{log('6.6 · '+title,detail,'creator');}catch(_){save();}}
 function v66Download(name,content,type='application/json'){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);}
 function v66Page(id){
  const d=data.v66;
@@ -7413,7 +7424,7 @@ function d10ProfileHTML(){const p=d10Data.profile;return `<form class="d10-form"
 function d10ThemesHTML(){const s=d10Data.settings;return `<form class="d10-form" data-d10-form="theme"><label>Color principal<input type="color" name="accent" value="${d10Esc(s.accent)}"></label><label>Escala de texto<select name="fontScale"><option value="90" ${s.fontScale===90?'selected':''}>90%</option><option value="100" ${s.fontScale===100?'selected':''}>100%</option><option value="110" ${s.fontScale===110?'selected':''}>110%</option><option value="125" ${s.fontScale===125?'selected':''}>125%</option></select></label><label><input type="checkbox" name="contrast" ${s.contrast?'checked':''}> Alto contraste</label><label><input type="checkbox" name="reducedMotion" ${s.reducedMotion?'checked':''}> Reducir animaciones</label><label><input type="checkbox" name="compact" ${s.compact?'checked':''}> Diseño compacto</label><button class="d5-btn primary">Aplicar y guardar tema</button></form>${d10Notice('La personalización se aplica a la interfaz de la versión 10.0. Los paquetes de temas compartidos necesitan un sistema de publicación seguro.')}`;}
 function d10HardwareHTML(){return `<form class="d10-form" data-d10-form="hardware"><label>Componente<input name="name" required placeholder="GPU, CPU, RAM…"></label><label>Modelo / especificación<input name="spec" required placeholder="Modelo y datos introducidos manualmente"></label><label>Notas<input name="notes"></label><button class="d5-btn primary">Guardar componente</button></form><div class="d10-list">${d10Data.hardware.map(h=>`<div class="d10-row"><div><b>${d10Esc(h.name)}</b><small>${d10Esc(h.spec)} · ${d10Esc(h.notes)}</small></div></div>`).join('')||'<p class="d10-muted">No hay componentes registrados.</p>'}</div>${d10Notice('La web no detecta automáticamente tu GPU, temperaturas ni sensores. Eso requiere una aplicación nativa con permisos adecuados.','warn')}`;}
 function d10NetworkHTML(){return `<form class="d10-form" data-d10-form="network"><label>Destino / servidor probado<input name="target" value="1.1.1.1"></label><label>Ping medio (ms)<input name="ping" type="number" min="0" step="0.1" required></label><label>Jitter (ms)<input name="jitter" type="number" min="0" step="0.1"></label><label>Pérdida (%)<input name="loss" type="number" min="0" max="100" step="0.1"></label><label>Tipo de conexión<input name="connection" value="Ethernet"></label><button class="d5-btn primary">Guardar resultado aportado</button></form>${d10Notice('Los valores se introducen a partir de una prueba externa o manual. Un sitio estático no realiza ping ICMP ni mide la ruta real de tu juego.','warn')}<div class="d10-list">${d10Data.networkTests.map(t=>`<div class="d10-row"><div><b>${d10Esc(t.target)} · ${t.ping} ms</b><small>Jitter ${t.jitter} ms · pérdida ${t.loss}% · ${d10Esc(t.connection)}</small></div><small>${d10Date(t.at)}</small></div>`).join('')||'<p class="d10-muted">Todavía no hay resultados guardados.</p>'}</div>`;}
-function d10OptimizerHTML(){return `${d10Notice('Driuk Optimizer continúa siendo un programa Windows independiente. Esta página no optimiza Windows ni reemplaza el ejecutable.','warn')}<div class="d10-grid">${d10Card('Driuk Optimizer 3.0.4','Aplicación de Windows entregada separadamente.','DESCARGA LOCAL')}${d10Card('Documentación','Consulta las notas de versión y la guía de backend.','DOCUMENTACIÓN','d10support')}</div><p><a class="d10-download" href="./Driuk_Optimizer_3.0.4.exe" download>Descargar Driuk Optimizer 3.0.4 (.exe)</a></p><form class="d10-form" data-d10-form="optimizer-report"><label>Nota del informe importado<textarea name="detail" rows="3" placeholder="Describe el informe exportado por el Optimizer…"></textarea></label><button class="d5-btn primary">Guardar referencia local</button></form><p class="d10-muted">Para comparar diagnósticos, importa aquí los datos que hayas exportado desde la aplicación; no se ejecuta ni se inspecciona el sistema desde el navegador.</p>`;}
+function d10OptimizerHTML(){return `${d10Notice('Driuk Optimizer continúa siendo un programa Windows independiente. Esta página no optimiza Windows ni reemplaza el ejecutable.','warn')}<div class="d10-grid">${d10Card('Driuk Optimizer 3.0.4','Aplicación de Windows entregada separadamente.','DESCARGA LOCAL')}${d10Card('Documentación','Consulta las notas de versión y la guía de backend.','DOCUMENTACIÓN','d10support')}</div><p><a class="d10-download" href="#optimizer-release-not-configured" data-optimizer-download="installer" aria-disabled="true">Descargar Driuk Optimizer 3.0.4 (.exe)</a></p><form class="d10-form" data-d10-form="optimizer-report"><label>Nota del informe importado<textarea name="detail" rows="3" placeholder="Describe el informe exportado por el Optimizer…"></textarea></label><button class="d5-btn primary">Guardar referencia local</button></form><p class="d10-muted">Para comparar diagnósticos, importa aquí los datos que hayas exportado desde la aplicación; no se ejecuta ni se inspecciona el sistema desde el navegador.</p>`;}
 function d10PrivacyHTML(){return `<div class="d10-grid stats"><div class="d10-stat"><b>${d10Data.library.length}</b><span>Juegos</span></div><div class="d10-stat"><b>${d10Data.projects.length}</b><span>Proyectos</span></div><div class="d10-stat"><b>${d10Data.records.length}</b><span>Registros</span></div><div class="d10-stat"><b>${d10Data.timeline.length}</b><span>Eventos locales</span></div></div>${d10Notice('Los datos de 10.0 se guardan en el almacenamiento local de este navegador. La exportación crea un archivo que tú controlas. No se envían automáticamente.')}<div class="d10-toolbar"><button class="d5-btn primary" data-d10-action="backup-export">Exportar copia completa 10.0</button><label class="d5-btn">Importar copia<input type="file" id="d10-backup-file" accept="application/json,.json" hidden></label><button class="d5-btn danger" data-d10-action="local-clear">Borrar solo datos locales 10.0</button></div><p class="d10-muted">Importar sobrescribe los datos de INFINITY EVOLUTION después de pedir confirmación. Los datos de las versiones anteriores no se eliminan.</p>`;}
 function d10WorkflowHTML(){return `${d10Notice('Los flujos ejecutables de esta entrega operan sobre datos locales. Los pasos que requieren backend se muestran como especificación, no se simulan como acciones online.')}<div class="d10-list">${d10Workflows.map(w=>`<article class="d10-panel"><div class="d10-card-top"><b>${d10Esc(w.name)}</b><small>${d10Esc(w.trigger)}</small></div><ol>${w.steps.map(s=>`<li>${d10Esc(s)}</li>`).join('')}</ol><button class="d5-btn" data-d10-workflow="${w.id}">Registrar ejecución local de prueba</button></article>`).join('')}</div>`;}
 function d10QualityHTML(){return `${d10Notice('Auditoría ejecutada en el navegador actual. No sustituye una batería de pruebas de despliegue.')}<button class="d5-btn primary" data-d10-action="quality-run">Ejecutar auditoría</button><div id="d10-quality-results"></div>`;}
@@ -7527,7 +7538,7 @@ function d11Esc(v){return d10Esc(v);}
 function d11Id(p='d11'){return p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
 function d11Date(v){return d10Date(v||new Date());}
 function d11Download(name,data,type='application/json'){d8Download(name,typeof data==='string'?data:JSON.stringify(data,null,2),type);}
-function d11Emit(type,payload={}){const e={id:d11Id('event'),type,payload,at:new Date().toISOString()};d11Data.history.unshift(e);d11Data.history=d11Data.history.slice(0,500);d11Save();try{window.dispatchEvent(new CustomEvent('driuk:omniverse-event',{detail:e}));}catch(_){}return e;}
+function d11Emit(type,payload={}){if(window.DRIUK_REFACTOR&&!window.DRIUK_REFACTOR.allowEvent('d11:'+String(type)+'|'+JSON.stringify(payload||{}),2200))return null;const e={id:d11Id('event'),type,payload,at:new Date().toISOString()};d11Data.history.unshift(e);d11Data.history=d11Data.history.slice(0,500);d11Save();try{window.dispatchEvent(new CustomEvent('driuk:omniverse-event',{detail:e}));}catch(_){}return e;}
 function d11Stats(){return {sections:d11Sections.length,ideas:d11Features.length,modules:d11Apps.length,games:d11Games.length,records:d11Data.records.length,edges:d11Data.edges.length,notes:d11Data.notes.length,sessions:d11Data.sessions.length,flows:d11Data.flows.length,history:d11Data.history.length};}
 function d11Pill(text,kind='info'){return `<span class="d10-status ${kind}">${d11Esc(text)}</span>`;}
 function d11Notice(text,kind='info'){return `<div class="d10-notice ${kind}">${d11Esc(text)}</div>`;}
@@ -7594,7 +7605,7 @@ function d11HandleClick(e){const btn=e.target.closest('button');if(!btn)return;c
  if(a==='health-run')d11RunHealth(w);
  if(a==='perf-run'){const host=w.querySelector('#d11-perf-results');if(host){const nav=performance.getEntriesByType('navigation')[0];host.innerHTML=`<div class="d10-panel"><b>Entorno del navegador</b><p>Tiempo de carga: ${nav?Math.round(nav.loadEventEnd-nav.startTime)+' ms':'No disponible'}</p><p>HTML transferido: ${nav?.transferSize||'No disponible'} bytes (si el navegador lo expone)</p><p>Memoria JS: ${performance.memory?.usedJSHeapSize?Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':'No expuesta por este navegador'}</p></div>`;}}
  if(a==='compat-run'){const host=w.querySelector('#d11-compat-results');if(host){const checks=[['Service Worker','serviceWorker' in navigator],['Gamepad API','getGamepads' in navigator],['Web Audio','AudioContext' in window||'webkitAudioContext' in window],['IndexedDB','indexedDB' in window],['File System Access','showOpenFilePicker' in window],['WebGL',(()=>{try{return !!document.createElement('canvas').getContext('webgl');}catch(_){return false;}})()]];host.innerHTML=`<div class="d10-list">${checks.map(([n,ok])=>`<div class="d10-row"><b>${ok?'✓':'—'} ${n}</b>${d11Pill(ok?'Disponible':'No detectado',ok?'ok':'warn')}</div>`).join('')}</div>`;}}
- if(a==='update-notes')d10Notify('Consulta CHANGELOG_11.0.txt para las notas de versión.');
+ if(a==='update-notes')d10Notify('Consulta docs/history/CHANGELOG_11.0.txt para las notas de versión.');
  if(a==='procedural-export')d11Download('Driuk_Procedural_Map_11.0.json',d11Data.preferences.procedural||{});
  if(a==='gameblueprint-export'&&d11Data.preferences.lastBlueprint)d11Download('Driuk_Game_Design_Brief_11.0.md',d11Data.preferences.lastBlueprint.markdown,'text/markdown');
  if(a==='gameblueprint-json'&&d11Data.preferences.lastBlueprint)d11Download('Driuk_Game_Design_Brief_11.0.json',d11Data.preferences.lastBlueprint.blueprint);
@@ -7651,9 +7662,9 @@ function d12Esc(x){return d11Esc(String(x??''));}
 function d12Date(x){return d11Date(x);}
 function d12Notify(x){try{d10Notify(x);}catch(_){try{notify(x);}catch(__){}}}
 function d12Download(name,obj,type='application/json'){d11Download(name,typeof obj==='string'?obj:JSON.stringify(obj,null,2),type);}
-function d12Log(type,payload={}){d12Data.records.unshift({id:d12Id('event'),type,payload,at:new Date().toISOString()});d12Data.records=d12Data.records.slice(0,1500);d12Save();}
+function d12Log(type,payload={}){if(window.DRIUK_REFACTOR&&!window.DRIUK_REFACTOR.allowEvent('d12:'+String(type)+'|'+JSON.stringify(payload||{}),2200))return false;d12Data.records.unshift({id:d12Id('event'),type,payload,at:new Date().toISOString()});d12Data.records=d12Data.records.slice(0,1500);d12Save();}
 function d12Notice(text,kind='info'){return d11Notice(text,kind);}
-function d12Header(app){return `<header class="d10-head"><div><div class="d10-eyebrow">INFINITY SINGULARITY · 12.0</div><h2>${d12Esc(app?.icon||'🌌')} ${d12Esc(app?.name||'INFINITY SINGULARITY')}</h2><p>${d12Esc(app?.desc||'Sistema operativo gaming extensible · local-first')}</p></div><span class="d10-version">12.0</span></header>`;}
+function d12Header(app){return `<header class="d10-head"><div><div class="d10-eyebrow">INFINITY SINGULARITY · build 12.1</div><h2>${d12Esc(app?.icon||'🌌')} ${d12Esc(app?.name||'INFINITY SINGULARITY')}</h2><p>${d12Esc(app?.desc||'Sistema operativo gaming extensible · local-first')}</p></div><span class="d10-version">BUILD 12.1</span></header>`;}
 function d12Card(title,desc,tag='LOCAL',open=''){return `<article class="d10-card"><div class="d10-card-top"><span>✦</span><small>${d12Esc(tag)}</small></div><b>${d12Esc(title)}</b><p>${d12Esc(desc)}</p>${open?`<button class="d5-btn" data-d12-open="${d12Esc(open)}">Abrir</button>`:''}</article>`;}
 function d12Stats(){return {modulos:d12Apps.length,areas:d12Sections.length,requisitos:d12Sections.reduce((n,s)=>n+s.items.length,0),juegos:d12Games.length,flujos:d12Workflows.length,sesiones:d12Data.runtimeSessions.length,snapshots:d12Data.snapshots.length,recursos:d12Data.assets.length,incidencias:d12Data.incidents.length};}
 function d12Dashboard(){const s=d12Stats();return `<div class="d10-grid stats">${[['Módulos nuevos',s.modulos],['Áreas nuevas',s.areas],['Requisitos',s.requisitos],['Juegos propuestos',s.juegos],['Flujos',s.flujos],['Sesiones locales',s.sesiones],['Estados guardados',s.snapshots],['Incidencias',s.incidencias]].map(x=>`<div class="d10-stat"><b>${x[1]}</b><span>${d12Esc(x[0])}</span></div>`).join('')}</div>${d12Notice('INFINITY SINGULARITY añade 74 grupos y 740 requisitos: el documento anuncia 600 ideas principales y luego incluye 140 adicionales en 14 grupos. Los prototipos locales funcionan en este navegador; servicios compartidos, publicación privada, sincronización y funciones de IA externa requieren backend/API.','warn')}<h3>Seis sistemas transversales</h3><div class="d10-grid">${d12Systems.map(s=>d12Card(s.name,s.goal,'SISTEMA','d12architecture')).join('')}</div><h3>Centro de ejecución y creación</h3><div class="d10-grid">${d12Card('Runtime Orchestrator','Crea y controla sesiones de prueba locales.','LOCAL','d12runtime')}${d12Card('Deterministic Engine','Genera secuencias reproducibles a partir de semillas.','LOCAL','d12deterministic')}${d12Card('World Graph Studio','Crea zonas y conexiones entre escenas.','LOCAL','d12worldgraph')}${d12Card('Physics Playground','Simula parámetros físicos sencillos.','LOCAL','d12physics')}${d12Card('Visual Logic Debugger','Diseña y revisa flujos de nodos sin ejecutar código arbitrario.','LOCAL','d12logicdebug')}${d12Card('Release Builder','Prepara manifiestos locales de publicación.','LOCAL','d12releasebuilder')}${d12Card('Package Integrity Center','Calcula hashes de archivos compatibles.','LOCAL','d12integrity')}${d12Card('Tournament Format Lab','Genera cuadros y ligas locales.','LOCAL','d12tournamentformats')}${d12Card('Digital Preservation Vault','Crea un inventario portable de proyectos.','LOCAL','d12preservation')}${d12Card('Roadmap 12.0','Consulta, filtra y exporta las 740 propuestas.','740 REQUISITOS','d12roadmap')}</div><div class="d10-toolbar"><button class="d5-btn primary" data-d12-action="backup-export">Exportar copia 12.0</button><button class="d5-btn" data-d12-open="d12observability">Ejecutar diagnóstico</button><button class="d5-btn" data-d12-open="d12games">Ver 40 conceptos de juegos</button></div><h3>Actividad técnica reciente</h3>${d12HistoryHTML(10)}`;}
@@ -7861,4 +7872,6 @@ init();
 })();
 </script>
 
+
+<script src="./driuk-refactor-12.1.js" defer></script>
 </body>

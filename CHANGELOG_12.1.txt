@@ -1,0 +1,16 @@
+DRIUK GAMING HUB 12.1 — INFINITY REFINED
+
+- Refactor no destructivo sobre 12.0.
+- Build y perfil normalizados; estados Firebase / local / WebRTC explicitados.
+- Versiones anteriores de aplicaciones OS agrupadas sin eliminar accesos.
+- Inventario apilado por itemId + rareza, instancias expandibles y venta en lote de duplicados.
+- Fallback de identidad de amigos y llamadas.
+- Guardias de idempotencia, rate-limit y longitud en chat/propuestas.
+- Feed largo/transcripción plegable; historial y feed paginados.
+- Corrección de clasificación inicial de Último Minuto.
+- Modo ligero, reduced-motion, lazy loading y caché PWA versionado.
+- Documentación histórica movida a docs/history sin eliminarla.
+- Driuk Optimizer se publica mediante GitHub Releases; ejecutables sin cambios en paquete separado.
+- Guía Fortnite: nomenclatura Performance corregida, recomendaciones condicionadas a mediciones y actuación de teclado magnético actualizada a 0,005 mm según el dato facilitado.
+- Etiquetas principales de Infinity/OS unificadas como subsistemas bajo la build 12.1; versiones internas históricas conservadas.
+- Guardia de enlaces de GitHub Releases idempotente para evitar listeners de fallback duplicados.

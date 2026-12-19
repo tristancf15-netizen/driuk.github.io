@@ -1,6 +1,26 @@
-DRIUK GAMING HUB 12.0 — INFINITY SINGULARITY
+DRIUK GAMING HUB 12.1 — INFINITY REFINED
 
-Esta entrega continúa la versión 11.0 y conserva el contenido heredado.
-Para instalarla en GitHub Pages, extrae el ZIP y sube su contenido a la raíz del repositorio. index.html debe quedar directamente en esa raíz.
+Esta entrega parte de 12.0 INFINITY SINGULARITY y aplica una refactorización no destructiva. Conserva los juegos/prototipos, módulos, chat y amigos Firebase, llamadas WebRTC 1:1, OS, Arcade/Play, Tools, Market, inventario, PWA y descargas del Optimizer.
 
-Consulta README_GITHUB_PAGES_12.0.txt para instrucciones específicas, ROADMAP_12.0_COMPLETE.md para la hoja de ruta y BACKEND_SETUP_12.0.md para servicios externos.
+INSTALACIÓN EN GITHUB PAGES
+1. Extrae el ZIP.
+2. Sube el contenido a la raíz del repositorio de GitHub Pages.
+3. Asegúrate de que index.html esté directamente en la raíz.
+4. Espera a que GitHub Pages publique y abre el sitio.
+5. Si el navegador conserva la PWA anterior, cierra las pestañas abiertas del sitio y vuelve a cargar; el Service Worker usa un caché versionado nuevo.
+
+DOCUMENTACIÓN
+- docs/REFACTOR_REPORT_12.1.md: cambios por archivo y sección.
+- docs/REGRESSION_CHECKLIST_12.1.md: las tres pasadas de auditoría.
+- docs/SETUP_SPEC_12.1.md: datos conocidos de periféricos.
+- docs/RELEASES_UPLOAD_GUIDE_12.1.md: publicación de descargas del Optimizer.
+- docs/history/: roadmaps, changelogs, Firebase y documentación histórica conservada.
+
+DRIUK OPTIMIZER
+El Optimizer sigue siendo una aplicación Windows independiente. Para que los botones descarguen, publica ambos ejecutables incluidos en Driuk_Optimizer_3.0.4_Release_Assets.zip como assets de un GitHub Release con los mismos nombres. En dominio personalizado, configura window.DRIUK_GITHUB_REPO = 'OWNER/REPO' antes de cargar driuk-refactor-12.1.js. Consulta docs/RELEASES_UPLOAD_GUIDE_12.1.md y optimizer/README_RELEASE_ASSETS.txt.
+
+ORIGEN DE DATOS
+Las tarjetas distinguen Firebase, local/navegador y servicios que necesitan TURN/backend. La autenticación Firebase no convierte automáticamente favoritos, historial o perfiles OS locales en datos sincronizados. Las llamadas existentes son WebRTC 1:1: TURN puede ser necesario según la red; SFU sería necesario para una arquitectura de llamadas grupales, que no se anuncia como activa.
+
+LIMITACIÓN DE RENDIMIENTO
+La refactorización añade carga diferida, paginación, modo ligero y respeto a reduced motion. El objetivo de 45+ FPS debe medirse en la tablet escolar concreta; no puede certificarse desde el paquete sin ese dispositivo.
