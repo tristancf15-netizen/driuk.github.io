@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 12.1.4 — INFINITY PLAY EXPANSION",
-  "short_name": "Driuk Hub 12.1.4",
-  "description": "Driuk Gaming Hub 12.1.4 — incorpora dos juegos originales incrustados en index.html: shooter táctico offline y deducción social local.",
+  "name": "Driuk Gaming Hub 12.1.5 — WINTER ROGUELIKE EXPANSION",
+  "short_name": "Driuk Hub 12.1.5",
+  "description": "Driuk Gaming Hub 12.1.5 — añade BRUMA: EL GRAN ESCAPE, roguelike original de extracción invernal integrado en index.html.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

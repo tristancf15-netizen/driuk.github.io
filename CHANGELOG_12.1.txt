@@ -49,3 +49,12 @@ MICROPARCHE 12.1.1 — FINAL POLISH
 - Nombres, código, diseño, escenarios y arte vectorial originales; no se incorporan marcas, personajes, mapas, iconos, sonidos o interfaces de terceros.
 - PWA, caché, build, manifiesto, catálogo y documentación actualizados a 12.1.4.
 - Conservación no destructiva de los juegos anteriores, historial Firebase, módulos, documentación histórica y distribución separada del Optimizer.
+
+
+## 12.1.5 — WINTER ROGUELIKE EXPANSION
+- Añadido BRUMA: EL GRAN ESCAPE, roguelike de extracción invernal original, con cinco sectores de disposición variable y faroles coleccionables.
+- Añadidos Vigías mecánicos con rutinas de patrulla/seguimiento, impulso evasivo, pulso de aurora, calor limitado y mejoras aleatorias entre sectores.
+- Añadidos teclado, cruceta y botones táctiles; récord local protegido ante almacenamiento no disponible.
+- El juego se incorpora como payload Base64 dentro de index.html y se registra en la biblioteca principal, Launcher, Infinity, favoritos, continuar jugando e historial local.
+- Se conservan sin cambios los cinco payloads previos, módulos, historial persistente y publicación separada de Driuk Optimizer.
+- Build, manifiesto, Service Worker, caché PWA y documentación actualizados a 12.1.5.

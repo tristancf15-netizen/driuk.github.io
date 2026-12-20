@@ -1,27 +1,27 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "12.1.4",
-  "codename": "INFINITY PLAY EXPANSION",
+  "version": "12.1.5",
+  "codename": "WINTER ROGUELIKE EXPANSION",
   "entry": "index.html",
   "hosting": "GitHub Pages",
-  "base_version": "12.0",
+  "base_version": "12.1.4",
   "games_embedded_in": "index.html",
   "optimizer": "Driuk Optimizer remains a separate Windows application; downloadable from GitHub Releases.",
-  "new_modules": 78,
+  "new_modules": 0,
   "total_registered_modules": 540,
-  "new_roadmap_sections": 74,
-  "new_roadmap_ideas": 740,
-  "new_game_concepts": 40,
-  "integration_workflows": 20,
+  "new_roadmap_sections": 0,
+  "new_roadmap_ideas": 0,
+  "new_game_concepts": 1,
+  "integration_workflows": 0,
   "architecture_pillars": 6,
-  "archive": "Driuk_Gaming_Hub_12.1.4_GitHub_Pages.zip",
-  "release": "INFINITY PLAY EXPANSION",
-  "notes": "Refactor no destructivo: se conservan los juegos y los módulos; se unifica identidad/build, origen de datos, agrupación del inventario, guardias idempotentes, historial/feed paginados, modo ligero y estructura de documentación. Los ejecutables del Optimizer se publican aparte como assets de GitHub Releases. Las llamadas WebRTC son 1:1 con señalización Firebase; TURN depende de configuración y red. 12.1.4 adds two self-contained original local games embedded in index.html: VECTOR BREACH (single-player tactical FPS versus five AI opponents) and ISLA EN SOMBRA (4–10 player local pass-and-play deduction). Neither game provides online matchmaking or networking.",
+  "archive": "Driuk_Gaming_Hub_12.1.5_GitHub_Pages.zip",
+  "release": "WINTER ROGUELIKE EXPANSION",
+  "notes": "Entrega basada directamente en Driuk Gaming Hub 12.1.4. Este parche incorpora BRUMA: EL GRAN ESCAPE como juego web original, individual y autónomo dentro de index.html; mantiene sin cambios los cinco payloads previos, el catálogo, los módulos y el historial persistente. Los ejecutables de Driuk Optimizer siguen publicándose por separado como assets de GitHub Releases. Las llamadas WebRTC existentes son 1:1; no se ofrece multijugador online en BRUMA.",
   "optimizer_assets_package": "Driuk_Optimizer_3.0.4_Release_Assets.zip",
   "web_bundle_optimizer_executables": false,
   "legacy_docs_directory": "docs/history/",
-  "documentation_report": "docs/MICRO_PATCH_REPORT_12.1.4.md",
-  "regression_checklist": "docs/REGRESSION_CHECKLIST_12.1.4.md",
+  "documentation_report": "docs/MICRO_PATCH_REPORT_12.1.5.md",
+  "regression_checklist": "docs/REGRESSION_CHECKLIST_12.1.5.md",
   "setup_spec": "docs/SETUP_SPEC_12.1.md",
   "new_refactor_layer": "driuk-refactor-12.1.js",
   "module_count_semantics": "540 es el total acumulado de registros de módulos del catálogo histórico D9–D12, no el número de aplicaciones instaladas ni de botones visibles en Driuk OS. El contador visible de aplicaciones OS utiliza apps.length.",
@@ -41,18 +41,18 @@
     "docs/history/",
     "docs/firebase/"
   ],
-  "patch_version": "12.1.4",
+  "patch_version": "12.1.5",
   "patch_scope": [
-    "two new self-contained browser games embedded in index.html",
-    "VECTOR BREACH: tactical first-person raycast game against five AI opponents",
-    "ISLA EN SOMBRA: local 4–10 player hidden-role pass-and-play game",
+    "one new self-contained browser roguelike embedded inside index.html as Base64 payload",
+    "BRUMA: EL GRAN ESCAPE: five changing winter sectors, five aurora lanterns per sector, evasive sentries, dash and stun pulse, randomized upgrades, local high score and mobile controls",
+    "registers the new game in the main arcade, Driuk Launcher, Driuk Infinity library, favorites, continue-playing, party planning and local launch history",
     "PWA cache, metadata, build labels and release documentation refresh",
-    "preserves all existing modules, embedded games, Firebase records and separate Optimizer release assets",
-    "fixes a pre-existing malformed template-literal boundary in the Último Minuto league table renderer"
+    "preserves all previous embedded game payloads, modules, Firebase records/history and separate Optimizer release assets",
+    "uses original names, story, characters, vector art, environment, interface and code; no copied Fortnite or Grinch assets"
   ],
-  "patch_notes": "Expansión no destructiva de Driuk Play: añade dos juegos originales cuyo código completo está integrado en index.html. VECTOR BREACH es un shooter táctico individual contra cinco rivales controlados por IA; ISLA EN SOMBRA es un juego local de deducción social por turnos para 4–10 personas que comparten un dispositivo. No usan recursos, personajes, mapas, marcas, audio ni interfaces de terceros. No son partidas online. También se corrige un cierre de template literal preexistente en la tabla de clasificación de ÚLTIMO MINUTO que impedía compilar el JavaScript de ese juego.",
-  "release_notes": "12.1.4 — INFINITY PLAY EXPANSION: dos juegos originales integrados en index.html, sin descargas de juegos ni archivos externos. Se conservan los contenidos y módulos de 12.1.3. Incluye una corrección sintáctica puntual en la tabla interna de ÚLTIMO MINUTO.",
-  "new_games_integrated": 2,
+  "patch_notes": "Expansión no destructiva de Driuk Play: añade BRUMA: EL GRAN ESCAPE, roguelike original individual de extracción invernal con cinco sectores generados por partida, faroles coleccionables, Vigías mecánicos que hay que esquivar, impulso, pulso de aurora y mejoras aleatorias entre sectores. El código completo está integrado en index.html. No necesita descargas, cuenta ni conexión, y no ofrece multijugador online. No incorpora personajes, mapas, marcas, sonidos, iconos ni interfaces de Fortnite o de otros juegos.",
+  "release_notes": "12.1.5 — WINTER ROGUELIKE EXPANSION: BRUMA: EL GRAN ESCAPE queda integrado dentro de index.html, con cinco sectores, botín, enemigos de patrulla/seguimiento, habilidades de evasión, mejoras aleatorias y controles táctiles. Conserva los cinco juegos de 12.1.4 y todos los archivos previos. Juego original individual, sin recursos de terceros.",
+  "new_games_integrated": 1,
   "integrated_games": [
     {
       "id": "vectorbreach",
@@ -67,7 +67,16 @@
       "mode": "Deducción social local por turnos, 4–10 personas",
       "multiplayer": "Pass-and-play en un dispositivo; sin red",
       "assets": "Código, roles y escenarios originales en index.html"
+    },
+    {
+      "id": "bruma",
+      "title": "BRUMA: EL GRAN ESCAPE",
+      "mode": "Roguelike individual de extracción invernal; cinco sectores aleatorios, botín, Vigías, impulso, pulso, mejoras y permadeath",
+      "multiplayer": "No; modo offline local",
+      "assets": "Código y arte vectorial propios, incrustados en index.html; récord local opcional"
     }
   ],
-  "micro_patch_version": "12.1.4"
+  "micro_patch_version": "12.1.5",
+  "previous_embedded_games_preserved": 5,
+  "total_embedded_games": 6
 }
