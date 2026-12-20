@@ -1,27 +1,27 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "12.1.5",
-  "codename": "WINTER ROGUELIKE EXPANSION",
+  "version": "12.1.6",
+  "codename": "COMPETITIVE DUO EXPANSION",
   "entry": "index.html",
   "hosting": "GitHub Pages",
-  "base_version": "12.1.4",
+  "base_version": "12.1.5",
   "games_embedded_in": "index.html",
   "optimizer": "Driuk Optimizer remains a separate Windows application; downloadable from GitHub Releases.",
   "new_modules": 0,
   "total_registered_modules": 540,
   "new_roadmap_sections": 0,
   "new_roadmap_ideas": 0,
-  "new_game_concepts": 1,
+  "new_game_concepts": 2,
   "integration_workflows": 0,
   "architecture_pillars": 6,
-  "archive": "Driuk_Gaming_Hub_12.1.5_GitHub_Pages.zip",
-  "release": "WINTER ROGUELIKE EXPANSION",
-  "notes": "Entrega basada directamente en Driuk Gaming Hub 12.1.4. Este parche incorpora BRUMA: EL GRAN ESCAPE como juego web original, individual y autónomo dentro de index.html; mantiene sin cambios los cinco payloads previos, el catálogo, los módulos y el historial persistente. Los ejecutables de Driuk Optimizer siguen publicándose por separado como assets de GitHub Releases. Las llamadas WebRTC existentes son 1:1; no se ofrece multijugador online en BRUMA.",
+  "archive": "Driuk_Gaming_Hub_12.1.6_GitHub_Pages.zip",
+  "release": "COMPETITIVE DUO EXPANSION",
+  "notes": "Entrega basada directamente en Driuk Gaming Hub 12.1.5. Incorpora DRIUK BOX ARENA y DRIUK DUO FRONTIER como juegos web originales autónomos dentro de index.html. Conserva los seis payloads anteriores y los archivos previos. Los rangos son locales al navegador; los dos modos enfrentan al jugador contra IA y no ofrecen matchmaking, clasificación global o multijugador online. Driuk Optimizer continúa separado como aplicación Windows.",
   "optimizer_assets_package": "Driuk_Optimizer_3.0.4_Release_Assets.zip",
   "web_bundle_optimizer_executables": false,
   "legacy_docs_directory": "docs/history/",
-  "documentation_report": "docs/MICRO_PATCH_REPORT_12.1.5.md",
-  "regression_checklist": "docs/REGRESSION_CHECKLIST_12.1.5.md",
+  "documentation_report": "docs/MICRO_PATCH_REPORT_12.1.6.md",
+  "regression_checklist": "docs/REGRESSION_CHECKLIST_12.1.6.md",
   "setup_spec": "docs/SETUP_SPEC_12.1.md",
   "new_refactor_layer": "driuk-refactor-12.1.js",
   "module_count_semantics": "540 es el total acumulado de registros de módulos del catálogo histórico D9–D12, no el número de aplicaciones instaladas ni de botones visibles en Driuk OS. El contador visible de aplicaciones OS utiliza apps.length.",
@@ -41,18 +41,19 @@
     "docs/history/",
     "docs/firebase/"
   ],
-  "patch_version": "12.1.5",
+  "patch_version": "12.1.6",
   "patch_scope": [
-    "one new self-contained browser roguelike embedded inside index.html as Base64 payload",
-    "BRUMA: EL GRAN ESCAPE: five changing winter sectors, five aurora lanterns per sector, evasive sentries, dash and stun pulse, randomized upgrades, local high score and mobile controls",
-    "registers the new game in the main arcade, Driuk Launcher, Driuk Infinity library, favorites, continue-playing, party planning and local launch history",
-    "PWA cache, metadata, build labels and release documentation refresh",
-    "preserves all previous embedded game payloads, modules, Firebase records/history and separate Optimizer release assets",
-    "uses original names, story, characters, vector art, environment, interface and code; no copied Fortnite or Grinch assets"
+    "two new self-contained browser games embedded as Base64 payloads inside index.html",
+    "DRIUK BOX ARENA: 1v1 simulated ranked boxfight, best-of-five rounds, AI opponent, placeable panels, panel editing, shooting/reload, local Driuk rank points and mobile controls",
+    "DRIUK DUO FRONTIER: simulated ranked duo survival with one AI teammate, five AI duos, loot, dynamic safe zone, limited team re-entry, ally revive, local rank points and mobile controls",
+    "registers both games in the main arcade, Driuk Launcher, Driuk Infinity library, favorites, continue-playing, party planning, tournament/team selectors and local launch history",
+    "PWA cache, metadata, build labels and release documentation updated to 12.1.6 / v1216",
+    "preserves all six previous game payloads, modules, Firebase records/history and separate Optimizer release assets",
+    "original game names, maps, code, art and interfaces; no copied Epic Games or Fortnite assets"
   ],
-  "patch_notes": "Expansión no destructiva de Driuk Play: añade BRUMA: EL GRAN ESCAPE, roguelike original individual de extracción invernal con cinco sectores generados por partida, faroles coleccionables, Vigías mecánicos que hay que esquivar, impulso, pulso de aurora y mejoras aleatorias entre sectores. El código completo está integrado en index.html. No necesita descargas, cuenta ni conexión, y no ofrece multijugador online. No incorpora personajes, mapas, marcas, sonidos, iconos ni interfaces de Fortnite o de otros juegos.",
-  "release_notes": "12.1.5 — WINTER ROGUELIKE EXPANSION: BRUMA: EL GRAN ESCAPE queda integrado dentro de index.html, con cinco sectores, botín, enemigos de patrulla/seguimiento, habilidades de evasión, mejoras aleatorias y controles táctiles. Conserva los cinco juegos de 12.1.4 y todos los archivos previos. Juego original individual, sin recursos de terceros.",
-  "new_games_integrated": 1,
+  "patch_notes": "Expansión no destructiva de Driuk Play y Driuk Competitive. Añade DRIUK BOX ARENA, duelo 1v1 contra IA al mejor de cinco con construcción/edición y puntos clasificatorios locales; y DRIUK DUO FRONTIER, supervivencia por dúos con compañero IA, cinco dúos rivales simulados, botín, zona dinámica, reentrada limitada y rangos locales. Ambos juegos están incrustados en index.html, funcionan sin descargas ni dependencias externas y cuentan con controles táctiles. No son juegos online: no tienen matchmaking real, usuarios remotos ni clasificación global.",
+  "release_notes": "12.1.6 — COMPETITIVE DUO EXPANSION: incorpora DRIUK BOX ARENA y DRIUK DUO FRONTIER, dos modos web originales con clasificación local contra IA. Conserva los seis juegos previos y la estructura de la 12.1.5.",
+  "new_games_integrated": 2,
   "integrated_games": [
     {
       "id": "vectorbreach",
@@ -74,9 +75,23 @@
       "mode": "Roguelike individual de extracción invernal; cinco sectores aleatorios, botín, Vigías, impulso, pulso, mejoras y permadeath",
       "multiplayer": "No; modo offline local",
       "assets": "Código y arte vectorial propios, incrustados en index.html; récord local opcional"
+    },
+    {
+      "id": "boxarena",
+      "title": "DRIUK BOX ARENA",
+      "mode": "Boxfight 1v1 al mejor de cinco contra un rival IA; construcción y edición de paneles; rangos locales propios de Driuk",
+      "multiplayer": "No; modo individual offline contra IA",
+      "assets": "Código y arte vectorial propios, incrustados en index.html; récord y rango locales"
+    },
+    {
+      "id": "duofrontier",
+      "title": "DRIUK DUO FRONTIER",
+      "mode": "Supervivencia simulada por dúos: jugador + compañero IA contra cinco dúos IA; suministros, zona dinámica, reanimación y una reentrada limitada por equipo",
+      "multiplayer": "No; un jugador con aliado IA y rivales IA, sin conexión online",
+      "assets": "Código y arte vectorial propios, incrustados en index.html; rango local"
     }
   ],
-  "micro_patch_version": "12.1.5",
-  "previous_embedded_games_preserved": 5,
-  "total_embedded_games": 6
+  "micro_patch_version": "12.1.6",
+  "previous_embedded_games_preserved": 6,
+  "total_embedded_games": 8
 }

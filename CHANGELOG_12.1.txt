@@ -58,3 +58,13 @@ MICROPARCHE 12.1.1 — FINAL POLISH
 - El juego se incorpora como payload Base64 dentro de index.html y se registra en la biblioteca principal, Launcher, Infinity, favoritos, continuar jugando e historial local.
 - Se conservan sin cambios los cinco payloads previos, módulos, historial persistente y publicación separada de Driuk Optimizer.
 - Build, manifiesto, Service Worker, caché PWA y documentación actualizados a 12.1.5.
+
+
+## 12.1.6 — COMPETITIVE DUO EXPANSION
+- Añadido DRIUK BOX ARENA: boxfight original 1v1 al mejor de cinco contra IA, con paneles construibles/editables, rondas y puntos/rangos locales.
+- Añadido DRIUK DUO FRONTIER: supervivencia original por dúos con compañero IA, cinco dúos rivales simulados, botín, zona dinámica, reanimación y reentrada limitada.
+- Ambos juegos incluyen controles de teclado/ratón y botones táctiles y se ejecutan sin descargas dentro de index.html.
+- Registrados en el catálogo, biblioteca Infinity, Launcher, favoritos, continuar jugando, planificador de partidas y selectores competitivos.
+- Rangos propios de Driuk, persistidos localmente por navegador y separados por juego; no son rangos oficiales ni una clasificación online.
+- Caché PWA, manifiestos, metadatos de publicación, build y documentación actualizados a 12.1.6 / v1216.
+- Conservados sin cambios los seis payloads de juego anteriores, el historial persistente y el Optimizer independiente.

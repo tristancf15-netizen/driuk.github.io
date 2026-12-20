@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 12.1.5 — WINTER ROGUELIKE EXPANSION",
-  "short_name": "Driuk Hub 12.1.5",
-  "description": "Driuk Gaming Hub 12.1.5 — añade BRUMA: EL GRAN ESCAPE, roguelike original de extracción invernal integrado en index.html.",
+  "name": "Driuk Gaming Hub 12.1.6 — COMPETITIVE DUO EXPANSION",
+  "short_name": "Driuk Hub 12.1.6",
+  "description": "Driuk Gaming Hub 12.1.6 — incorpora DRIUK BOX ARENA y DRIUK DUO FRONTIER, dos modos competitivos web originales con rangos locales.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

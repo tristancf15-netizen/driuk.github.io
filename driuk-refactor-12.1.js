@@ -1,4 +1,4 @@
-/* Driuk Gaming Hub 12.1.5 — WINTER ROGUELIKE EXPANSION
+/* Driuk Gaming Hub 12.1.6 — COMPETITIVE DUO EXPANSION
  * Non-destructive refactor layer: keeps legacy modules and game payloads intact.
  * Local guards and UI normalization only; Firebase/backend semantics remain in their original services.
  */
@@ -7,8 +7,8 @@
 
   const BUILD = Object.freeze({
     product: 'Driuk Gaming Hub',
-    version: '12.1.5',
-    codename: 'WINTER ROGUELIKE EXPANSION',
+    version: '12.1.6',
+    codename: 'COMPETITIVE DUO EXPANSION',
     baseVersion: '12.0',
     displayName: 'Driuk Cuenta Oficial 👍',
     handle: '@driuk',
@@ -105,7 +105,7 @@
     document.documentElement.dataset.driukCodename = BUILD.codename;
     document.title = `${BUILD.product} ${BUILD.version} — ${BUILD.codename}`;
     const description = document.querySelector('meta[name="description"]');
-    if (description) description.content = 'Driuk Gaming Hub 12.1.5 — WINTER ROGUELIKE EXPANSION. Ecosistema gaming local-first con juegos web, comunidad, herramientas y aplicaciones conectadas.';
+    if (description) description.content = 'Driuk Gaming Hub 12.1.6 — COMPETITIVE DUO EXPANSION. Ecosistema gaming local-first con juegos web, comunidad, herramientas y aplicaciones conectadas.';
     const brand = document.querySelector('.topbar .brand');
     if (brand) {
       brand.textContent = 'DRIUK HUB';
