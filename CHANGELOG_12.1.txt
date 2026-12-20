@@ -68,3 +68,14 @@ MICROPARCHE 12.1.1 — FINAL POLISH
 - Rangos propios de Driuk, persistidos localmente por navegador y separados por juego; no son rangos oficiales ni una clasificación online.
 - Caché PWA, manifiestos, metadatos de publicación, build y documentación actualizados a 12.1.6 / v1216.
 - Conservados sin cambios los seis payloads de juego anteriores, el historial persistente y el Optimizer independiente.
+
+
+## 12.1.7 — RIFT RUMBLE ARENA EXPANSION
+
+- Añadido DRIUK RIFT RUMBLE, un arena brawler original con tres combatientes seleccionables: NOVA, BRONT y LYRA.
+- Tres modos locales: Prisma Central 3 vs 3, Supervivencia todos contra todos y Asalto al Núcleo 3 vs 3, con rivales IA.
+- Incluye movimiento, apuntado/disparo, habilidad suprema, coberturas, puntuación de temporada y rangos locales.
+- Controles de teclado/ratón y controles táctiles; progreso guardado localmente cuando el navegador lo permite.
+- Juego integrado en index.html y registrado en Driuk Play, Infinity, Launcher, favoritos, continuar jugando y planificadores.
+- Conservados los ocho juegos anteriores y la estructura de 12.1.6.
+- Build, manifiesto, Service Worker y caché PWA actualizados a 12.1.7 / v1217.

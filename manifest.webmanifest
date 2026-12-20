@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 12.1.6 — COMPETITIVE DUO EXPANSION",
-  "short_name": "Driuk Hub 12.1.6",
-  "description": "Driuk Gaming Hub 12.1.6 — incorpora DRIUK BOX ARENA y DRIUK DUO FRONTIER, dos modos competitivos web originales con rangos locales.",
+  "name": "Driuk Gaming Hub 12.1.7 — RIFT RUMBLE ARENA EXPANSION",
+  "short_name": "Driuk Hub 12.1.7",
+  "description": "Driuk Gaming Hub 12.1.7 — incorpora DRIUK RIFT RUMBLE, un arena brawler original con tres combatientes y tres modos de juego web.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
