@@ -1,7 +1,7 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "12.1.3",
-  "codename": "INFINITY REFINED",
+  "version": "12.1.4",
+  "codename": "INFINITY PLAY EXPANSION",
   "entry": "index.html",
   "hosting": "GitHub Pages",
   "base_version": "12.0",
@@ -14,14 +14,14 @@
   "new_game_concepts": 40,
   "integration_workflows": 20,
   "architecture_pillars": 6,
-  "archive": "Driuk_Gaming_Hub_12.1.3_GitHub_Pages.zip",
-  "release": "INFINITY REFINED",
-  "notes": "Refactor no destructivo: se conservan los juegos y los módulos; se unifica identidad/build, origen de datos, agrupación del inventario, guardias idempotentes, historial/feed paginados, modo ligero y estructura de documentación. Los ejecutables del Optimizer se publican aparte como assets de GitHub Releases. Las llamadas WebRTC son 1:1 con señalización Firebase; TURN depende de configuración y red.",
+  "archive": "Driuk_Gaming_Hub_12.1.4_GitHub_Pages.zip",
+  "release": "INFINITY PLAY EXPANSION",
+  "notes": "Refactor no destructivo: se conservan los juegos y los módulos; se unifica identidad/build, origen de datos, agrupación del inventario, guardias idempotentes, historial/feed paginados, modo ligero y estructura de documentación. Los ejecutables del Optimizer se publican aparte como assets de GitHub Releases. Las llamadas WebRTC son 1:1 con señalización Firebase; TURN depende de configuración y red. 12.1.4 adds two self-contained original local games embedded in index.html: VECTOR BREACH (single-player tactical FPS versus five AI opponents) and ISLA EN SOMBRA (4–10 player local pass-and-play deduction). Neither game provides online matchmaking or networking.",
   "optimizer_assets_package": "Driuk_Optimizer_3.0.4_Release_Assets.zip",
   "web_bundle_optimizer_executables": false,
   "legacy_docs_directory": "docs/history/",
-  "documentation_report": "docs/REFACTOR_REPORT_12.1.md",
-  "regression_checklist": "docs/REGRESSION_CHECKLIST_12.1.md",
+  "documentation_report": "docs/MICRO_PATCH_REPORT_12.1.4.md",
+  "regression_checklist": "docs/REGRESSION_CHECKLIST_12.1.4.md",
   "setup_spec": "docs/SETUP_SPEC_12.1.md",
   "new_refactor_layer": "driuk-refactor-12.1.js",
   "module_count_semantics": "540 es el total acumulado de registros de módulos del catálogo histórico D9–D12, no el número de aplicaciones instaladas ni de botones visibles en Driuk OS. El contador visible de aplicaciones OS utiliza apps.length.",
@@ -41,13 +41,33 @@
     "docs/history/",
     "docs/firebase/"
   ],
-  "patch_version": "12.1.3",
+  "patch_version": "12.1.4",
   "patch_scope": [
-    "proposal in-flight lock and account/browser cooldown persistence",
-    "render-only canonicalization of proposal author display",
-    "clear initial state and timeout for Web Latency Check",
-    "PWA cache and release documentation refresh"
+    "two new self-contained browser games embedded in index.html",
+    "VECTOR BREACH: tactical first-person raycast game against five AI opponents",
+    "ISLA EN SOMBRA: local 4–10 player hidden-role pass-and-play game",
+    "PWA cache, metadata, build labels and release documentation refresh",
+    "preserves all existing modules, embedded games, Firebase records and separate Optimizer release assets",
+    "fixes a pre-existing malformed template-literal boundary in the Último Minuto league table renderer"
   ],
-  "patch_notes": "Microparche no destructivo: refuerza el bloqueo de envíos simultáneos de propuestas y conserva el último envío confirmado durante cinco minutos por cuenta y navegador; normaliza visualmente autores canónicos sin reescribir Firebase; mejora el estado inicial y el tiempo máximo del medidor HTTP. Los datos históricos no se eliminan. El límite local no sustituye reglas de servidor Firebase.",
-  "release_notes": "12.1.3 — pulido de Propuestas y Web Latency Check. Conserva íntegros los registros históricos, juegos y módulos existentes."
+  "patch_notes": "Expansión no destructiva de Driuk Play: añade dos juegos originales cuyo código completo está integrado en index.html. VECTOR BREACH es un shooter táctico individual contra cinco rivales controlados por IA; ISLA EN SOMBRA es un juego local de deducción social por turnos para 4–10 personas que comparten un dispositivo. No usan recursos, personajes, mapas, marcas, audio ni interfaces de terceros. No son partidas online. También se corrige un cierre de template literal preexistente en la tabla de clasificación de ÚLTIMO MINUTO que impedía compilar el JavaScript de ese juego.",
+  "release_notes": "12.1.4 — INFINITY PLAY EXPANSION: dos juegos originales integrados en index.html, sin descargas de juegos ni archivos externos. Se conservan los contenidos y módulos de 12.1.3. Incluye una corrección sintáctica puntual en la tabla interna de ÚLTIMO MINUTO.",
+  "new_games_integrated": 2,
+  "integrated_games": [
+    {
+      "id": "vectorbreach",
+      "title": "VECTOR BREACH",
+      "mode": "FPS táctico 2.5D individual contra cinco rivales IA",
+      "multiplayer": "No; modo offline local",
+      "assets": "Código y gráficos vectoriales propios en index.html"
+    },
+    {
+      "id": "islasombra",
+      "title": "ISLA EN SOMBRA",
+      "mode": "Deducción social local por turnos, 4–10 personas",
+      "multiplayer": "Pass-and-play en un dispositivo; sin red",
+      "assets": "Código, roles y escenarios originales en index.html"
+    }
+  ],
+  "micro_patch_version": "12.1.4"
 }

@@ -38,3 +38,14 @@ MICROPARCHE 12.1.1 — FINAL POLISH
 - Web Latency Check: estado inicial «Sin medir todavía», estado de progreso accesible y timeout HTTP de ocho segundos.
 - Caché PWA actualizado a v1213 y metadatos de publicación unificados.
 - El límite de cinco minutos es local al navegador; la aplicación no afirma que exista enforcement equivalente en reglas Firebase.
+
+
+## 12.1.4 — INFINITY PLAY EXPANSION
+- Corregido un cierre de plantilla literal preexistente en la tabla de clasificación de ÚLTIMO MINUTO que impedía compilar su script.
+- Añadido VECTOR BREACH: shooter táctico 2.5D original en primera persona contra cinco rivales IA, con movimiento, apuntado, disparo, recarga, escáner, niveles de dificultad y récord local.
+- Añadido ISLA EN SOMBRA: deducción social local para 4–10 jugadores, con identidades secretas, ubicaciones generadas, temporizador, preguntas y votos ocultos por turnos.
+- El código completo de ambos juegos se incorpora al registro codificado dentro de index.html y se abre desde el reproductor existente; no requiere ficheros HTML de juego independientes.
+- Los dos juegos son offline/locales. No se anuncian servidores, matchmaking ni multijugador por Internet.
+- Nombres, código, diseño, escenarios y arte vectorial originales; no se incorporan marcas, personajes, mapas, iconos, sonidos o interfaces de terceros.
+- PWA, caché, build, manifiesto, catálogo y documentación actualizados a 12.1.4.
+- Conservación no destructiva de los juegos anteriores, historial Firebase, módulos, documentación histórica y distribución separada del Optimizer.

@@ -1,7 +1,7 @@
 {
-  "name": "Driuk Gaming Hub 12.1.3 — INFINITY REFINED",
-  "short_name": "Driuk Hub 12.1.3",
-  "description": "Driuk Gaming Hub 12.1.3 — pulido no destructivo de propuestas y medición de latencia HTTP.",
+  "name": "Driuk Gaming Hub 12.1.4 — INFINITY PLAY EXPANSION",
+  "short_name": "Driuk Hub 12.1.4",
+  "description": "Driuk Gaming Hub 12.1.4 — incorpora dos juegos originales incrustados en index.html: shooter táctico offline y deducción social local.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

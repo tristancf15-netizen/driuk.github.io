@@ -1,4 +1,4 @@
-DRIUK GAMING HUB 12.1.3 — INFINITY REFINED
+DRIUK GAMING HUB 12.1.4 — INFINITY PLAY EXPANSION
 
 Esta entrega parte de 12.0 INFINITY SINGULARITY y aplica una refactorización no destructiva. Conserva los juegos/prototipos, módulos, chat y amigos Firebase, llamadas WebRTC 1:1, OS, Arcade/Play, Tools, Market, inventario, PWA y descargas del Optimizer.
 
@@ -14,7 +14,7 @@ DOCUMENTACIÓN
 - docs/REGRESSION_CHECKLIST_12.1.md: las tres pasadas de auditoría.
 - docs/SETUP_SPEC_12.1.md: datos conocidos de periféricos.
 - docs/RELEASES_UPLOAD_GUIDE_12.1.md: publicación de descargas del Optimizer.
-- docs/MICRO_PATCH_REPORT_12.1.3.md y docs/REGRESSION_CHECKLIST_12.1.3.md: alcance y pruebas de esta entrega.
+- docs/MICRO_PATCH_REPORT_12.1.4.md y docs/REGRESSION_CHECKLIST_12.1.4.md: juegos añadidos, alcance y pruebas de esta entrega.
 - docs/history/: roadmaps, changelogs, Firebase y documentación histórica conservada.
 
 DRIUK OPTIMIZER
@@ -29,3 +29,11 @@ La refactorización añade carga diferida, paginación, modo ligero y respeto a 
 
 MICROPARCHE 12.1.3
 Propuestas incorpora bloqueo de envío simultáneo y conserva durante cinco minutos el último envío confirmado por cuenta y navegador. La normalización del autor es únicamente visual y no reescribe Firebase. Web Latency Check muestra un estado inicial explícito y corta la medición HTTP tras ocho segundos. El Service Worker utiliza el caché v1213. El límite de propuestas es local y no sustituye reglas de servidor Firebase.
+
+
+EXPANSIÓN DRIUK PLAY 12.1.4
+- Corrección de un cierre de plantilla literal preexistente en la tabla interna de ÚLTIMO MINUTO.
+- VECTOR BREACH: shooter táctico 2.5D en primera persona para un jugador contra cinco rivales IA. Controles de teclado/ratón y controles táctiles básicos.
+- ISLA EN SOMBRA: deducción social local para 4–10 participantes, con reparto privado de roles, debate cronometrado y votación por turnos en un mismo dispositivo.
+- Ambos juegos están codificados dentro de index.html, no necesitan descargar archivos del juego ni requieren cuenta. Son modos locales; no anuncian multijugador online.
+- Los juegos usan nombres, escenarios, código y arte vectorial propios, sin personajes, mapas, logotipos, sonidos ni interfaces de terceros. Esto reduce el riesgo de copiar material protegido, pero no constituye una garantía jurídica frente a cualquier reclamación.
