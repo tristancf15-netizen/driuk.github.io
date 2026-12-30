@@ -1,10 +1,10 @@
 {
   "product": "Driuk Gaming Hub",
-  "version": "12.2.0",
-  "codename": "CS2 INTEL HUB",
+  "version": "12.3.0",
+  "codename": "TURBO ARENA",
   "entry": "index.html",
   "hosting": "GitHub Pages",
-  "base_version": "12.1.7",
+  "base_version": "12.2.0",
   "games_embedded_in": "index.html",
   "optimizer": "Driuk Optimizer remains a separate Windows application; downloadable from GitHub Releases.",
   "new_modules": 0,
@@ -14,14 +14,14 @@
   "new_game_concepts": 0,
   "integration_workflows": 0,
   "architecture_pillars": 6,
-  "archive": "Driuk_Gaming_Hub_12.2.0_GitHub_Pages.zip",
-  "release": "CS2 INTEL HUB",
-  "notes": "Entrega basada directamente en Driuk Gaming Hub 12.1.7. Incorpora un apartado de noticias de CS2 con filtros, fechas, miniaturas y enlaces a fuentes, además de ocho guías visuales con lectura ampliada integrada en index.html. Conserva los nueve juegos originales, Infinity, los módulos, el historial y Driuk Optimizer como aplicación Windows separada. Las noticias son una selección editorial estática con corte al 30/12/2026.",
+  "archive": "Driuk_Gaming_Hub_12.3.0_GitHub_Pages.zip",
+  "release": "TURBO ARENA",
+  "notes": "Entrega basada directamente en Driuk Gaming Hub 12.2.0. Añade DRIUK TURBO ARENA: fútbol con coches 3D, tres hitboxes, turbo aéreo, pads de recarga, PINCH, controles teclado/táctiles/Gamepad API, entrenamiento IA y salas privadas 1v1/2v2 con amigos mediante Firebase Realtime Database. Conserva noticias y guías CS2, nueve juegos anteriores, módulos, historial y Driuk Optimizer como aplicación Windows separada.",
   "optimizer_assets_package": "Driuk_Optimizer_3.0.4_Release_Assets.zip",
   "web_bundle_optimizer_executables": false,
   "legacy_docs_directory": "docs/history/",
-  "documentation_report": "docs/MICRO_PATCH_REPORT_12.2.0.md",
-  "regression_checklist": "docs/REGRESSION_CHECKLIST_12.2.0.md",
+  "documentation_report": "docs/MICRO_PATCH_REPORT_12.3.0.md",
+  "regression_checklist": "docs/REGRESSION_CHECKLIST_12.3.0.md",
   "setup_spec": "docs/SETUP_SPEC_12.1.md",
   "new_refactor_layer": "driuk-refactor-12.1.js",
   "module_count_semantics": "540 es el total acumulado de registros de módulos del catálogo histórico D9–D12, no el número de aplicaciones instaladas ni de botones visibles en Driuk OS. El contador visible de aplicaciones OS utiliza apps.length.",
@@ -42,19 +42,25 @@
     "docs/SETUP_SPEC_12.1.md",
     "docs/RELEASES_UPLOAD_GUIDE_12.1.md",
     "docs/history/",
-    "docs/firebase/"
+    "docs/firebase/",
+    "docs/MICRO_PATCH_REPORT_12.3.0.md",
+    "docs/REGRESSION_CHECKLIST_12.3.0.md",
+    "CHANGELOG_12.3.0.txt",
+    "docs/firebase/CAR_SOCCER_RULES_FRAGMENT.json"
   ],
-  "patch_version": "12.1.7",
+  "patch_version": "12.3.0",
   "patch_scope": [
-    "one new self-contained arena brawler embedded as Base64 payload inside index.html",
-    "DRIUK RIFT RUMBLE: three original fighters (NOVA, BRONT, LYRA), three modes (3v3 prism collection, solo survival, core assault), enemy AI, keyboard/mouse/touch controls, local season points and ranks",
-    "registers the game in the main arcade, Driuk Launcher, Driuk Infinity library, favorites, continue-playing, Driuk Party planning and tournament/team selectors",
-    "PWA cache, metadata, build labels and release documentation updated to 12.1.7 / v1217",
-    "preserves all eight previous game payloads, modules, Firebase records/history and separate Optimizer release assets",
-    "original game name, characters, code, art, arena layout and interface; no copied Supercell/Brawl Stars assets"
+    "one new self-contained 3D car-soccer game embedded as Base64 payload inside index.html",
+    "DRIUK TURBO ARENA: 1v1 and 2v2 offline AI training, private online rooms with accepted Driuk friends using Firebase Realtime Database",
+    "three body hitboxes, 16 colors, 78 wheel options, seven boost effects, 100 boost and 42 respawning boost pads",
+    "ground and side-wall driving, flight boost, wall jump, aerial jump window, underside-contact jump and manual/automatic airroll",
+    "PINCH cinematic local to the player who activates it while ball momentum continues",
+    "integrates game into arcade, favorites, launcher, Driuk Party, tournament/team selectors and app metadata",
+    "adds Firebase rules fragment without replacing existing account/friends/chat/call rules",
+    "updates PWA metadata/cache and preserves the previous nine embedded games and 12.2.0 content"
   ],
-  "patch_notes": "Expansión no destructiva de Driuk Play. Añade DRIUK RIFT RUMBLE, un arena brawler web original con tres combatientes, tres modos de juego, rivales IA, controles de escritorio y táctiles y una progresión de puntos/rangos local. Se ejecuta dentro de index.html sin descargas ni dependencias externas. Los modos son experiencias locales contra IA; no incluyen matchmaking ni multijugador online.",
-  "release_notes": "12.1.7 — RIFT RUMBLE ARENA EXPANSION: incorpora DRIUK RIFT RUMBLE, un arena brawler original con tres combatientes y tres modos de juego. Conserva los ocho juegos anteriores y la estructura de la 12.1.6.",
+  "patch_notes": "12.3.0 — TURBO ARENA: añade un juego original de fútbol con coches en 3D, opciones de personalización, controles de mando y teclado, entrenamiento contra IA y salas privadas online con amigos. El modo online requiere fusionar el fragmento de reglas Firebase; usa autoridad de anfitrión y no es un servidor dedicado anti-trampas.",
+  "release_notes": "12.3.0 — TURBO ARENA: nuevo fútbol con coches 3D, turbo volador, paredes, PINCH, entrenamiento IA y salas privadas 1v1/2v2 con amigos Driuk.",
   "new_games_integrated": 1,
   "integrated_games": [
     {
@@ -98,10 +104,22 @@
       "mode": "Arena brawler local con tres combatientes y tres modos: Prisma Central 3 vs 3, Supervivencia todos contra todos y Asalto al Núcleo 3 vs 3",
       "multiplayer": "No; un jugador contra rivales/aliados IA, sin matchmaking ni juego online",
       "assets": "Código y gráficos vectoriales originales integrados como HTML Base64 dentro de index.html; progreso local opcional"
+    },
+    {
+      "id": "turboarena",
+      "title": "DRIUK TURBO ARENA",
+      "mode": "Fútbol con coches 3D; entrenamiento 1v1/2v2 contra IA y salas privadas online con amigos aceptados; tres hitboxes, turbo aéreo, recargas, PINCH y Airroll.",
+      "multiplayer": "Offline contra IA; online privado 1v1/2v2 mediante Firebase Realtime Database y permisos/invitaciones. Sin servidor dedicado anti-trampas.",
+      "assets": "WebGL/HTML/CSS/JavaScript autocontenido, incrustado como Base64 dentro de index.html."
     }
   ],
-  "micro_patch_version": "12.1.6",
-  "previous_embedded_games_preserved": 8,
-  "total_embedded_games": 9,
-  "new_sections": 2
+  "micro_patch_version": "12.3.0",
+  "previous_embedded_games_preserved": 9,
+  "total_embedded_games": 10,
+  "new_sections": 1,
+  "patch_scope_details": {
+    "pwa_cache": "driuk-hub-refined-v1230-shell",
+    "online_setup_required": "Merge docs/firebase/CAR_SOCCER_RULES_FRAGMENT.json with existing Realtime Database rules; never replace the existing rules wholesale.",
+    "online_integrity": "Host-authoritative client snapshots; not dedicated-server validated or cheat-resistant."
+  }
 }

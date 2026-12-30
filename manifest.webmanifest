@@ -1,12 +1,12 @@
 {
-  "name": "Driuk Gaming Hub 12.2.0 — CS2 INTEL HUB",
-  "short_name": "Driuk Hub 12.2",
-  "description": "Driuk Gaming Hub 12.2.0 — añade noticias y guías de Counter-Strike 2 integradas en la web.",
+  "name": "Driuk Gaming Hub 12.3.0 — TURBO ARENA",
+  "short_name": "Driuk Hub 12.3",
+  "description": "Driuk Gaming Hub 12.3.0 — añade DRIUK TURBO ARENA, fútbol 3D con coches, turbo aéreo, PINCH y salas privadas 1v1/2v2.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080808",
-  "theme_color": "#ff334f",
+  "theme_color": "#ff7a18",
   "icons": [
     {
       "src": "./assets/driuk-icon-192.png",

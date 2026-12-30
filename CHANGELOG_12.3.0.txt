@@ -1,0 +1,30 @@
+DRIUK GAMING HUB 12.3.0 — TURBO ARENA
+Fecha: 30/12/2026
+Base: 12.2.0
+
+NUEVO JUEGO: DRIUK TURBO ARENA
+- Nuevo fútbol con coches 3D, con estadio cerrado, gradas, focos y arquitectura exterior.
+- 1v1 y 2v2 contra IA para entrenamiento offline.
+- Salas privadas online 1v1 y 2v2 mediante Firebase Realtime Database e invitaciones a amigos aceptados de Driuk.
+- Tres carrocerías con hitboxes diferentes: VECTOR, COMET y BULWARK.
+- 16 colores, 78 combinaciones visuales de rueda (13 patrones de radios × 6 acabados) y siete estelas de turbo con formas/colores diferenciados.
+- Turbo de 0 a 100: se puede conducir sin turbo, y el turbo permite acelerar y ganar impulso vertical en el aire.
+- Seis recargas grandes de +100 y 36 pequeñas de +12; reaparecen automáticamente.
+- Conducción por el suelo y paredes laterales; no hay adhesión al techo.
+- Salto desde pared, salto aéreo adicional durante una ventana de 3 segundos y salto extra al contacto inferior con el balón. Los saltos vuelven al tocar el suelo.
+- Airroll manual, automático a derecha e izquierda; teclado, controles táctiles y Gamepad API (perfiles estándar compatibles con mandos PS4 y Xbox 360 o posteriores).
+- HUD con nombre de cuenta, equipo y círculo de turbo naranja/azul.
+- PINCH: impacto aéreo bajo condiciones de pared/velocidad/turbo; mensaje destacado, breve efecto de agujero visible solo localmente y reaparición del coche. El balón conserva su impulso y puede acabar en cualquiera de las porterías.
+
+ONLINE Y LIMITACIONES IMPORTANTES
+- El cliente crea salas y sincroniza jugadores/estado del balón con Firebase Realtime Database. Se invita solo a amistades aceptadas. El anfitrión replica las recargas, el PINCH y el salto extra por contacto inferior; los estados online incluyen salto de pared y salto aéreo disponible.
+- Para habilitarlo hay que fusionar CAR_SOCCER_RULES_FRAGMENT.json con las reglas existentes de Realtime Database; no se deben reemplazar las reglas actuales.
+- La física del balón usa al anfitrión de la sala como autoridad de cliente. No hay servidor dedicado ni protección anti-trampas; los rangos guardados desde cliente son modificables y no equivalen a una clasificación competitiva verificada.
+- La compatibilidad real de cada mando depende de que el sistema operativo y navegador lo expongan mediante navigator.getGamepads().
+- Entrenamiento offline disponible sin configurar Firebase.
+
+INTEGRACIÓN
+- El HTML del juego va incrustado como Base64 en index.html. No se publica un HTML de juego externo.
+- Registrado en Arcade, favoritos, Launcher, metadatos de juegos, Driuk Party, torneos y equipos.
+- Caché PWA actualizado a v1230.
+- Se conservan los nueve juegos incrustados anteriores y el contenido de la versión 12.2.0.

@@ -1,0 +1,68 @@
+{
+  "carSoccerProfiles": {
+    "$uid": {
+      ".read": "auth != null && auth.uid === $uid",
+      ".write": "auth != null && auth.uid === $uid",
+      ".validate": "newData.hasChildren(['rating','wins','losses','updatedAt']) && newData.child('rating').isNumber() && newData.child('wins').isNumber() && newData.child('losses').isNumber() && newData.child('updatedAt').isNumber()"
+    }
+  },
+  "carSoccerInvites": {
+    "$uid": {
+      ".read": "auth != null && auth.uid === $uid",
+      "$roomId": {
+        ".write": "auth != null && ((auth.uid === $uid && !newData.exists() && root.child('carSoccerRooms').child($roomId).child('members').child($uid).exists()) || (newData.exists() && root.child('carSoccerRooms').child($roomId).child('meta').child('hostUid').val() === auth.uid && root.child('friends').child(auth.uid).child($uid).exists() && newData.child('invitedBy').val() === auth.uid))",
+        ".validate": "!newData.exists() || (newData.hasChildren(['roomId','invitedBy','hostName','mode','createdAt']) && newData.child('roomId').val() === $roomId && newData.child('invitedBy').val() === root.child('carSoccerRooms').child($roomId).child('meta').child('hostUid').val() && newData.child('mode').isString() && (newData.child('mode').val() === '1v1' || newData.child('mode').val() === '2v2') && newData.child('createdAt').isNumber())"
+      }
+    }
+  },
+  "carSoccerRooms": {
+    "$roomId": {
+      ".read": "auth != null && (data.child('members').child(auth.uid).exists() || root.child('carSoccerInvites').child(auth.uid).child($roomId).exists())",
+      ".write": "auth != null && !data.exists() && newData.child('meta').child('hostUid').val() === auth.uid && newData.child('meta').child('status').val() === 'waiting' && newData.child('members').child(auth.uid).child('uid').val() === auth.uid",
+      "meta": {
+        ".write": "auth != null && root.child('carSoccerRooms').child($roomId).child('meta').child('hostUid').val() === auth.uid",
+        ".validate": "newData.hasChildren(['hostUid','hostName','mode','maxPlayers','status','createdAt']) && newData.child('hostUid').isString() && (newData.child('mode').val() === '1v1' || newData.child('mode').val() === '2v2') && newData.child('maxPlayers').isNumber() && (newData.child('status').val() === 'waiting' || newData.child('status').val() === 'playing' || newData.child('status').val() === 'completed' || newData.child('status').val() === 'closed')"
+      },
+      "members": {
+        "$uid": {
+          ".write": "auth != null && ((auth.uid === $uid && ((newData.exists() && root.child('carSoccerInvites').child(auth.uid).child($roomId).exists() && newData.child('uid').val() === auth.uid) || (!newData.exists() && data.exists()))) || (root.child('carSoccerRooms').child($roomId).child('meta').child('hostUid').val() === auth.uid && newData.child('uid').val() === $uid))",
+          ".validate": "!newData.exists() || (newData.hasChildren(['uid','name','team','joinedAt','body','color','wheel','boost']) && newData.child('uid').val() === $uid && newData.child('name').isString() && newData.child('name').val().length <= 30 && newData.child('team').isNumber() && newData.child('team').val() >= 0 && newData.child('team').val() <= 1 && newData.child('joinedAt').isNumber() && (newData.child('body').val() === 'vector' || newData.child('body').val() === 'comet' || newData.child('body').val() === 'bulwark') && newData.child('color').isNumber() && newData.child('color').val() >= 0 && newData.child('color').val() <= 15 && newData.child('wheel').isNumber() && newData.child('wheel').val() >= 0 && newData.child('wheel').val() <= 77 && newData.child('boost').isNumber() && newData.child('boost').val() >= 0 && newData.child('boost').val() <= 6)"
+        }
+      },
+      "invites": {
+        "$uid": {
+          ".write": "auth != null && ((auth.uid === root.child('carSoccerRooms').child($roomId).child('meta').child('hostUid').val() && newData.val() === true) || (auth.uid === $uid && !newData.exists() && root.child('carSoccerRooms').child($roomId).child('members').child($uid).exists()))",
+          ".validate": "!newData.exists() || newData.val() === true"
+        }
+      },
+      "playerStates": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && root.child('carSoccerRooms').child($roomId).child('members').child($uid).exists()",
+          ".validate": "!newData.exists() || (newData.hasChildren(['uid','name','x','y','z','vx','vy','vz','yaw','turbo','team','stamp']) && newData.child('uid').val() === $uid && newData.child('name').isString() && newData.child('name').val().length <= 30 && newData.child('x').isNumber() && newData.child('y').isNumber() && newData.child('z').isNumber() && newData.child('vx').isNumber() && newData.child('vy').isNumber() && newData.child('vz').isNumber() && newData.child('yaw').isNumber() && newData.child('turbo').isNumber() && newData.child('turbo').val() >= 0 && newData.child('turbo').val() <= 100 && newData.child('team').isNumber() && newData.child('stamp').isNumber() && (!newData.child('wallDouble').exists() || (newData.child('wallDouble').isNumber() && newData.child('wallDouble').val() >= 0 && newData.child('wallDouble').val() <= 3)) && (!newData.child('airJumps').exists() || (newData.child('airJumps').isNumber() && newData.child('airJumps').val() >= 0 && newData.child('airJumps').val() <= 1)) && (!newData.child('airExtra').exists() || newData.child('airExtra').isBoolean()))"
+        }
+      },
+      "world": {
+        ".write": "auth != null && root.child('carSoccerRooms').child($roomId).child('meta').child('hostUid').val() === auth.uid",
+        ".validate": "newData.hasChildren(['ball','score','timeLeft','kickoff','stamp']) && newData.child('ball').child('x').isNumber() && newData.child('ball').child('y').isNumber() && newData.child('ball').child('z').isNumber() && newData.child('ball').child('vx').isNumber() && newData.child('ball').child('vy').isNumber() && newData.child('ball').child('vz').isNumber() && newData.child('score').hasChildren(['0','1']) && newData.child('timeLeft').isNumber() && newData.child('kickoff').isNumber() && newData.child('stamp').isNumber()"
+      },
+      "boostEvents": {
+        "$uid": {
+          ".write": "auth != null && root.child('carSoccerRooms').child($roomId).child('meta').child('hostUid').val() === auth.uid && root.child('carSoccerRooms').child($roomId).child('members').child($uid).exists()",
+          ".validate": "newData.hasChildren(['stamp','delta']) && newData.child('stamp').isNumber() && newData.child('delta').isNumber() && (newData.child('delta').val() === 12 || newData.child('delta').val() === 100)"
+        }
+      },
+      "pinchEvents": {
+        "$uid": {
+          ".write": "auth != null && root.child('carSoccerRooms').child($roomId).child('meta').child('hostUid').val() === auth.uid && root.child('carSoccerRooms').child($roomId).child('members').child($uid).exists()",
+          ".validate": "newData.hasChildren(['stamp','x','y','z']) && newData.child('stamp').isNumber() && newData.child('x').isNumber() && newData.child('y').isNumber() && newData.child('z').isNumber()"
+        }
+      },
+      "airExtraEvents": {
+        "$uid": {
+          ".write": "auth != null && root.child('carSoccerRooms').child($roomId).child('meta').child('hostUid').val() === auth.uid && root.child('carSoccerRooms').child($roomId).child('members').child($uid).exists()",
+          ".validate": "newData.hasChildren(['stamp']) && newData.child('stamp').isNumber()"
+        }
+      }
+    }
+  }
+}
