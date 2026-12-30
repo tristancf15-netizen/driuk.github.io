@@ -1,0 +1,9 @@
+DRIUK GAMING HUB 12.2.0 — CS2 INTEL HUB
+
+- Añadidos los apartados CS2 Noticias y CS2 Guías a la navegación principal.
+- Noticias con miniatura cuadrada, fecha exacta, título, tres etiquetas, explicación y enlace directo a la fuente.
+- Filtros de noticias: competitivo, parches/Valve y archivos.
+- Añadidas ocho guías visuales con modal de lectura integrado.
+- Incorporadas miniaturas locales y recursos offline al Service Worker.
+- Actualizados metadatos PWA y caché a v1220.
+- Conservados los nueve juegos integrados y el resto de subsistemas de la 12.1.7.

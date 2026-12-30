@@ -79,3 +79,4 @@ MICROPARCHE 12.1.1 — FINAL POLISH
 - Juego integrado en index.html y registrado en Driuk Play, Infinity, Launcher, favoritos, continuar jugando y planificadores.
 - Conservados los ocho juegos anteriores y la estructura de 12.1.6.
 - Build, manifiesto, Service Worker y caché PWA actualizados a 12.1.7 / v1217.
+

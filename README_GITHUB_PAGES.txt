@@ -1,6 +1,6 @@
-DRIUK GAMING HUB 12.1.7 — RIFT RUMBLE ARENA EXPANSION
+DRIUK GAMING HUB 12.2.0 — CS2 INTEL HUB
 
-Esta versión parte directamente de Driuk Gaming Hub 12.1.6. Añade un arena brawler original y conserva los ocho juegos integrados anteriores, los módulos, el OS web, el catálogo, la estructura histórica y los datos persistentes sin reescribirlos.
+Esta versión parte directamente de Driuk Gaming Hub 12.1.7. Añade CS2 INTEL HUB con noticias y guías integradas, y conserva los nueve juegos, módulos, OS web, catálogo, estructura histórica y datos persistentes.
 
 JUEGOS INTEGRADOS
 - LITORAL 89
@@ -57,3 +57,26 @@ Elige entre NOVA (equilibrada), BRONT (resistente y de corto alcance) o LYRA (á
 
 IDENTIDAD ORIGINAL
 DRIUK RIFT RUMBLE utiliza nombres, combatientes, gráficos vectoriales, arenas, código y controles propios. La inspiración se limita al género de arena brawler y sus mecánicas generales; no incorpora personajes, mapas, nombres, logotipos, sonidos, música ni interfaces de Brawl Stars/Supercell. Esto reduce el riesgo de copiar elementos protegidos, pero no supone una garantía jurídica absoluta.
+
+
+CS2 INTEL HUB — 12.2.0
+
+- Apartado de noticias con estética negra y naranja, filtros por temática y enlaces directos a fuentes.
+- Fechas exactas y separación entre anuncios oficiales, resultados, fichajes y registros técnicos no explicados públicamente.
+- Apartado de guías con ocho tarjetas visuales y lectura ampliada dentro de la misma web.
+- Las noticias son una selección editorial estática con corte de información al 30 de diciembre de 2026; no existe actualización automática.
+- Las imágenes están incluidas localmente en assets/ y se almacenan en caché por el Service Worker.
+- No se incluyen instrucciones para acceder o probar accesorios virtuales de armas ni recomendaciones de compra de esos artículos.
+
+INSTALACIÓN EN GITHUB PAGES — 12.2.0
+
+1. Extrae el ZIP.
+2. Sube el contenido del ZIP a la raíz del repositorio de GitHub Pages.
+3. Confirma que index.html está directamente en la raíz.
+4. Publica el repositorio y abre la web mediante HTTPS.
+5. Si ves la versión anterior, cierra las pestañas abiertas del sitio y vuelve a cargar para que el navegador instale el caché PWA v1220.
+
+DOCUMENTACIÓN 12.2.0
+
+- docs/MICRO_PATCH_REPORT_12.2.0.md: alcance y cambios realizados.
+- docs/REGRESSION_CHECKLIST_12.2.0.md: validaciones estáticas y pruebas pendientes de navegador real.

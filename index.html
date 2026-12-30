@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="theme-color" content="#080808">
-    <meta name="application-name" content="Driuk Gaming Hub 12.1.7 — RIFT RUMBLE ARENA EXPANSION">
-    <meta name="description" content="Driuk Gaming Hub 12.1.7 — RIFT RUMBLE ARENA EXPANSION: incorpora DRIUK RIFT RUMBLE, un arena brawler original con tres combatientes y tres modos jugables desde el navegador.">
+    <meta name="application-name" content="Driuk Gaming Hub 12.2.0 — CS2 INTEL HUB">
+    <meta name="description" content="Driuk Gaming Hub 12.2.0 — CS2 INTEL HUB: noticias y guías de Counter-Strike 2 integradas en la plataforma, conservando el ecosistema Driuk y sus juegos originales.">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./assets/driuk-icon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Driuk Gaming Hub 12.1.7 — RIFT RUMBLE ARENA EXPANSION</title>
+    <title>Driuk Gaming Hub 12.2.0 — CS2 INTEL HUB</title>
 
     <!-- Firebase SDK v9 Compatibility -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -554,6 +554,69 @@
 @media(max-width:600px){.d10-head{padding:12px}.d10-road-row{grid-template-columns:minmax(0,1fr)}.d10-row{align-items:flex-start;flex-direction:column}.d10-level-grid{gap:2px}}
 </style>
 
+<style id="cs2-intel-hub-style">
+
+/* DRIUK 12.2.0 — CS2 INTEL HUB */
+#cs2-intel, #cs2-intel * { box-sizing: border-box; }
+#cs2-intel { --cs2-orange:#ff7a1a; --cs2-orange2:#ff9b45; --cs2-bg:#080a0d; --cs2-panel:#11151b; --cs2-line:#34302c; max-width:1200px; margin:26px auto 34px; padding:clamp(14px,2.4vw,25px); color:#f5f5f5; background:radial-gradient(circle at 95% 0%,rgba(255,122,26,.11),transparent 30%),linear-gradient(145deg,#080a0d,#111318 55%,#090b0e); border:1px solid #553019; border-radius:20px; box-shadow:0 20px 55px #0008; }
+#cs2-intel a { color:inherit; }
+#cs2-intel .cs2-block { scroll-margin-top:84px; }
+#cs2-intel .cs2-head { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; margin:0 0 18px; }
+#cs2-intel .cs2-kicker { color:var(--cs2-orange2); font:800 11px/1.3 Arial,sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+#cs2-intel h2 { color:#fff; margin:7px 0 7px; font:900 clamp(24px,4vw,34px)/1.05 Orbitron,Arial,sans-serif; letter-spacing:.02em; }
+#cs2-intel .cs2-lead { color:#b9bdc3; margin:0; max-width:770px; font-size:13px; line-height:1.6; }
+#cs2-intel .cs2-updated { color:#ffb36b; font-size:11px; letter-spacing:.08em; text-transform:uppercase; border:1px solid #75401e; background:#1b120d; border-radius:6px; padding:8px 10px; white-space:nowrap; }
+#cs2-intel .cs2-news-tools { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:18px 0 13px; }
+#cs2-intel .cs2-filter-btn { border:1px solid #75401e; background:#121416; color:#e8e8e8; border-radius:6px; padding:8px 12px; font-size:11px; font-weight:800; letter-spacing:.08em; cursor:pointer; }
+#cs2-intel .cs2-filter-btn:hover, #cs2-intel .cs2-filter-btn:focus-visible { border-color:var(--cs2-orange); outline:2px solid #ff7a1a55; outline-offset:2px; }
+#cs2-intel .cs2-filter-btn.active { color:#fff; background:#4a210d; border-color:var(--cs2-orange); box-shadow:inset 0 0 0 1px #ff7a1a44; }
+#cs2-intel .cs2-news-count { color:#9fa3aa; font-size:11px; margin-left:auto; }
+#cs2-intel .cs2-news-list { display:grid; grid-template-columns:1fr; gap:11px; }
+#cs2-intel .cs2-news-card { display:grid; grid-template-columns:112px minmax(0,1fr); gap:16px; align-items:start; padding:13px; border:1px solid #33302c; border-radius:12px; background:linear-gradient(110deg,#14171c,#0d1014); transition:border-color .18s ease,transform .18s ease,background .18s ease; }
+#cs2-intel .cs2-news-card[hidden] { display:none !important; }
+body.cs2-modal-open { overflow:hidden; }
+#cs2-intel .cs2-news-card:hover { border-color:#a64e1c; background:linear-gradient(110deg,#1a1b1d,#101216); transform:translateY(-1px); }
+#cs2-intel .cs2-news-thumb { display:block; width:112px; height:112px; object-fit:cover; aspect-ratio:1; border-radius:8px; border:1px solid #67401f; background:#151515; }
+#cs2-intel .cs2-news-copy { min-width:0; }
+#cs2-intel .cs2-news-date { display:block; color:var(--cs2-orange2); font-size:11px; line-height:1.35; letter-spacing:.04em; text-transform:lowercase; margin:0 0 5px; }
+#cs2-intel .cs2-news-title { color:#fff; margin:0 0 8px; font-size:15px; line-height:1.25; font-weight:900; text-transform:uppercase; letter-spacing:.025em; }
+#cs2-intel .cs2-tags { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 8px; }
+#cs2-intel .cs2-tag { color:#f2f2f2; border:1px solid #b65b20; background:transparent; border-radius:4px; padding:3px 7px; font-size:9px; font-weight:800; line-height:1.2; letter-spacing:.07em; text-transform:uppercase; }
+#cs2-intel .cs2-news-desc { color:#d5d7da; margin:0 0 9px; font-size:12px; line-height:1.55; }
+#cs2-intel .cs2-read-more { display:inline-flex; align-items:center; gap:12px; padding:7px 10px; color:#fff; border:1px solid var(--cs2-orange); border-radius:5px; text-decoration:none; font-size:11px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; background:#1c120d; transition:background .15s ease,color .15s ease; }
+#cs2-intel .cs2-read-more span { color:var(--cs2-orange2); font-size:16px; line-height:10px; }
+#cs2-intel .cs2-read-more:hover { background:#71340f; }
+#cs2-intel .cs2-news-footnote { color:#969ba3; font-size:10px; line-height:1.5; margin:13px 1px 0; }
+#cs2-intel .cs2-divider { height:1px; border:0; background:linear-gradient(90deg,transparent,#743a1b,transparent); margin:28px 0 24px; }
+#cs2-intel .cs2-guide-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin-top:17px; }
+#cs2-intel .cs2-guide-card { position:relative; display:block; width:100%; min-width:0; aspect-ratio:1.43/1; padding:0; overflow:hidden; border:1px solid #4a3324; border-radius:11px; background:#111; color:#fff; text-align:left; cursor:pointer; box-shadow:0 8px 20px #0005; }
+#cs2-intel .cs2-guide-card img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s ease,filter .35s ease; }
+#cs2-intel .cs2-guide-card::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 32%,rgba(0,0,0,.08) 45%,rgba(0,0,0,.88) 100%); pointer-events:none; }
+#cs2-intel .cs2-guide-card:hover, #cs2-intel .cs2-guide-card:focus-visible { border-color:var(--cs2-orange); outline:2px solid #ff7a1a66; outline-offset:2px; }
+#cs2-intel .cs2-guide-card:hover img { transform:scale(1.055); filter:saturate(1.15); }
+#cs2-intel .cs2-guide-label { position:absolute; z-index:1; top:12px; left:13px; color:#ff9a45; font-size:10px; font-weight:900; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 2px 6px #000; }
+#cs2-intel .cs2-guide-title { position:absolute; z-index:1; left:14px; right:14px; bottom:14px; color:#fff; font:900 clamp(12px,1.45vw,16px)/1.2 Orbitron,Arial,sans-serif; letter-spacing:.025em; text-transform:uppercase; text-shadow:0 2px 8px #000; }
+#cs2-intel .cs2-guide-open { position:absolute; z-index:1; right:13px; bottom:12px; color:#ff9a45; font-size:18px; opacity:0; transform:translateX(-4px); transition:.18s ease; }
+#cs2-intel .cs2-guide-card:hover .cs2-guide-open, #cs2-intel .cs2-guide-card:focus-visible .cs2-guide-open { opacity:1; transform:none; }
+#cs2-intel .cs2-guides-note { color:#9ba0a8; font-size:10px; line-height:1.55; margin:13px 1px 0; }
+#cs2-guide-modal[hidden] { display:none !important; }
+#cs2-guide-modal { position:fixed; z-index:100500; inset:0; display:grid; place-items:center; padding:18px; background:rgba(0,0,0,.78); backdrop-filter:blur(7px); }
+#cs2-guide-modal .cs2-modal-card { width:min(720px,100%); max-height:min(82vh,760px); overflow:auto; background:#101318; color:#f3f4f6; border:1px solid #a9501d; border-radius:16px; box-shadow:0 24px 80px #000b; padding:clamp(16px,3vw,24px); }
+#cs2-guide-modal .cs2-modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; border-bottom:1px solid #3a2a20; padding-bottom:13px; margin-bottom:16px; }
+#cs2-guide-modal .cs2-modal-eyebrow { color:#ff9944; font-size:10px; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
+#cs2-guide-modal h3 { margin:6px 0 0; color:#fff; font:900 clamp(18px,3vw,24px)/1.2 Orbitron,Arial,sans-serif; }
+#cs2-guide-modal .cs2-modal-close { flex:0 0 auto; border:1px solid #995021; background:#21160f; color:#fff; border-radius:7px; padding:7px 11px; cursor:pointer; font-weight:900; }
+#cs2-guide-modal .cs2-modal-body { color:#d5d8dd; font-size:13px; line-height:1.65; }
+#cs2-guide-modal .cs2-modal-body p { margin:0 0 12px; }
+#cs2-guide-modal .cs2-modal-body h4 { color:#ffad6b; margin:16px 0 6px; font-size:13px; }
+#cs2-guide-modal .cs2-modal-body ul { margin:4px 0 14px; padding-left:20px; }
+#cs2-guide-modal .cs2-modal-body li { margin:5px 0; }
+#cs2-guide-modal .cs2-modal-tip { border-left:3px solid var(--cs2-orange); background:#21170f; color:#ffdfc5; padding:10px 12px; border-radius:0 7px 7px 0; margin-top:13px; }
+@media (max-width:760px) { #cs2-intel .cs2-guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #cs2-intel .cs2-news-card { grid-template-columns:92px minmax(0,1fr); gap:12px; padding:10px; } #cs2-intel .cs2-news-thumb { width:92px; height:92px; } #cs2-intel .cs2-news-title { font-size:13px; } }
+@media (max-width:440px) { #cs2-intel { margin:18px 10px 25px; padding:12px; border-radius:14px; } #cs2-intel .cs2-news-card { grid-template-columns:76px minmax(0,1fr); gap:10px; } #cs2-intel .cs2-news-thumb { width:76px; height:76px; } #cs2-intel .cs2-news-title { font-size:12px; } #cs2-intel .cs2-news-desc { font-size:11px; } #cs2-intel .cs2-guide-grid { grid-template-columns:1fr 1fr; gap:8px; } #cs2-intel .cs2-guide-card { aspect-ratio:1.05/1; } #cs2-intel .cs2-guide-label { left:9px; top:9px; font-size:8px; } #cs2-intel .cs2-guide-title { left:9px; right:9px; bottom:10px; font-size:10px; } #cs2-intel .cs2-news-count { width:100%; margin-left:0; } }
+@media (prefers-reduced-motion:reduce) { #cs2-intel *, #cs2-guide-modal * { transition:none !important; scroll-behavior:auto !important; } }
+
+</style>
 </head>
 <body>
 
@@ -663,14 +726,171 @@
         <a href="#community-feed-section">Comunidad</a>
         <a href="#driuk-progress-hub">Mi progreso</a>
         <a href="#driuk-v4">Driuk Infinity</a>
+        <a href="#cs2-news-section">CS2 Noticias</a>
+        <a href="#cs2-guides-section">CS2 Guías</a>
     </nav>
 
 
 
+
+    <!-- DRIUK 12.2.0: CS2 INTEL HUB -->
+    <div id="cs2-intel">
+      <section id="cs2-news-section" class="cs2-block" aria-labelledby="cs2-news-title">
+        <div class="cs2-head">
+          <div>
+            <div class="cs2-kicker">CS2 INTEL HUB · ACTUALIDAD</div>
+            <h2 id="cs2-news-title">NOTICIAS DE CS2</h2>
+            <p class="cs2-lead">Resultados de la escena competitiva, fichajes confirmados, actualizaciones oficiales y análisis técnicos de los cambios que Valve publica o deja registrados.</p>
+          </div>
+          <div class="cs2-updated">SELECCIÓN ACTUALIZADA · 30/12/2026</div>
+        </div>
+        <div class="cs2-news-tools" role="group" aria-label="Filtrar noticias de CS2">
+          <button type="button" class="cs2-filter-btn active" data-cs2-filter="all" aria-pressed="true">TODAS</button>
+          <button type="button" class="cs2-filter-btn" data-cs2-filter="competitive" aria-pressed="false">COMPETITIVO</button>
+          <button type="button" class="cs2-filter-btn" data-cs2-filter="updates" aria-pressed="false">PARCHES Y VALVE</button>
+          <button type="button" class="cs2-filter-btn" data-cs2-filter="files" aria-pressed="false">ARCHIVOS</button>
+          <span class="cs2-news-count" id="cs2-news-count" aria-live="polite">8 noticias</span>
+        </div>
+        <div class="cs2-news-list" id="cs2-news-list">
+          <article class="cs2-news-card" data-news-category="updates">
+            <img class="cs2-news-thumb" src="./assets/cs2-patch.webp" alt="Monitor con una actualización técnica de videojuego" loading="lazy">
+            <div class="cs2-news-copy">
+              <time class="cs2-news-date" datetime="2026-12-16">miércoles, 16 de diciembre de 2026</time>
+              <h3 class="cs2-news-title">VALVE PUBLICA UN NUEVO AJUSTE PARA MAPAS Y ESTABILIDAD</h3>
+              <div class="cs2-tags"><span class="cs2-tag">ACTUALIZACIÓN</span><span class="cs2-tag">MAPAS</span><span class="cs2-tag">OFICIAL</span></div>
+              <p class="cs2-news-desc">El parche corrige pequeños huecos en Cache y Mirage, ajusta la visibilidad en Inferno y añade las medallas de servicio de 2027. Valve también incluye mejoras generales de estabilidad.</p>
+              <a class="cs2-read-more" href="https://www.counter-strike.net/news/CS2?l=english" target="_blank" rel="noopener noreferrer">LEER MÁS <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="cs2-news-card" data-news-category="competitive">
+            <img class="cs2-news-thumb" src="./assets/cs2-major-arena.webp" alt="Trofeo en una gran arena de esports iluminada en naranja" loading="lazy">
+            <div class="cs2-news-copy">
+              <time class="cs2-news-date" datetime="2026-12-13">domingo, 13 de diciembre de 2026</time>
+              <h3 class="cs2-news-title">FURIA LEVANTA EL MAJOR DE SINGAPUR</h3>
+              <div class="cs2-tags"><span class="cs2-tag">RESULTADOS</span><span class="cs2-tag">MAJOR</span><span class="cs2-tag">FURIA</span></div>
+              <p class="cs2-news-desc">FURIA derrotó a NAVI por 3-1 en la gran final del PGL Major Singapore 2026 y se proclamó campeona. La crónica recoge el desarrollo de la final y el papel decisivo de su plantilla.</p>
+              <a class="cs2-read-more" href="https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi" target="_blank" rel="noopener noreferrer">LEER MÁS <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="cs2-news-card" data-news-category="competitive">
+            <img class="cs2-news-thumb" src="./assets/cs2-team.webp" alt="Siluetas de un equipo de esports frente a un escenario" loading="lazy">
+            <div class="cs2-news-copy">
+              <time class="cs2-news-date" datetime="2026-12-27">domingo, 27 de diciembre de 2026</time>
+              <h3 class="cs2-news-title">SPIRIT PROMOCIONA A SYPH0 AL EQUIPO PRINCIPAL</h3>
+              <div class="cs2-tags"><span class="cs2-tag">FICHAJES</span><span class="cs2-tag">SPIRIT</span><span class="cs2-tag">ROSTER</span></div>
+              <p class="cs2-news-desc">Team Spirit anunció la promoción de Daniel “syph0” Ageyev desde su etapa cedido en Nemiga. El movimiento ocupa la plaza de Myroslav “zont1x” Plakhotia, enviado al banquillo dos días antes.</p>
+              <a class="cs2-read-more" href="https://pley.gg/cs2/spirit-bring-syph0-back-from-nemiga-to-replace-zont1x/" target="_blank" rel="noopener noreferrer">LEER MÁS <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="cs2-news-card" data-news-category="competitive">
+            <img class="cs2-news-thumb" src="./assets/cs2-team.webp" alt="Equipo de esports representado en siluetas" loading="lazy">
+            <div class="cs2-news-copy">
+              <time class="cs2-news-date" datetime="2026-12-24">jueves, 24 de diciembre de 2026</time>
+              <h3 class="cs2-news-title">LEGACY INCORPORA A HUASOPEEK</h3>
+              <div class="cs2-tags"><span class="cs2-tag">FICHAJES</span><span class="cs2-tag">LEGACY</span><span class="cs2-tag">9Z</span></div>
+              <p class="cs2-news-desc">Legacy confirmó la llegada de Matias “HUASOPEEK” Ibáñez Hernández desde 9z. El movimiento forma parte de la reorganización de plantillas de invierno de cara a la temporada 2027.</p>
+              <a class="cs2-read-more" href="https://www.hltv.org/news/46270/rostermania-tracker-winter-2026" target="_blank" rel="noopener noreferrer">LEER MÁS <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="cs2-news-card" data-news-category="competitive">
+            <img class="cs2-news-thumb" src="./assets/cs2-team.webp" alt="Siluetas de jugadores de competición" loading="lazy">
+            <div class="cs2-news-copy">
+              <time class="cs2-news-date" datetime="2026-12-22">martes, 22 de diciembre de 2026</time>
+              <h3 class="cs2-news-title">ASTRALIS ANUNCIA LA SALIDA DE STAEHR</h3>
+              <div class="cs2-tags"><span class="cs2-tag">ASTRALIS</span><span class="cs2-tag">FICHAJES</span><span class="cs2-tag">COMPETITIVO</span></div>
+              <p class="cs2-news-desc">Astralis anunció la salida de Victor “Staehr” Staehr el 22 de diciembre, después de la marcha de HooXi el día anterior. El seguimiento de HLTV reúne ambos cambios y el estado de la plantilla.</p>
+              <a class="cs2-read-more" href="https://www.hltv.org/news/46270/rostermania-tracker-winter-2026" target="_blank" rel="noopener noreferrer">LEER MÁS <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="cs2-news-card" data-news-category="updates">
+            <img class="cs2-news-thumb" src="./assets/cs2-map.webp" alt="Vista aérea de un mapa urbano de videojuego" loading="lazy">
+            <div class="cs2-news-copy">
+              <time class="cs2-news-date" datetime="2026-12-13">domingo, 13 de diciembre de 2026</time>
+              <h3 class="cs2-news-title">VALVE CONFIRMA QUE PREPARA CONTENIDO PARA 2027</h3>
+              <div class="cs2-tags"><span class="cs2-tag">VALVE</span><span class="cs2-tag">2027</span><span class="cs2-tag">COMUNIDAD</span></div>
+              <p class="cs2-news-desc">La cuenta oficial de CS2 confirmó que trabaja en contenido que llegará en 2027. No dio detalles ni calendario, por lo que cualquier descripción concreta de esas novedades sigue siendo especulación.</p>
+              <a class="cs2-read-more" href="https://www.talkesport.com/news/cs2/valve-cs2-updates-2027-confirmed/" target="_blank" rel="noopener noreferrer">LEER MÁS <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="cs2-news-card" data-news-category="files">
+            <img class="cs2-news-thumb" src="./assets/cs2-files.svg" alt="Interfaz técnica de análisis de archivos de actualización" loading="lazy">
+            <div class="cs2-news-copy">
+              <time class="cs2-news-date" datetime="2026-10-22">jueves, 22 de octubre de 2026</time>
+              <h3 class="cs2-news-title">NUEVAS FUNCIONES TÉCNICAS PARA SCRIPTS DE MAPAS</h3>
+              <div class="cs2-tags"><span class="cs2-tag">ARCHIVOS</span><span class="cs2-tag">MAPAS</span><span class="cs2-tag">DESARROLLO</span></div>
+              <p class="cs2-news-desc">La actualización documentó nuevas comprobaciones de precarga para cliente y servidor, además de funciones de scripting relacionadas con rehenes. Son herramientas técnicas para mapas y scripts, no un anuncio de nuevo contenido competitivo.</p>
+              <a class="cs2-read-more" href="https://www.counter-strike.net/news/CS2?l=english" target="_blank" rel="noopener noreferrer">LEER MÁS <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="cs2-news-card" data-news-category="files">
+            <img class="cs2-news-thumb" src="./assets/cs2-patch.webp" alt="Pantalla de análisis técnico de una build" loading="lazy">
+            <div class="cs2-news-copy">
+              <time class="cs2-news-date" datetime="2026-12-17">jueves, 17 de diciembre de 2026 · registro técnico</time>
+              <h3 class="cs2-news-title">STEAMDB REGISTRA UNA BUILD SIN NOTAS PÚBLICAS</h3>
+              <div class="cs2-tags"><span class="cs2-tag">BUILD</span><span class="cs2-tag">ARCHIVOS</span><span class="cs2-tag">SIN CONFIRMAR</span></div>
+              <p class="cs2-news-desc">SteamDB registra una compilación sin título el día posterior a las notas oficiales del 16 de diciembre. La existencia del registro está documentada, pero su contenido no está explicado públicamente: no se le pueden atribuir funciones concretas.</p>
+              <a class="cs2-read-more" href="https://steamdb.info/app/730/patchnotes/" target="_blank" rel="noopener noreferrer">LEER MÁS <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="cs2-news-footnote">Fechas de publicación para noticias editoriales; en el último elemento se indica expresamente la fecha del registro técnico. Las hipótesis de la comunidad se identifican como no confirmadas. La selección es editorial y no se actualiza automáticamente en segundo plano.</p>
+      </section>
+
+      <hr class="cs2-divider">
+
+      <section id="cs2-guides-section" class="cs2-block" aria-labelledby="cs2-guides-title">
+        <div class="cs2-head">
+          <div>
+            <div class="cs2-kicker">APRENDE · ANALIZA · MEJORA</div>
+            <h2 id="cs2-guides-title">GUÍAS DE CS2</h2>
+            <p class="cs2-lead">Guías visuales para entender las actualizaciones, seguir los torneos y analizar el juego sin confundir datos oficiales con rumores.</p>
+          </div>
+          <div class="cs2-updated">8 GUÍAS DISPONIBLES</div>
+        </div>
+        <div class="cs2-guide-grid">
+          <button type="button" class="cs2-guide-card" data-guide-open="patch" aria-label="Abrir guía: cómo leer las notas de un parche">
+            <img src="./assets/cs2-patch.webp" alt="Pantalla técnica de una actualización" loading="lazy"><span class="cs2-guide-label">GUÍAS CS2</span><span class="cs2-guide-title">CÓMO LEER LAS NOTAS DE UN PARCHE</span><span class="cs2-guide-open" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="cs2-guide-card" data-guide-open="maps" aria-label="Abrir guía: qué revisar tras un cambio de mapa">
+            <img src="./assets/cs2-map.webp" alt="Mapa urbano visto desde arriba" loading="lazy"><span class="cs2-guide-label">GUÍAS CS2</span><span class="cs2-guide-title">QUÉ REVISAR TRAS UN CAMBIO DE MAPA</span><span class="cs2-guide-open" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="cs2-guide-card" data-guide-open="results" aria-label="Abrir guía: cómo seguir los resultados competitivos">
+            <img src="./assets/cs2-major-arena.webp" alt="Trofeo en un escenario de competición" loading="lazy"><span class="cs2-guide-label">GUÍAS CS2</span><span class="cs2-guide-title">CÓMO SEGUIR LOS RESULTADOS COMPETITIVOS</span><span class="cs2-guide-open" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="cs2-guide-card" data-guide-open="transfers" aria-label="Abrir guía: fichajes confirmados y rumores">
+            <img src="./assets/cs2-team.webp" alt="Siluetas de un equipo de esports" loading="lazy"><span class="cs2-guide-label">GUÍAS CS2</span><span class="cs2-guide-title">FICHAJES CONFIRMADOS FRENTE A RUMORES</span><span class="cs2-guide-open" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="cs2-guide-card" data-guide-open="demo" aria-label="Abrir guía: analizar una demo de partida">
+            <img src="./assets/cs2-demo-review.svg" alt="Pantalla de revisión de una repetición" loading="lazy"><span class="cs2-guide-label">GUÍAS CS2</span><span class="cs2-guide-title">CÓMO ANALIZAR UNA DEMO DE PARTIDA</span><span class="cs2-guide-open" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="cs2-guide-card" data-guide-open="settings" aria-label="Abrir guía: ajustes gráficos y estabilidad">
+            <img src="./assets/cs2-settings.webp" alt="Ordenador gaming con panel de ajustes" loading="lazy"><span class="cs2-guide-label">GUÍAS CS2</span><span class="cs2-guide-title">AJUSTES GRÁFICOS Y ESTABILIDAD</span><span class="cs2-guide-open" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="cs2-guide-card" data-guide-open="files" aria-label="Abrir guía: archivos de actualización y datos confirmados">
+            <img src="./assets/cs2-files.svg" alt="Panel de análisis técnico de archivos" loading="lazy"><span class="cs2-guide-label">GUÍAS CS2</span><span class="cs2-guide-title">ARCHIVOS DEL JUEGO: DATOS Y TEORÍAS</span><span class="cs2-guide-open" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="cs2-guide-card" data-guide-open="security" aria-label="Abrir guía: seguridad digital para tu cuenta">
+            <img src="./assets/cs2-account-safety.svg" alt="Escudo y candado para seguridad digital" loading="lazy"><span class="cs2-guide-label">GUÍAS CS2</span><span class="cs2-guide-title">SEGURIDAD DIGITAL PARA TU CUENTA</span><span class="cs2-guide-open" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p class="cs2-guides-note">Las fichas se abren dentro de la web. El contenido se centra en información del juego, competición y seguridad digital; no incluye métodos para acceder o probar artículos de armas ni recomendaciones de compra de ese tipo de artículos.</p>
+      </section>
+    </div>
+
+    <div id="cs2-guide-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cs2-guide-modal-title">
+      <div class="cs2-modal-card" role="document">
+        <div class="cs2-modal-head">
+          <div><div class="cs2-modal-eyebrow">GUÍAS CS2 · DRIUK GAMING HUB</div><h3 id="cs2-guide-modal-title">GUÍA CS2</h3></div>
+          <button type="button" class="cs2-modal-close" id="cs2-guide-modal-close" aria-label="Cerrar guía">✕</button>
+        </div>
+        <div class="cs2-modal-body" id="cs2-guide-modal-body"></div>
+      </div>
+    </div>
+
     <!-- DRIUK HUB 3.0: dashboard personalizado -->
     <section id="hubv2-dashboard" class="hubv2-section" style="margin:20px auto;max-width:1200px;">
         <div class="hubv2-banner">
-            <span class="hubv2-badge">DRIUK GAMING HUB 12.1.7 · INFINITY / PLAY / SOCIAL / CREATE / COMPETE</span>
+            <span class="hubv2-badge">DRIUK GAMING HUB 12.2.0 · INFINITY / PLAY / SOCIAL / CREATE / COMPETE / CS2 INTEL</span>
             <h3 id="hubv2-greeting">TU CENTRO GAMING</h3>
             <p class="hubv2-lead">Tu punto de partida para jugar, mejorar, competir y compartir. Tus favoritos, progreso y preferencias se guardan en este navegador; algunas funciones sociales usan Firebase.</p>
             <div class="hubv2-search-row">
@@ -865,7 +1085,7 @@
                         </article>
                     </div>
                 </div>
-                <div class="driuk-download-note"><strong>Actualización 12.1.7:</strong> <a href="./docs/MICRO_PATCH_REPORT_12.1.7.md" target="_blank" rel="noopener">Informe 12.1.7</a> · <a href="./docs/REGRESSION_CHECKLIST_12.1.7.md" target="_blank" rel="noopener">Checklist 12.1.7</a> · <a href="./docs/RELEASES_UPLOAD_GUIDE_12.1.md" target="_blank" rel="noopener">Descargas del Optimizer</a>.</div>
+                <div class="driuk-download-note"><strong>Actualización 12.2.0:</strong> <a href="./docs/MICRO_PATCH_REPORT_12.2.0.md" target="_blank" rel="noopener">Informe 12.2.0</a> · <a href="./docs/REGRESSION_CHECKLIST_12.2.0.md" target="_blank" rel="noopener">Checklist 12.2.0</a> · <a href="./docs/RELEASES_UPLOAD_GUIDE_12.1.md" target="_blank" rel="noopener">Descargas del Optimizer</a>.</div>
                 <div class="driuk-download-note"><strong>Sobre Driuk Optimizer:</strong> esta aplicación no forma parte de los juegos ni está incrustada en la página. Sus dos versiones siguen siendo descargas independientes para Windows x64. Los juegos, en cambio, vienen incorporados en el propio index.html.</div>
             </section>
 
@@ -1547,7 +1767,7 @@
                 <div class="v4-grid two" style="margin-top:12px"><article class="v4-card"><h3>🩺 Diagnóstico de este navegador</h3><div id="v4-health" class="v4-list"></div><button class="v4-btn alt" onclick="v4RunHealth()">Actualizar diagnóstico</button></article><article class="v4-card"><h3>🔐 Seguridad de producción</h3><ul class="v4-muted"><li>Roles de administrador verificados en servidor.</li><li>Reglas de Firebase por recurso y propietario.</li><li>Moderación, bloqueo y reportes con auditoría.</li><li>Rate limits y validación de archivos.</li><li>Secretos de IA y TURN únicamente en backend.</li><li>Copias de seguridad y procedimientos de recuperación.</li></ul></article><article class="v4-card"><h3>📊 Analítica</h3><p>Esta versión solo muestra métricas locales de uso. La analítica global debe usar eventos agregados y respetar el consentimiento y la privacidad.</p><div id="v4-admin-stats" class="v4-list"></div></article><article class="v4-card"><h3>💾 Respaldo y datos</h3><p>Exporta los datos de este módulo. La copia V3 existente está en Personalización.</p><div class="v4-row"><button class="v4-btn" onclick="v4ExportBackup()">Exportar V4</button><label class="v4-btn alt" for="v4-import-file">Importar V4</label><input id="v4-import-file" type="file" accept="application/json" hidden onchange="v4ImportBackup(event)"></div></article></div>
               </div>
               <div class="v4-modal" id="v4-game-modal" role="dialog" aria-modal="true" aria-label="Juego Driuk"><div class="v4-modal-card"><div class="v4-row between"><strong id="v4-game-title">Juego</strong><button class="v4-btn alt" onclick="v4CloseGame()">Cerrar juego</button></div><iframe id="v4-game-frame" title="Prototipo de juego Driuk" sandbox="allow-scripts" allow="fullscreen"></iframe></div></div>
-              <p class="v4-muted" style="margin:18px 2px 0">Driuk Gaming Hub 12.1.7 · Subsistema Driuk Infinity · Los prototipos locales y las funciones conectadas se señalan por separado. Publica siempre por HTTPS y conserva las reglas actuales de Firebase al integrar nuevas reglas.</p>
+              <p class="v4-muted" style="margin:18px 2px 0">Driuk Gaming Hub 12.2.0 · Subsistema Driuk Infinity · Los prototipos locales y las funciones conectadas se señalan por separado. Publica siempre por HTTPS y conserva las reglas actuales de Firebase al integrar nuevas reglas.</p>
             </section>
 
         </div>
@@ -3996,7 +4216,177 @@ function openExtraDoc(id){
  };
  const cfg=configs[id];if(!cfg)return '';
  const style='<style>body{margin:0;background:#07121b;color:#eaf4f5;font:15px system-ui,Arial;padding:18px}h1{color:#61e0d6;margin:0 0 8px}p{color:#b4c7cf;line-height:1.5}canvas{display:block;width:100%;max-width:800px;height:auto;background:#111d27;border:1px solid #3c6670;border-radius:12px;touch-action:manipulation}.actions,.stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.stats b{background:#152733;padding:10px;border-radius:8px}.actions button{background:#54dfd1;border:0;color:#06181b;padding:10px 14px;border-radius:8px;font-weight:900;cursor:pointer}.log{margin-top:10px;color:#a9bac7}.actions span{color:#9fc1c2}</style>';
- return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+style+'</head><body><h1>'+cfg.title+'</h1>'+cfg.body+'<scr'+'ipt>'+cfg.script+'</scr'+'ipt></body></html>';
+ return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+style+'</head><body><h1>'+cfg.title+'</h1>'+cfg.body+'<scr'+'ipt>'+cfg.script+'</scr'+'ipt>
+<script id="cs2-intel-hub-script">
+(() => {
+  'use strict';
+  const root = document.getElementById('cs2-intel');
+  if (!root || root.dataset.initialized === 'true') return;
+  root.dataset.initialized = 'true';
+
+  const filterButtons = Array.from(root.querySelectorAll('[data-cs2-filter]'));
+  const newsCards = Array.from(root.querySelectorAll('.cs2-news-card'));
+  const count = document.getElementById('cs2-news-count');
+  const labels = { all: 'noticias', competitive: 'noticias competitivas', updates: 'noticias de parches y Valve', files: 'noticias de archivos' };
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.cs2Filter || 'all';
+      filterButtons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      let visible = 0;
+      newsCards.forEach(card => {
+        const show = filter === 'all' || card.dataset.newsCategory === filter;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (count) count.textContent = `${visible} ${labels[filter] || 'noticias'}`;
+    });
+  });
+
+  const guides = {
+    patch: {
+      title: 'CÓMO LEER LAS NOTAS DE UN PARCHE',
+      intro: 'Una nota de actualización resume los cambios publicados por Valve. La clave es separar lo que está confirmado de lo que solo se comenta en la comunidad.',
+      sections: [
+        ['1. Comprueba la fecha', ['Mira la fecha y la hora de publicación antes de comparar versiones.', 'No mezcles una nota nueva con cambios de una actualización anterior.']],
+        ['2. Identifica el tipo de cambio', ['Distingue contenido añadido, ajustes de mapas, correcciones de errores y mejoras de estabilidad.', 'Una corrección pequeña no significa necesariamente que haya cambiado el equilibrio competitivo.']],
+        ['3. Comprueba el alcance', ['Lee el texto completo y observa si el cambio afecta a todos los modos o solo a uno.', 'Cuando una nota no especifica algo, no lo des por hecho.']]
+      ],
+      tip: 'Usa primero la nota oficial. Los resúmenes externos sirven para orientarte, pero la publicación de Valve es la referencia.'
+    },
+    maps: {
+      title: 'QUÉ REVISAR TRAS UN CAMBIO DE MAPA',
+      intro: 'Un pequeño cambio visual o de colisión puede alterar cómo se entiende una zona. Revisa siempre el mapa y la versión exactos.',
+      sections: [
+        ['Puntos de referencia', ['Localiza las zonas mencionadas en las notas: entradas, pasillos, desniveles y lugares de cobertura.', 'Comprueba si se ha corregido una abertura visual o una geometría que desaparecía.']],
+        ['Movimiento y visibilidad', ['Observa si la actualización cambia la lectura de la zona o la continuidad del recorrido.', 'Diferencia un cambio visual de una modificación de navegación o colisión.']],
+        ['Registro', ['Apunta el nombre del mapa, la fecha del parche y la descripción oficial.', 'No presentes como cambio oficial una observación que no puedas reproducir o documentar.']]
+      ],
+      tip: 'Una comparación útil siempre identifica la versión anterior y la nueva; sin ese contexto, una captura aislada puede inducir a error.'
+    },
+    results: {
+      title: 'CÓMO SEGUIR LOS RESULTADOS COMPETITIVOS',
+      intro: 'Para entender un torneo necesitas algo más que el marcador final: importa el formato, la fase y el cuadro completo.',
+      sections: [
+        ['Antes de leer el resultado', ['Comprueba el nombre del torneo y la fecha.', 'Distingue fase suiza, eliminatorias, partido por el tercer puesto y gran final.']],
+        ['Entiende el formato', ['BO3 significa serie al mejor de tres mapas; BO5, al mejor de cinco.', 'Un resultado de serie no es lo mismo que el marcador de un mapa individual.']],
+        ['Contrasta los datos', ['Consulta el cuadro del organizador y una crónica especializada.', 'Separa el resultado confirmado de opiniones sobre el rendimiento.']]
+      ],
+      tip: 'La web del organizador es la referencia para el cuadro oficial; una crónica aporta contexto y análisis.'
+    },
+    transfers: {
+      title: 'FICHAJES CONFIRMADOS FRENTE A RUMORES',
+      intro: 'Durante las ventanas de fichajes aparecen filtraciones, negociaciones y anuncios oficiales. No tienen el mismo nivel de certeza.',
+      sections: [
+        ['Confirmado', ['El equipo o el jugador anuncia el movimiento, o el registro de la competición refleja el cambio.', 'Comprueba si el jugador llega al equipo principal, a la academia, cedido o al banquillo.']],
+        ['En negociación o rumor', ['Una noticia que habla de conversaciones no equivale a un contrato cerrado.', 'Mantén expresiones como “según fuentes” o “estaría negociando” cuando la fuente las utilice.']],
+        ['Qué conviene registrar', ['Fecha de anuncio, equipo de origen, equipo de destino y situación del jugador.', 'Actualiza la información cuando aparezca una confirmación posterior.']]
+      ],
+      tip: 'No conviertas una predicción de un periodista en un fichaje oficial. Etiqueta siempre el estado de la información.'
+    },
+    demo: {
+      title: 'CÓMO ANALIZAR UNA DEMO DE PARTIDA',
+      intro: 'Una revisión ordenada ayuda a entender decisiones y coordinación sin depender únicamente del resultado de la ronda.',
+      sections: [
+        ['Revisión general', ['Mira primero el desarrollo completo para entender el contexto.', 'Marca las rondas que quieras revisar con más detalle.']],
+        ['Revisión por rondas', ['Anota la información disponible para el equipo y las decisiones tomadas.', 'Observa la coordinación, los tiempos, los desplazamientos y la comunicación.']],
+        ['Conclusiones', ['Elige uno o dos aspectos concretos para trabajar en la siguiente sesión.', 'Compara varias rondas antes de sacar conclusiones generales.']]
+      ],
+      tip: 'Es más útil terminar con una mejora concreta y medible que intentar corregir todos los errores a la vez.'
+    },
+    settings: {
+      title: 'AJUSTES GRÁFICOS Y ESTABILIDAD',
+      intro: 'No existe una configuración universal. El objetivo es conseguir una imagen legible y un rendimiento estable en tu propio equipo.',
+      sections: [
+        ['Empieza por una referencia', ['Anota la resolución y los ajustes actuales antes de cambiarlos.', 'Comprueba que el modo de pantalla y la frecuencia del monitor son los que esperas.']],
+        ['Cambia de uno en uno', ['Prueba un ajuste cada vez y compara una situación parecida.', 'Observa la estabilidad y la claridad, no solo el número máximo de FPS.']],
+        ['Evita problemas', ['Usa las opciones del propio juego y del controlador oficial.', 'Evita utilidades desconocidas que prometan mejoras milagrosas o pidan permisos innecesarios.']]
+      ],
+      tip: 'Conserva una configuración de referencia para poder volver atrás si un cambio empeora la estabilidad.'
+    },
+    files: {
+      title: 'ARCHIVOS DEL JUEGO: DATOS Y TEORÍAS',
+      intro: 'Los registros técnicos pueden mostrar que se publicó una compilación o cambió un archivo, pero eso no confirma por sí solo una función nueva.',
+      sections: [
+        ['Qué sí puedes afirmar', ['Un identificador de compilación y su fecha, si aparecen en un historial verificable.', 'El texto exacto de una nota oficial o el nombre de una función documentada.']],
+        ['Qué no debes asumir', ['Un archivo nuevo no demuestra que vaya a llegar una función al juego.', 'Un nombre interno puede ser temporal, antiguo o formar parte de una herramienta de desarrollo.']],
+        ['Cómo redactar una noticia técnica', ['Indica la fuente y la fecha de consulta.', 'Marca las interpretaciones como hipótesis y explica qué parte no está confirmada.']]
+      ],
+      tip: 'La existencia de un registro técnico puede confirmarse; su significado necesita contexto y no debe presentarse como anuncio oficial.'
+    },
+    security: {
+      title: 'SEGURIDAD DIGITAL PARA TU CUENTA',
+      intro: 'Proteger una cuenta es tan importante como proteger el progreso guardado. Desconfía de mensajes que prometen premios o ventajas extraordinarias.',
+      sections: [
+        ['Protege tus accesos', ['Utiliza una contraseña única y activa las medidas de seguridad disponibles en el servicio oficial.', 'Nunca compartas contraseñas, códigos temporales ni enlaces privados de recuperación.']],
+        ['Reconoce señales de riesgo', ['Desconfía de mensajes con urgencia, premios inesperados o amenazas de bloqueo.', 'No instales programas desconocidos ni introduzcas tus datos en páginas a las que llegues desde mensajes sospechosos.']],
+        ['Pide ayuda', ['Si algo te parece extraño, cierra la página y consulta a un adulto de confianza.', 'Comprueba cualquier aviso desde la aplicación o el sitio oficial que ya conoces.']]
+      ],
+      tip: 'Ningún premio o evento legítimo debería necesitar que envíes tu contraseña o un código de verificación a otra persona.'
+    }
+  };
+
+  const modal = document.getElementById('cs2-guide-modal');
+  const modalTitle = document.getElementById('cs2-guide-modal-title');
+  const modalBody = document.getElementById('cs2-guide-modal-body');
+  const closeButton = document.getElementById('cs2-guide-modal-close');
+  let previousFocus = null;
+
+  function closeGuide() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('cs2-modal-open');
+    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+  }
+  function openGuide(id, trigger) {
+    const guide = guides[id];
+    if (!guide || !modal || !modalTitle || !modalBody) return;
+    previousFocus = trigger || document.activeElement;
+    modalTitle.textContent = guide.title;
+    modalBody.replaceChildren();
+    const intro = document.createElement('p');
+    intro.textContent = guide.intro;
+    modalBody.appendChild(intro);
+    guide.sections.forEach(([heading, items]) => {
+      const h4 = document.createElement('h4');
+      h4.textContent = heading;
+      modalBody.appendChild(h4);
+      const ul = document.createElement('ul');
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+      modalBody.appendChild(ul);
+    });
+    const tip = document.createElement('div');
+    tip.className = 'cs2-modal-tip';
+    tip.textContent = guide.tip;
+    modalBody.appendChild(tip);
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('cs2-modal-open');
+    if (closeButton) closeButton.focus();
+  }
+
+  root.querySelectorAll('[data-guide-open]').forEach(button => {
+    button.addEventListener('click', () => openGuide(button.dataset.guideOpen, button));
+  });
+  if (closeButton) closeButton.addEventListener('click', closeGuide);
+  if (modal) {
+    modal.addEventListener('click', event => { if (event.target === modal) closeGuide(); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !modal.hidden) closeGuide();
+    });
+  }
+})();
+</script>
+
+</body></html>';
 }
 const originalOpen=window.openEmbeddedGame;
 window.openEmbeddedGame=function(id,title){
@@ -5822,7 +6212,7 @@ function d12Notify(x){try{d10Notify(x);}catch(_){try{notify(x);}catch(__){}}}
 function d12Download(name,obj,type='application/json'){d11Download(name,typeof obj==='string'?obj:JSON.stringify(obj,null,2),type);}
 function d12Log(type,payload={}){if(window.DRIUK_REFACTOR&&!window.DRIUK_REFACTOR.allowEvent('d12:'+String(type)+'|'+JSON.stringify(payload||{}),2200))return false;d12Data.records.unshift({id:d12Id('event'),type,payload,at:new Date().toISOString()});d12Data.records=d12Data.records.slice(0,1500);d12Save();}
 function d12Notice(text,kind='info'){return d11Notice(text,kind);}
-function d12Header(app){return `<header class="d10-head"><div><div class="d10-eyebrow">INFINITY SINGULARITY · build 12.1.7</div><h2>${d12Esc(app?.icon||'🌌')} ${d12Esc(app?.name||'INFINITY SINGULARITY')}</h2><p>${d12Esc(app?.desc||'Sistema operativo gaming extensible · local-first')}</p></div><span class="d10-version">BUILD 12.1.7</span></header>`;}
+function d12Header(app){return `<header class="d10-head"><div><div class="d10-eyebrow">INFINITY SINGULARITY · build 12.2.0</div><h2>${d12Esc(app?.icon||'🌌')} ${d12Esc(app?.name||'INFINITY SINGULARITY')}</h2><p>${d12Esc(app?.desc||'Sistema operativo gaming extensible · local-first')}</p></div><span class="d10-version">BUILD 12.2.0</span></header>`;}
 function d12Card(title,desc,tag='LOCAL',open=''){return `<article class="d10-card"><div class="d10-card-top"><span>✦</span><small>${d12Esc(tag)}</small></div><b>${d12Esc(title)}</b><p>${d12Esc(desc)}</p>${open?`<button class="d5-btn" data-d12-open="${d12Esc(open)}">Abrir</button>`:''}</article>`;}
 function d12Stats(){return {modulos:d12Apps.length,areas:d12Sections.length,requisitos:d12Sections.reduce((n,s)=>n+s.items.length,0),juegos:d12Games.length,flujos:d12Workflows.length,sesiones:d12Data.runtimeSessions.length,snapshots:d12Data.snapshots.length,recursos:d12Data.assets.length,incidencias:d12Data.incidents.length};}
 function d12Dashboard(){const s=d12Stats();return `<div class="d10-grid stats">${[['Módulos nuevos',s.modulos],['Áreas nuevas',s.areas],['Requisitos',s.requisitos],['Juegos propuestos',s.juegos],['Flujos',s.flujos],['Sesiones locales',s.sesiones],['Estados guardados',s.snapshots],['Incidencias',s.incidencias]].map(x=>`<div class="d10-stat"><b>${x[1]}</b><span>${d12Esc(x[0])}</span></div>`).join('')}</div>${d12Notice('INFINITY SINGULARITY añade 74 grupos y 740 requisitos: el documento anuncia 600 ideas principales y luego incluye 140 adicionales en 14 grupos. Los prototipos locales funcionan en este navegador; servicios compartidos, publicación privada, sincronización y funciones de IA externa requieren backend/API.','warn')}<h3>Seis sistemas transversales</h3><div class="d10-grid">${d12Systems.map(s=>d12Card(s.name,s.goal,'SISTEMA','d12architecture')).join('')}</div><h3>Centro de ejecución y creación</h3><div class="d10-grid">${d12Card('Runtime Orchestrator','Crea y controla sesiones de prueba locales.','LOCAL','d12runtime')}${d12Card('Deterministic Engine','Genera secuencias reproducibles a partir de semillas.','LOCAL','d12deterministic')}${d12Card('World Graph Studio','Crea zonas y conexiones entre escenas.','LOCAL','d12worldgraph')}${d12Card('Physics Playground','Simula parámetros físicos sencillos.','LOCAL','d12physics')}${d12Card('Visual Logic Debugger','Diseña y revisa flujos de nodos sin ejecutar código arbitrario.','LOCAL','d12logicdebug')}${d12Card('Release Builder','Prepara manifiestos locales de publicación.','LOCAL','d12releasebuilder')}${d12Card('Package Integrity Center','Calcula hashes de archivos compatibles.','LOCAL','d12integrity')}${d12Card('Tournament Format Lab','Genera cuadros y ligas locales.','LOCAL','d12tournamentformats')}${d12Card('Digital Preservation Vault','Crea un inventario portable de proyectos.','LOCAL','d12preservation')}${d12Card('Roadmap 12.0','Consulta, filtra y exporta las 740 propuestas.','740 REQUISITOS','d12roadmap')}</div><div class="d10-toolbar"><button class="d5-btn primary" data-d12-action="backup-export">Exportar copia 12.0</button><button class="d5-btn" data-d12-open="d12observability">Ejecutar diagnóstico</button><button class="d5-btn" data-d12-open="d12games">Ver 40 conceptos de juegos</button></div><h3>Actividad técnica reciente</h3>${d12HistoryHTML(10)}`;}
